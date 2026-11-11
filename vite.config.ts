@@ -9,6 +9,10 @@ export default defineConfig({
   // so never add secret keys to this list.
   envPrefix: [
     'VITE_',
+    'SITE_URL',
+    'SITE_INDEXABLE',
+    'CONTACT_ENDPOINT',
+    'ANALYTICS_DOMAIN',
     'DISCORD_URL',
     'STEAM_URL',
     'ITCH_URL',

@@ -12,7 +12,8 @@ import SectionBanner from '../components/SectionBanner'
 import SectionHeading from '../components/SectionHeading'
 import TeamMemberCard, { type TeamMember } from '../components/TeamMemberCard'
 import ZineTag from '../components/ZineTag'
-import { site } from '../config/site'
+import { Link } from 'react-router'
+import Seo from '../components/Seo'
 
 const pack: TeamMember[] = [
   {
@@ -182,12 +183,12 @@ function Careers() {
             <article key={role.title} className="flex flex-col gap-5 border-2 border-black bg-ink p-8">
               <h3 className="text-[22px] font-bold uppercase">{role.title}</h3>
               <p className="text-sm leading-normal text-muted">{role.body}</p>
-              <a
-                href={site.contactHref}
+              <Link
+                to="/contact?topic=careers"
                 className="mt-auto border-2 border-black bg-lime py-2.5 text-center text-sm font-bold text-black uppercase transition hover:-translate-y-0.5 hover:shadow-hard-sm"
               >
                 Hijack the role
-              </a>
+              </Link>
             </article>
           ))}
         </div>
@@ -199,6 +200,10 @@ function Careers() {
 export default function ThePack() {
   return (
     <>
+      <Seo
+        title="The Pack"
+        description="Meet the rebels behind Brown Sheep Creatives, look inside the bunker, and join the revolution — we're hiring."
+      />
       <PackHero />
       <SectionBanner title="Staggered chaos command center" scrawl="Click to hijack" />
       <TeamGrid />

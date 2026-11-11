@@ -1,4 +1,5 @@
 import SectionBanner from '../components/SectionBanner'
+import Seo from '../components/Seo'
 import ZineTag from '../components/ZineTag'
 
 const principles = [
@@ -125,6 +126,10 @@ function RebelStance() {
 export default function Manifesto() {
   return (
     <>
+      <Seo
+        title="Manifesto"
+        description="We don't follow rules. We break them. The punk principles of play behind every Brown Sheep Creatives game."
+      />
       <ManifestoHero />
       <SectionBanner title="The punk principles of play" scrawl="Handmade digital chaos" />
       <Principles />

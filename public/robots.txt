@@ -1,0 +1,6 @@
+# Pre-launch: the site contains dummy content, so keep all crawlers out.
+# At launch replace with:
+#   User-agent: *
+#   Allow: /
+User-agent: *
+Disallow: /

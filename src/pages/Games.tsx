@@ -5,7 +5,11 @@ import projectBlackSheep from '../assets/images/project-black-sheep.jpg'
 import sheepRevolution from '../assets/images/game-sheep-revolution.jpg'
 import Button from '../components/Button'
 import SectionBanner from '../components/SectionBanner'
-import { games, gameCategories, type Game, type GameCategory } from '../data/games'
+import Seo from '../components/Seo'
+import { site } from '../config/site'
+import { games, gameCategories, statusLabels, type Game, type GameCategory } from '../data/games'
+import { track } from '../services/analytics'
+import { Link } from 'react-router'
 import { ShaderFill } from '../lib/custom-effect-runtime/index'
 import {
   manifest as concentricManifest,
@@ -103,23 +107,29 @@ function FeaturedGame() {
 function CatalogCard({ game }: { game: Game }) {
   return (
     <article id={game.slug} className="flex scroll-mt-28 flex-col overflow-hidden rounded border-4 border-black bg-steel">
-      <img
-        src={game.catalogImage}
-        alt={`${game.title} key art`}
-        className="h-[280px] w-full border-b-4 border-black object-cover"
-      />
+      <Link to={`/games/${game.slug}`} className="overflow-hidden border-b-4 border-black">
+        <img
+          src={game.catalogImage}
+          alt={`${game.title} key art`}
+          className="h-[280px] w-full object-cover transition duration-300 hover:scale-105"
+        />
+      </Link>
       <div className="flex flex-col gap-4 p-5">
         <div className="flex items-center justify-between gap-4">
           <p className="font-bold uppercase text-pink">{game.genre}</p>
           <span className="shrink-0 border-2 border-black bg-ink px-2 py-1 text-xs font-bold uppercase text-lime">
-            Live Steam
+            {statusLabels[game.status]}
           </span>
         </div>
-        <h3 className="text-[28px] font-bold uppercase">{game.title}</h3>
+        <h3 className="text-[28px] font-bold uppercase">
+          <Link to={`/games/${game.slug}`} className="hover:text-lime">
+            {game.title}
+          </Link>
+        </h3>
         <p className="leading-normal text-muted">{game.description}</p>
         <div className="flex flex-wrap gap-3">
-          <Button href="#">Buy now</Button>
-          <Button href="#" variant="outline">
+          <Button to={`/games/${game.slug}`}>{game.status === 'coming-soon' ? 'View riot' : 'Buy now'}</Button>
+          <Button href={site.steamUrl} variant="outline" onClick={() => track('Wishlist', { game: game.slug, store: 'Steam' })}>
             Wishlist
           </Button>
         </div>
@@ -229,6 +239,10 @@ function GamesStats() {
 export default function Games() {
   return (
     <>
+      <Seo
+        title="Games"
+        description="Every Brown Sheep Creatives riot: Death by Spraypaint, Concrete Nightmares, Asphalt Rush and more. Filter by style and grab a demo."
+      />
       <GamesHero />
       <SectionBanner title="Filter the system stations" scrawl="Select your weapon" />
       <GamesCatalog />

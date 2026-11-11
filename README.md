@@ -12,7 +12,14 @@ Built with React, TypeScript, Vite and Tailwind CSS, implemented from the studio
 | `/games`     | Games catalog with filters, flagship title, upcoming project |
 | `/manifesto` | Studio principles                                           |
 | `/the-pack`  | Team, culture and careers                                   |
-| `/services`  | Services, process and pricing                               |
+| `/games/:slug` | Game page: trailer, features, gallery, press quotes, stores |
+| `/news`, `/news/:slug` | Announcements, devlogs and patch notes            |
+| `/press`     | Press kit: fact sheet, logos, screenshots                   |
+| `/contact`   | Contact form (business, press, support, careers)            |
+| `/privacy`, `/terms`, `/cookies` | Legal pages (placeholder text)          |
+
+> **All content is dummy data** (games, stats, quotes, news, legal text). Search engines are blocked
+> (`public/robots.txt` + `noindex`) until `SITE_INDEXABLE=true` at launch.
 
 First-time visitors see an arcade-style intro with sound (`src/components/IntroScreen.tsx`).
 
@@ -65,7 +72,8 @@ Design tokens (colors, fonts, shadows) are defined in `src/index.css` under `@th
 ## Editing content
 
 - **Games:** `src/data/games.ts`
-- **Team, services, pricing, page copy:** the lists at the top of each file in `src/pages/`
+- **News:** `src/data/news.ts` · **Studio facts:** `src/data/studio.ts` · **Legal text:** `src/data/legal.ts`
+- **Team, page copy:** the lists at the top of each file in `src/pages/`
 - **Images:** replace files in `src/assets/images/` keeping the same names
 
 ---

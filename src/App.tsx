@@ -2,13 +2,19 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router'
 import Footer from './components/Footer'
 import Header from './components/Header'
+import CookieBanner from './components/CookieBanner'
 import IntroScreen from './components/IntroScreen'
 import { shouldShowIntro } from './utils/intro'
+import Contact from './pages/Contact'
+import GamePage from './pages/GamePage'
 import Games from './pages/Games'
 import Home from './pages/Home'
+import Legal from './pages/Legal'
 import Manifesto from './pages/Manifesto'
+import News from './pages/News'
+import NewsPost from './pages/NewsPost'
 import Placeholder from './pages/Placeholder'
-import Services from './pages/Services'
+import Press from './pages/Press'
 import ThePack from './pages/ThePack'
 
 function ScrollToTop() {
@@ -37,6 +43,7 @@ function Layout() {
         <Outlet />
       </main>
       <Footer />
+      {!showIntro && <CookieBanner />}
     </>
   )
 }
@@ -48,9 +55,16 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="games" element={<Games />} />
+          <Route path="games/:slug" element={<GamePage />} />
+          <Route path="news" element={<News />} />
+          <Route path="news/:slug" element={<NewsPost />} />
+          <Route path="press" element={<Press />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="privacy" element={<Legal doc="privacy" />} />
+          <Route path="terms" element={<Legal doc="terms" />} />
+          <Route path="cookies" element={<Legal doc="cookies" />} />
           <Route path="manifesto" element={<Manifesto />} />
           <Route path="the-pack" element={<ThePack />} />
-          <Route path="services" element={<Services />} />
           <Route path="*" element={<Placeholder title="Lost in the static" tag="404" />} />
         </Route>
       </Routes>

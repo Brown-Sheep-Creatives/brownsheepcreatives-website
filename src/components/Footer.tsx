@@ -1,13 +1,25 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { site } from '../config/site'
+import { featuredGames } from '../data/games'
+import { openConsentBanner } from '../services/consent'
 import { subscribeToNewsletter } from '../services/newsletter'
 import Button from './Button'
 
-const riots = [
-  { label: 'Death by Spraypaint', to: '/games#death-by-spraypaint' },
-  { label: 'Concrete Nightmares', to: '/games#concrete-nightmares' },
-  { label: 'Asphalt Rush', to: '/games#asphalt-rush' },
+const riots = featuredGames.map((game) => ({ label: game.title, to: `/games/${game.slug}` }))
+
+const studioLinks = [
+  { label: 'News', to: '/news' },
+  { label: 'Manifesto', to: '/manifesto' },
+  { label: 'The Pack', to: '/the-pack' },
+  { label: 'Press Kit', to: '/press' },
+  { label: 'Contact', to: '/contact' },
+]
+
+const legalLinks = [
+  { label: 'Privacy', to: '/privacy' },
+  { label: 'Terms', to: '/terms' },
+  { label: 'Cookies', to: '/cookies' },
 ]
 
 type SignupStatus = { state: 'idle' | 'sending' | 'done' } | { state: 'error'; message: string }
@@ -32,7 +44,7 @@ export default function Footer() {
   return (
     <footer className="relative bg-ink">
       <div className="container-page relative flex flex-col gap-12 pb-10 pt-16">
-        <div className="flex flex-col justify-between gap-12 lg:flex-row">
+        <div className="flex flex-col justify-between gap-12 xl:flex-row">
           <div className="flex w-full max-w-[640px] min-w-0 flex-col gap-6">
             <h2 className="text-4xl leading-[0.95] font-extrabold uppercase md:text-[56px]">
               Ready to burn
@@ -66,13 +78,9 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* The sticker sits in the top padding on desktop (as in Figma) so the link columns line up with the headline */}
-          <div className="flex shrink-0 flex-col items-start gap-6 lg:-mt-[52px] lg:items-end lg:gap-0">
-            <p className="w-[320px] max-w-full border-2 border-black bg-coal px-4 py-3 text-xl font-bold whitespace-nowrap uppercase text-paper">
-              Play the revolution
-            </p>
-            <div className="grid grid-cols-2 gap-6 uppercase sm:flex sm:gap-10 lg:whitespace-nowrap xl:gap-20">
-              <div className="flex flex-col gap-4 lg:min-w-[170px] xl:w-[200px]">
+          <div className="flex shrink-0 flex-col">
+            <div className="grid grid-cols-2 gap-6 uppercase sm:flex sm:gap-10 lg:whitespace-nowrap xl:gap-14">
+              <div className="flex flex-col gap-4">
                 <p className="text-lg font-bold">Riots</p>
                 {riots.map((link) => (
                   <Link key={link.label} to={link.to} className="text-sm font-bold hover:text-lime">
@@ -80,7 +88,15 @@ export default function Footer() {
                   </Link>
                 ))}
               </div>
-              <div className="flex flex-col gap-4 lg:min-w-[170px] xl:w-[200px]">
+              <div className="flex flex-col gap-4">
+                <p className="text-lg font-bold">Studio</p>
+                {studioLinks.map((link) => (
+                  <Link key={link.label} to={link.to} className="text-sm font-bold hover:text-lime">
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+              <div className="flex flex-col gap-4">
                 <p className="text-lg font-bold">Channels</p>
                 {site.channels.map((link) => (
                   <a key={link.label} href={link.href} className="text-sm font-bold hover:text-lime">
@@ -97,7 +113,19 @@ export default function Footer() {
             <p className="text-xl font-bold">BROWN SHEEP CREATIVES</p>
             <p className="font-scrawl text-lg">{'// PLAY OR DIE'}</p>
           </div>
-          <p className="text-sm font-bold">COPYRIGHT 2026. DIGITAL VANDALISM CO. ALL RIGHTS REBELLIOUS.</p>
+          <div className="flex flex-col gap-2 md:items-end">
+            <p className="text-sm font-bold">COPYRIGHT 2026. DIGITAL VANDALISM CO. ALL RIGHTS REBELLIOUS.</p>
+            <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-1 text-xs font-bold text-muted uppercase">
+              {legalLinks.map((link) => (
+                <Link key={link.label} to={link.to} className="hover:text-lime">
+                  {link.label}
+                </Link>
+              ))}
+              <button type="button" onClick={openConsentBanner} className="cursor-pointer uppercase hover:text-lime">
+                Cookie settings
+              </button>
+            </nav>
+          </div>
         </div>
       </div>
     </footer>

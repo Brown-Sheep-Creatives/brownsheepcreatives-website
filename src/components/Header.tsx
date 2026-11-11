@@ -4,9 +4,10 @@ import Button from './Button'
 
 const navLinks = [
   { to: '/games', label: 'Games' },
+  { to: '/news', label: 'News' },
   { to: '/manifesto', label: 'Manifesto' },
   { to: '/the-pack', label: 'The Pack' },
-  { to: '/services', label: 'Services' },
+  { to: '/press', label: 'Press' },
 ]
 
 export function Logo() {
@@ -28,7 +29,7 @@ export default function Header() {
       <div className="container-page flex items-center justify-between py-5">
         <Logo />
 
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav className="hidden items-center gap-8 xl:flex">
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
@@ -45,7 +46,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="flex size-10 cursor-pointer flex-col items-center justify-center gap-1.5 border-2 border-black bg-lime lg:hidden"
+          className="flex size-10 cursor-pointer flex-col items-center justify-center gap-1.5 border-2 border-black bg-lime xl:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -57,7 +58,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="container-page flex flex-col gap-5 border-t border-steel pb-6 pt-5 lg:hidden">
+        <nav className="container-page flex flex-col gap-5 border-t border-steel pb-6 pt-5 xl:hidden">
           {navLinks.map((link) => (
             <NavLink
               key={link.to}

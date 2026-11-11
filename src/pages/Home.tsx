@@ -11,6 +11,7 @@ import Button from '../components/Button'
 import GameCard from '../components/GameCard'
 import SectionBanner from '../components/SectionBanner'
 import SectionHeading from '../components/SectionHeading'
+import Seo from '../components/Seo'
 import TeamMemberCard from '../components/TeamMemberCard'
 import ZineTag from '../components/ZineTag'
 import { featuredGames } from '../data/games'
@@ -254,6 +255,7 @@ function Testimonials() {
 export default function Home() {
   return (
     <>
+      <Seo description="Brown Sheep Creatives is an indie game collective carving graffiti into the stale landscape of modern gaming. Gritty, high-octane games on cardboard budgets." />
       <SectionBanner title="We built this city on source code" scrawl="No investors. Just players." />
       <Hero />
       <GamesShowcase />

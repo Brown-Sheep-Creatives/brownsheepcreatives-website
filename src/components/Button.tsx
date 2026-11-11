@@ -22,6 +22,8 @@ type ButtonProps = {
   className?: string
   /** Replaces the default 20×20 arrow, e.g. the long arrow on the flagship card. */
   icon?: { src: string; width: number; height: number }
+  /** Extra behaviour on click, e.g. analytics tracking. */
+  onClick?: () => void
 }
 
 export default function Button({
@@ -32,6 +34,7 @@ export default function Button({
   type = 'button',
   className = '',
   icon,
+  onClick,
 }: ButtonProps) {
   const { className: variantClass, arrow } = variants[variant]
   const { src, width, height } = icon ?? { src: arrow, width: 20, height: 20 }
@@ -45,20 +48,20 @@ export default function Button({
 
   if (to) {
     return (
-      <Link to={to} className={classes}>
+      <Link to={to} className={classes} onClick={onClick}>
         {content}
       </Link>
     )
   }
   if (href) {
     return (
-      <a href={href} className={classes}>
+      <a href={href} className={classes} onClick={onClick}>
         {content}
       </a>
     )
   }
   return (
-    <button type={type} className={`cursor-pointer ${classes}`}>
+    <button type={type} className={`cursor-pointer ${classes}`} onClick={onClick}>
       {content}
     </button>
   )

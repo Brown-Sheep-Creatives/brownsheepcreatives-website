@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { cx } from '../utils/cx'
 import { markIntroSeen } from '../utils/intro'
 import { canPlayIntroSound, createIntroSound, type IntroSound } from '../utils/introSound'
+import styles from './IntroScreen.module.css'
 
 /*
  * Arcade-style boot sequence shown when a visitor first lands on the site.
@@ -51,8 +53,8 @@ function PixelSheep() {
   return (
     <svg viewBox="0 0 12 8" width={72} height={48} shapeRendering="crispEdges" aria-hidden>
       {pixels(SHEEP_BODY)}
-      <g className="animate-[legs-a_0.24s_steps(1)_infinite]">{pixels([SHEEP_LEGS[0]], 7)}</g>
-      <g className="animate-[legs-b_0.24s_steps(1)_infinite]">{pixels([SHEEP_LEGS[1]], 7)}</g>
+      <g className={styles.legsA}>{pixels([SHEEP_LEGS[0]], 7)}</g>
+      <g className={styles.legsB}>{pixels([SHEEP_LEGS[1]], 7)}</g>
     </svg>
   )
 }
@@ -154,62 +156,62 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
       aria-modal="true"
       aria-label="Brown Sheep Creatives intro"
       onClick={exit}
-      className={`fixed inset-0 z-[100] cursor-pointer overflow-hidden bg-black ${phase === 'exit' ? 'animate-[crt-off_0.55s_ease-in_forwards]' : ''}`}
+      className={cx(styles.screen, phase === 'exit' && styles.exiting)}
     >
       {/* Game screen */}
-      <div className="absolute inset-0 flex items-center justify-center bg-ink p-6 font-mono">
+      <div className={styles.stage}>
         {phase === 'boot' && (
-          <div className="w-full max-w-[640px] space-y-2 text-sm text-lime sm:text-base">
+          <div className={styles.boot}>
             {BOOT_LINES.map((line, i) => (
               <p
                 key={line}
-                className="animate-[boot-line_0.25s_steps(4)_both] whitespace-pre"
+                className={styles.bootLine}
                 style={{ animationDelay: `${i * BOOT_LINE_STAGGER}ms` }}
               >
                 {'> '}
                 {line}
               </p>
             ))}
-            <span className="inline-block h-4 w-2.5 animate-[blink_0.8s_steps(1)_infinite] bg-lime align-middle" />
+            <span className={styles.caret} />
           </div>
         )}
 
         {phase === 'load' && (
-          <div className="w-full max-w-[560px]">
-            <p className="mb-16 text-center font-riot text-2xl text-white sm:text-3xl">LOADING LEVEL 01</p>
-            <div className="relative h-10">
+          <div className={styles.load}>
+            <p className={styles.loadTitle}>LOADING LEVEL 01</p>
+            <div className={styles.track}>
               {/* Sheep runs with the progress */}
               <div
-                className="absolute -top-[52px] left-0 animate-[load-sheep_1s_linear_both]"
+                className={styles.runner}
                 style={{ animationDuration: `${LOAD_DURATION}ms` }}
               >
-                <div className="-translate-x-1/2">
+                <div className={styles.runnerInner}>
                   <PixelSheep />
                 </div>
               </div>
-              <div className="h-6 border-4 border-white p-0.5">
+              <div className={styles.bar}>
                 <div
-                  className="h-full animate-[load-bar_1s_linear_both] bg-[repeating-linear-gradient(90deg,var(--color-lime)_0_14px,transparent_14px_18px)]"
+                  className={styles.fill}
                   style={{ animationDuration: `${LOAD_DURATION}ms` }}
                 />
               </div>
             </div>
-            <p className="mt-4 text-center text-xs tracking-widest text-muted">TIP: NEVER ASK A SUIT FOR PERMISSION</p>
+            <p className={styles.tip}>TIP: NEVER ASK A SUIT FOR PERMISSION</p>
           </div>
         )}
 
         {(phase === 'title' || phase === 'exit') && (
-          <div className="flex flex-col items-center gap-6 text-center">
-            <span className="flex size-16 animate-[slam_0.35s_cubic-bezier(.2,1.6,.4,1)_both] items-center justify-center border-4 border-black bg-orange font-riot text-4xl text-black shadow-hard sm:size-20 sm:text-5xl">
+          <div className={styles.title}>
+            <span className={styles.logo}>
               B
             </span>
-            <h1 className="animate-[glitch_2.4s_steps(1)_0.9s_infinite] font-sans text-4xl leading-none font-extrabold text-white sm:text-6xl lg:text-7xl">
+            <h1 className={styles.name}>
               {TITLE.split(' ').map((word, w) => (
-                <span key={word} className="mx-2 inline-block whitespace-nowrap">
+                <span key={word} className={styles.word}>
                   {[...word].map((char, i) => (
                     <span
                       key={i}
-                      className="inline-block animate-[slam_0.3s_cubic-bezier(.2,1.6,.4,1)_both]"
+                      className={styles.letter}
                       style={{ animationDelay: `${150 + (w * 6 + i) * 45}ms` }}
                     >
                       {char}
@@ -218,14 +220,14 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
                 </span>
               ))}
             </h1>
-            <p className="animate-[fade-up_0.4s_ease-out_1.1s_both] font-scrawl text-2xl text-lime sm:text-3xl">
+            <p className={styles.tagline}>
               {'// PLAY OR DIE'}
             </p>
-            <div className="h-10">
+            <div className={styles.promptSlot}>
               {showPrompt && (
-                <p className="flex flex-col items-center gap-2">
-                  <span className="text-xs tracking-[0.3em] text-pink">PLAYER 1 READY</span>
-                  <span className="animate-[blink_0.9s_steps(1)_infinite] font-riot text-2xl text-white">PRESS START</span>
+                <p className={styles.prompt}>
+                  <span className={styles.ready}>PLAYER 1 READY</span>
+                  <span className={styles.start}>PRESS START</span>
                 </p>
               )}
             </div>
@@ -234,15 +236,15 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
       </div>
 
       {/* CRT scanlines + vignette */}
-      <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.28)_0_1px,transparent_1px_3px)] mix-blend-multiply" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.75)_100%)]" />
-      <div className="pointer-events-none absolute inset-0 animate-[flicker_0.12s_steps(2)_infinite] bg-white/[0.02]" />
+      <div className={cx(styles.overlay, styles.scanlines)} />
+      <div className={cx(styles.overlay, styles.vignette)} />
+      <div className={cx(styles.overlay, styles.flicker)} />
 
       {/* HUD */}
-      <div className="pointer-events-none absolute left-4 top-4 font-mono text-xs text-muted sm:left-6 sm:top-6">
-        1UP <span className="text-white">000420</span>
+      <div className={styles.score}>
+        1UP <span>000420</span>
       </div>
-      <div className="absolute right-4 top-4 flex gap-2 sm:right-6 sm:top-6">
+      <div className={styles.controls}>
         {sound !== 'unsupported' && (
           <button
             type="button"
@@ -251,11 +253,7 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
               e.stopPropagation()
               toggleSound()
             }}
-            className={`cursor-pointer border-2 px-3 py-1.5 font-mono text-xs transition-colors ${
-              sound === 'blocked'
-                ? 'animate-[blink_1.2s_steps(1)_infinite] border-lime text-lime'
-                : 'border-white/40 text-white hover:border-lime hover:text-lime'
-            }`}
+            className={cx(styles.hudButton, sound === 'blocked' && styles.soundBlocked)}
           >
             {sound === 'blocked' ? '🔇 TAP FOR SOUND' : sound === 'on' ? '🔊 SOUND ON' : '🔇 MUTED'}
           </button>
@@ -266,7 +264,7 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
             e.stopPropagation()
             exit()
           }}
-          className="cursor-pointer border-2 border-white/40 px-3 py-1.5 font-mono text-xs text-white transition-colors hover:border-lime hover:text-lime"
+          className={styles.hudButton}
         >
           SKIP ▶▶
         </button>

@@ -15,6 +15,9 @@ import Seo from '../components/Seo'
 import TeamMemberCard from '../components/TeamMemberCard'
 import ZineTag from '../components/ZineTag'
 import { featuredGames } from '../data/games'
+import ui from '../styles/ui.module.css'
+import { cx } from '../utils/cx'
+import styles from './Home.module.css'
 
 const services = [
   {
@@ -22,27 +25,24 @@ const services = [
     title: 'Game Development',
     body: 'Custom engines, arcade physics, high-performance web experiences. Built fast, built rugged.',
     icon: zapLime,
-    card: 'bg-steel text-white',
-    numberColor: 'text-lime',
-    bodyColor: 'text-muted',
+    card: styles.serviceDark,
+    accent: styles.accentLime,
   },
   {
     number: '02',
     title: 'Art Direction',
     body: 'Zine layouts, neon-noir stencils, raw grit, customized spray branding, and character design.',
     icon: zapBlack,
-    card: 'bg-sand text-black',
-    numberColor: 'text-black',
-    bodyColor: 'text-black',
+    card: styles.serviceSand,
+    accent: styles.accentBlack,
   },
   {
     number: '03',
     title: 'Interactive Havoc',
     body: 'Immersive installations, alternative controllers, and digital-physical street hacks.',
     icon: zapPink,
-    card: 'bg-steel text-white',
-    numberColor: 'text-pink',
-    bodyColor: 'text-muted',
+    card: styles.serviceDark,
+    accent: styles.accentPink,
   },
 ]
 
@@ -72,46 +72,44 @@ const quotes = [
     quote: `"This isn't a game development workflow. It's digital trespassing. Horrible, noisy, and highly addictive."`,
     source: '- CORE RETRO REVIEWS',
     badge: '9.5 / 10',
-    card: 'bg-sand text-black',
-    sourceColor: 'text-black',
+    card: styles.quoteSand,
   },
   {
     quote: `"I showed Death by Spraypaint to our CFO. He cried. We immediately doubled down on our safety orange dye reserves."`,
     source: '- PUNK ZINE WEEKLY',
     badge: 'RIOT PICK',
-    card: 'bg-ink text-white',
-    sourceColor: 'text-muted',
+    card: styles.quoteInk,
   },
 ]
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-ink">
-      <img src={heroImage} alt="" className="absolute inset-0 size-full object-cover opacity-12" />
-      <div className="container-page relative flex min-h-[760px] flex-col items-center gap-12 py-16 lg:flex-row">
-        <div className="flex w-full flex-col items-start gap-6 lg:w-[560px] lg:shrink-0">
-          <div className="flex flex-wrap items-center gap-3">
+    <section className={styles.hero}>
+      <img src={heroImage} alt="" className={styles.heroBg} />
+      <div className={cx('container', styles.heroInner)}>
+        <div className={styles.heroText}>
+          <div className={ui.tagRow}>
             <ZineTag>Critical damaged game lab</ZineTag>
-            <p className="p-1 font-scrawl text-2xl text-pink">STREET CO-OP EST. 2024</p>
+            <p className={styles.heroScrawl}>STREET CO-OP EST. 2024</p>
           </div>
-          <div className="flex w-full flex-col gap-4">
-            <h1 className="text-5xl leading-[0.95] font-extrabold uppercase sm:text-[72px]">
+          <div className={styles.titleBlock}>
+            <h1 className={ui.h1}>
               We make
               <br />
               rebellious
               <br />
               games
             </h1>
-            <div className="flex items-center gap-4">
-              <img src={lineLime} alt="" width={100} height={3} className="w-[100px] shrink-0" />
-              <p className="text-lg font-bold uppercase text-lime">No rules. No suites. No sellouts.</p>
+            <div className={styles.slogan}>
+              <img src={lineLime} alt="" width={100} height={3} />
+              <p>No rules. No suites. No sellouts.</p>
             </div>
           </div>
-          <p className="leading-normal text-muted">
+          <p className={styles.heroBody}>
             Brown Sheep Creatives is an indie collective carving graffiti into the stale landscape of modern gaming. We
             build gritty, high-octane interactive nightmares and neon dreams on cardboard budgets.
           </p>
-          <div className="flex flex-wrap gap-4">
+          <div className={ui.buttonRow}>
             <Button to="/games" variant="pink">
               Play the demos
             </Button>
@@ -121,17 +119,13 @@ function Hero() {
           </div>
         </div>
 
-        <div className="relative aspect-square w-full max-w-[520px] overflow-hidden border-2 border-black bg-steel">
-          <img
-            src={heroImage}
-            alt="Cyber sheep poster for Sheep Revolution 2099"
-            className="size-full border-2 border-black object-cover"
-          />
-          <div className="absolute inset-x-[18px] bottom-[18px] flex flex-col gap-2 border-2 border-black bg-ink p-4 font-bold">
-            <p className="text-xl uppercase sm:text-2xl">Sheep Revolution 2099</p>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm">[ VERSION_ALPHA_0.4.9 ]</p>
-              <p className="uppercase text-orange">Street date coming</p>
+        <div className={styles.poster}>
+          <img src={heroImage} alt="Cyber sheep poster for Sheep Revolution 2099" className={styles.posterImage} />
+          <div className={styles.posterCaption}>
+            <p className={styles.posterTitle}>Sheep Revolution 2099</p>
+            <div className={styles.posterMeta}>
+              <p className={styles.version}>[ VERSION_ALPHA_0.4.9 ]</p>
+              <p className={styles.streetDate}>Street date coming</p>
             </div>
           </div>
         </div>
@@ -142,15 +136,15 @@ function Hero() {
 
 function GamesShowcase() {
   return (
-    <section className="bg-ink">
-      <div className="container-page flex flex-col gap-10 pb-20 pt-16">
+    <section className={styles.section}>
+      <div className={cx('container', styles.sectionInner)}>
         <SectionHeading
           tag="Current projects"
           tagTone="pink"
           title="Featured riots"
           scrawl="Press PLAY to start a revolution"
         />
-        <div className="grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className={styles.gamesGrid}>
           {featuredGames.map((game) => (
             <GameCard key={game.slug} game={game} />
           ))}
@@ -162,13 +156,13 @@ function GamesShowcase() {
 
 function Manifesto() {
   return (
-    <section className="relative border-y border-black">
-      <img src={manifestoImage} alt="" className="absolute inset-0 size-full object-cover" />
-      <div className="absolute inset-0 bg-black/35" />
-      <div className="container-page relative flex min-h-[560px] items-end py-20">
-        <div className="flex flex-col gap-3 border-2 border-black bg-lime p-6 font-bold text-black shadow-hard-sm">
-          <p className="text-2xl uppercase">100% untethered</p>
-          <p className="text-sm">No corporate publisher. Powered entirely by our player pack.</p>
+    <section className={styles.manifesto}>
+      <img src={manifestoImage} alt="" className={styles.manifestoBg} />
+      <div className={styles.manifestoShade} />
+      <div className={cx('container', styles.manifestoInner)}>
+        <div className={styles.sticker}>
+          <p className={styles.stickerTitle}>100% untethered</p>
+          <p className={styles.stickerBody}>No corporate publisher. Powered entirely by our player pack.</p>
         </div>
       </div>
     </section>
@@ -177,26 +171,23 @@ function Manifesto() {
 
 function Services() {
   return (
-    <section className="bg-ink">
-      <div className="container-page flex flex-col gap-10 pb-20 pt-16">
+    <section className={styles.section}>
+      <div className={cx('container', styles.sectionInner)}>
         <SectionHeading tag="Capabilities" tagTone="orange-dark" title="We cut through the static" align="center">
-          <p className="text-lg text-muted">
+          <p className={styles.capabilitiesIntro}>
             Need raw creative fuel? We don't just consult-we riot. Reach out for custom collaborations, interactive
             installations, and extreme aesthetics.
           </p>
         </SectionHeading>
-        <div className="grid items-start gap-6 md:grid-cols-3">
+        <div className={styles.serviceGrid}>
           {services.map((service) => (
-            <article
-              key={service.number}
-              className={`flex flex-col gap-6 border-2 border-black p-8 shadow-hard ${service.card}`}
-            >
-              <div className="flex items-center justify-between">
-                <p className={`text-[40px] font-bold ${service.numberColor}`}>{service.number}</p>
-                <img src={service.icon} alt="" width={24} height={24} className="size-6" />
+            <article key={service.number} className={cx(styles.service, service.card)}>
+              <div className={styles.serviceTop}>
+                <p className={cx(styles.serviceNumber, service.accent)}>{service.number}</p>
+                <img src={service.icon} alt="" width={24} height={24} />
               </div>
-              <h3 className="text-[28px] font-bold uppercase">{service.title}</h3>
-              <p className={`leading-normal ${service.bodyColor}`}>{service.body}</p>
+              <h3 className={styles.serviceTitle}>{service.title}</h3>
+              <p className={styles.serviceBody}>{service.body}</p>
             </article>
           ))}
         </div>
@@ -207,16 +198,16 @@ function Services() {
 
 function Team() {
   return (
-    <section className="bg-ink">
-      <div className="container-page flex flex-col gap-10 pb-20 pt-16">
+    <section className={styles.section}>
+      <div className={cx('container', styles.sectionInner)}>
         <SectionHeading
           tag="Wanted dead or alive"
           tagTone="lime"
           title="The rebel pack"
           scrawl="No neckties allowed."
-          scrawlClassName="text-pink"
+          scrawlColor="pink"
         />
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className={styles.teamGrid}>
           {team.map((member) => (
             <TeamMemberCard key={member.name} member={member} />
           ))}
@@ -228,21 +219,19 @@ function Team() {
 
 function Testimonials() {
   return (
-    <section className="border-y border-black bg-steel">
-      <div className="container-page flex flex-col gap-10 py-16">
-        <div className="flex flex-col items-center gap-4 text-center">
+    <section className={styles.testimonials}>
+      <div className={cx('container', styles.testimonialsInner)}>
+        <div className={styles.testimonialsHead}>
           <ZineTag tone="pink">Wall of noise</ZineTag>
-          <h2 className="text-4xl font-extrabold uppercase md:text-5xl">What the squares are saying</h2>
+          <h2 className={ui.h2}>What the squares are saying</h2>
         </div>
-        <div className="grid items-start gap-6 md:grid-cols-2">
+        <div className={styles.quoteGrid}>
           {quotes.map((item) => (
-            <figure key={item.source} className={`flex flex-col gap-6 border-2 border-black p-10 shadow-hard ${item.card}`}>
-              <blockquote className="text-2xl leading-[1.3]">{item.quote}</blockquote>
-              <figcaption className="flex items-center justify-between gap-4">
-                <span className={`text-sm font-bold uppercase ${item.sourceColor}`}>{item.source}</span>
-                <span className="border-2 border-black bg-lime px-3 py-1.5 font-bold whitespace-nowrap text-black">
-                  {item.badge}
-                </span>
+            <figure key={item.source} className={cx(styles.quote, item.card)}>
+              <blockquote className={styles.quoteText}>{item.quote}</blockquote>
+              <figcaption className={styles.quoteFooter}>
+                <span className={styles.quoteSource}>{item.source}</span>
+                <span className={styles.quoteBadge}>{item.badge}</span>
               </figcaption>
             </figure>
           ))}

@@ -1,0 +1,141 @@
+.section {
+  background: var(--ink);
+}
+
+/* ---------- Hero ---------- */
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  padding-block: 96px;
+}
+.heroScrawl {
+  font-family: var(--font-scrawl);
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--pink);
+}
+.headline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lime {
+  color: var(--lime);
+}
+
+/* ---------- Principles ---------- */
+.principles {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding-block: 80px;
+}
+.principle {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-bottom: 1px solid var(--steel);
+  padding-bottom: 32px;
+}
+@media (min-width: 640px) {
+  .principle {
+    flex-direction: row;
+    align-items: center;
+    gap: 48px;
+  }
+}
+.number {
+  width: 120px;
+  flex-shrink: 0;
+  font-size: 60px;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--lime);
+}
+@media (min-width: 640px) {
+  .number {
+    font-size: 72px;
+  }
+}
+.principleText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.principleTitle {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+@media (min-width: 640px) {
+  .principleTitle {
+    font-size: 32px;
+    line-height: calc(2 / 1.5);
+  }
+}
+.principleBody {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Pull quote ---------- */
+.pullQuote {
+  border-block: 1px solid #000;
+  background: var(--steel);
+}
+.pullQuoteText {
+  padding-block: 80px;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .pullQuoteText {
+    font-size: 48px;
+  }
+}
+
+/* ---------- Against / for ---------- */
+.stance {
+  display: grid;
+  gap: 48px;
+  padding-block: 80px;
+}
+@media (min-width: 768px) {
+  .stance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 80px;
+  }
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.item {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+@media (min-width: 640px) {
+  .item {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+.against {
+  color: var(--muted);
+  text-decoration: line-through;
+}

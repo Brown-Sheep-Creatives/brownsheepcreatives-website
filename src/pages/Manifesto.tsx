@@ -1,5 +1,8 @@
 import SectionBanner from '../components/SectionBanner'
 import Seo from '../components/Seo'
+import ui from '../styles/ui.module.css'
+import { cx } from '../utils/cx'
+import styles from './Manifesto.module.css'
 import ZineTag from '../components/ZineTag'
 
 const principles = [
@@ -40,15 +43,15 @@ const defending = ['Raw Indie Engine Sweat', 'Alternative Neon Controllers', 'Zi
 
 function ManifestoHero() {
   return (
-    <section className="bg-ink">
-      <div className="container-page flex flex-col items-start gap-10 py-24">
-        <div className="flex flex-wrap items-center gap-3">
+    <section className={styles.section}>
+      <div className={cx('container', styles.heroInner)}>
+        <div className={ui.tagRow}>
           <ZineTag shadow={false}>Unconditional rebellion</ZineTag>
-          <p className="font-scrawl text-2xl text-pink">NO INVESTORS. NO BOARDROOMS.</p>
+          <p className={styles.heroScrawl}>NO INVESTORS. NO BOARDROOMS.</p>
         </div>
-        <h1 className="flex flex-col gap-3 text-5xl leading-[0.95] font-extrabold uppercase sm:text-[72px]">
+        <h1 className={cx(ui.h1, styles.headline)}>
           <span>We don't</span>
-          <span className="text-lime">Follow rules.</span>
+          <span className={styles.lime}>Follow rules.</span>
           <span>We break them.</span>
         </h1>
       </div>
@@ -58,19 +61,14 @@ function ManifestoHero() {
 
 function Principles() {
   return (
-    <section className="bg-ink">
-      <ol className="container-page flex flex-col gap-12 py-20">
+    <section className={styles.section}>
+      <ol className={cx('container', styles.principles)}>
         {principles.map((principle, index) => (
-          <li
-            key={principle.title}
-            className="flex flex-col gap-4 border-b border-steel pb-8 sm:flex-row sm:items-center sm:gap-12"
-          >
-            <span className="w-[120px] shrink-0 text-6xl font-extrabold text-lime sm:text-[72px]">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <div className="flex flex-col gap-3">
-              <h2 className="text-2xl font-bold uppercase sm:text-[32px]">{principle.title}</h2>
-              <p className="text-lg leading-[1.6] text-muted">{principle.body}</p>
+          <li key={principle.title} className={styles.principle}>
+            <span className={styles.number}>{String(index + 1).padStart(2, '0')}</span>
+            <div className={styles.principleText}>
+              <h2 className={styles.principleTitle}>{principle.title}</h2>
+              <p className={styles.principleBody}>{principle.body}</p>
             </div>
           </li>
         ))}
@@ -81,8 +79,8 @@ function Principles() {
 
 function PullQuote() {
   return (
-    <section className="border-y border-black bg-steel">
-      <blockquote className="container-page py-20 text-3xl leading-[1.1] font-extrabold uppercase md:text-5xl">
+    <section className={styles.pullQuote}>
+      <blockquote className={cx('container', styles.pullQuoteText)}>
         "We would rather ship an interactive nightmare that tears the graphics card in two than cooperate with a cozy
         puzzle that calms your heartbeat."
       </blockquote>
@@ -92,27 +90,27 @@ function PullQuote() {
 
 function RebelStance() {
   return (
-    <section className="bg-ink">
-      <div className="container-page grid gap-12 py-20 md:grid-cols-2 md:gap-20">
-        <div className="flex flex-col items-start gap-6">
+    <section className={styles.section}>
+      <div className={cx('container', styles.stance)}>
+        <div className={styles.column}>
           <ZineTag tone="pink-dark" shadow={false}>
             What we vandalize &amp; destroy
           </ZineTag>
-          <ul className="flex flex-col gap-6">
+          <ul className={styles.list}>
             {against.map((item) => (
-              <li key={item} className="text-xl font-bold text-muted uppercase line-through sm:text-2xl">
+              <li key={item} className={cx(styles.item, styles.against)}>
                 {item}
               </li>
             ))}
           </ul>
         </div>
-        <div className="flex flex-col items-start gap-6">
+        <div className={styles.column}>
           <ZineTag tone="lime" shadow={false}>
             What we build &amp; defend
           </ZineTag>
-          <ul className="flex flex-col gap-6">
+          <ul className={styles.list}>
             {defending.map((item) => (
-              <li key={item} className="text-xl font-bold uppercase sm:text-2xl">
+              <li key={item} className={styles.item}>
                 * {item}
               </li>
             ))}

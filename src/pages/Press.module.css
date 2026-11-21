@@ -1,0 +1,228 @@
+.section {
+  background: var(--ink);
+}
+
+/* ---------- Hero ---------- */
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  padding-block: 80px;
+}
+.heroScrawl {
+  font-family: var(--font-scrawl);
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--lime);
+}
+.lime {
+  color: var(--lime);
+}
+.heroBody {
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Fact sheet ---------- */
+.factsInner {
+  display: grid;
+  gap: 40px;
+  padding-block: 80px;
+}
+@media (min-width: 1024px) {
+  .factsInner {
+    grid-template-columns: 400px 1fr;
+  }
+}
+.factCard {
+  align-self: start;
+  border: 2px solid #000;
+  background: var(--steel);
+  padding: 32px;
+  box-shadow: var(--shadow-hard);
+}
+.breakAll {
+  word-break: break-all;
+}
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.aboutTitle {
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.aboutBody {
+  font-size: 18px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 0.85);
+}
+.historyTitle {
+  padding-top: 16px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.history li {
+  display: flex;
+  gap: 12px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.history li span {
+  color: var(--lime);
+}
+
+/* ---------- Logos ---------- */
+.assets {
+  scroll-margin-top: 96px;
+  border-block: 2px solid #000;
+  background: var(--steel);
+}
+.assetsInner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-block: 80px;
+}
+.logoGrid {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .logoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.logoCard {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid #000;
+  background: var(--ink);
+  box-shadow: var(--shadow-hard);
+}
+.logoPreview {
+  display: flex;
+  height: 220px;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid #000;
+  padding: 32px;
+}
+.logoPreview img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.previewSteel {
+  background: var(--steel);
+}
+.previewInk {
+  background: var(--ink);
+}
+.logoFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+}
+.logoLabel {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ---------- Game kits ---------- */
+.kitsInner {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding-block: 80px;
+}
+.kit {
+  display: flex;
+  scroll-margin-top: 112px;
+  flex-direction: column;
+  gap: 24px;
+}
+.kitHead {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .kitHead {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+.kitMeta {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+.kitTitle {
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.kitLink {
+  font-family: var(--font-scrawl);
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--lime);
+}
+.kitLink:hover {
+  text-decoration: underline;
+}
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .shots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.shot {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #000;
+}
+.shot img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.download {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.6);
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 150ms var(--ease);
+}
+.shot:hover .download {
+  opacity: 1;
+}

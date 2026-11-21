@@ -1,16 +1,19 @@
 import Button from '../components/Button'
 import ZineTag from '../components/ZineTag'
+import ui from '../styles/ui.module.css'
+import { cx } from '../utils/cx'
+import styles from './Placeholder.module.css'
 
-/** Temporary page for routes whose Figma frames haven't been implemented yet (and for 404s). */
+/** Fallback page for 404s and content that isn't built yet. */
 export default function Placeholder({ title, tag = 'Under construction' }: { title: string; tag?: string }) {
   return (
-    <section className="bg-ink">
-      <div className="container-page flex min-h-[60vh] flex-col items-start justify-center gap-8 py-24">
-        <div className="flex flex-wrap items-center gap-3">
+    <section className={styles.section}>
+      <div className={cx('container', styles.inner)}>
+        <div className={ui.tagRow}>
           <ZineTag>{tag}</ZineTag>
-          <p className="font-scrawl text-2xl text-pink">Spray still drying.</p>
+          <p className={styles.scrawl}>Spray still drying.</p>
         </div>
-        <h1 className="text-5xl leading-[0.95] font-extrabold uppercase sm:text-[72px]">{title}</h1>
+        <h1 className={ui.h1}>{title}</h1>
         <Button to="/" variant="outline">
           Back to base
         </Button>

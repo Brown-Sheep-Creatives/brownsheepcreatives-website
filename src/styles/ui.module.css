@@ -1,0 +1,141 @@
+/*
+ * Shared building blocks used by several pages (headings, filter pills, fact sheets…).
+ * Import with:  import ui from '../styles/ui.module.css'  →  className={ui.h1}
+ */
+
+/* Big page title: 48px → 72px */
+.h1 {
+  font-size: 48px;
+  line-height: 0.95;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (min-width: 640px) {
+  .h1 {
+    font-size: 72px;
+  }
+}
+
+/* Hand-drawn "Protest Riot" page title: 60px → 96px */
+.h1Riot {
+  font-family: var(--font-riot);
+  font-size: 60px;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+@media (min-width: 640px) {
+  .h1Riot {
+    font-size: 96px;
+  }
+}
+
+/* Section title: 36px → 48px */
+.h2 {
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .h2 {
+    font-size: 48px;
+    line-height: 1;
+  }
+}
+
+/* Handwritten accent text */
+.scrawl {
+  font-family: var(--font-scrawl);
+  font-size: 24px;
+  line-height: 32px;
+}
+
+/* Row of items that wraps on small screens (tag + scrawl above titles) */
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Tilted sticker badge (Protest Riot) */
+.badge {
+  display: inline-block;
+  transform: rotate(-2deg);
+  border: 3px solid #000;
+  padding: 6px 16px;
+  font-family: var(--font-riot);
+  font-size: 16px;
+  line-height: 24px;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+/* Filter pills (games + news) */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.filter {
+  cursor: pointer;
+  border: 3px solid #000;
+  padding: 12px 24px;
+  background: var(--steel);
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+.filter:hover {
+  background: var(--ink);
+}
+.filterActive,
+.filterActive:hover {
+  background: var(--lime);
+  color: #000;
+}
+
+/* Label/value list (game + press fact sheets) */
+.factList {
+  display: flex;
+  flex-direction: column;
+}
+.factList > * + * {
+  border-top: 1px solid #000;
+}
+.factRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.factLabel {
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.factValue {
+  font-weight: 700;
+  text-align: right;
+}
+
+/* "< BACK TO …" link */
+.backLink {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+.backLink:hover {
+  color: var(--lime);
+}

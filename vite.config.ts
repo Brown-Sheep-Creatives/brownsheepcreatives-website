@@ -1,10 +1,9 @@
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react()],
   // Only these .env variables are exposed to the browser (they end up in the public site),
   // so never add secret keys to this list.
   envPrefix: [

@@ -14,6 +14,9 @@ import TeamMemberCard, { type TeamMember } from '../components/TeamMemberCard'
 import ZineTag from '../components/ZineTag'
 import { Link } from 'react-router'
 import Seo from '../components/Seo'
+import ui from '../styles/ui.module.css'
+import { cx } from '../utils/cx'
+import styles from './ThePack.module.css'
 
 const pack: TeamMember[] = [
   {
@@ -83,22 +86,22 @@ const roles = [
 
 function PackHero() {
   return (
-    <section className="bg-ink">
-      <div className="container-page flex flex-col items-start gap-8 py-20">
-        <div className="flex flex-wrap items-center gap-3">
+    <section className={styles.section}>
+      <div className={cx('container', styles.heroInner)}>
+        <div className={ui.tagRow}>
           <ZineTag>Rebels dead or alive</ZineTag>
-          <p className="font-scrawl text-2xl text-lime">WANTED AT ALL HOURS</p>
+          <p className={styles.heroScrawl}>WANTED AT ALL HOURS</p>
         </div>
-        <h1 className="text-5xl leading-[0.95] font-extrabold uppercase sm:text-[72px]">
+        <h1 className={ui.h1}>
           Meet the
           <br />
           rebel pack
         </h1>
-        <p className="max-w-[760px] leading-normal text-muted">
+        <p className={styles.heroBody}>
           We're the makers of Death by Spraypaint, Concrete Nightmares, and Asphalt Rush-built by a small, loud team
           that treats every game like a street-level intervention.
         </p>
-        <div className="flex flex-wrap gap-4">
+        <div className={ui.buttonRow}>
           <Button to="/games" variant="pink">
             Play the demos
           </Button>
@@ -113,16 +116,16 @@ function PackHero() {
 
 function TeamGrid() {
   return (
-    <section className="bg-ink">
-      <div className="container-page flex flex-col gap-10 py-16">
+    <section className={styles.section}>
+      <div className={cx('container', styles.teamInner)}>
         <SectionHeading
           tag="Wanted dead or alive"
           tagTone="lime"
           title="The rebel pack"
           scrawl="No neckties allowed."
-          scrawlClassName="text-pink"
+          scrawlColor="pink"
         />
-        <div className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className={styles.teamGrid}>
           {pack.map((member) => (
             <TeamMemberCard key={member.name} member={member} />
           ))}
@@ -134,20 +137,15 @@ function TeamGrid() {
 
 function CultureCollage() {
   return (
-    <section className="border-y-2 border-black bg-steel">
-      <div className="container-page flex flex-col items-start gap-10 py-20">
-        <div className="flex flex-col items-start gap-4">
+    <section className={styles.collage}>
+      <div className={cx('container', styles.steelInner)}>
+        <div className={styles.heading}>
           <ZineTag tone="lime">Inside the bunker</ZineTag>
-          <h2 className="text-4xl font-extrabold uppercase md:text-5xl">We live to shatter rules</h2>
+          <h2 className={ui.h2}>We live to shatter rules</h2>
         </div>
-        <div className="grid w-full gap-6 md:grid-cols-3">
+        <div className={styles.threeUp}>
           {bunkerPhotos.map((photo) => (
-            <img
-              key={photo.src}
-              src={photo.src}
-              alt={photo.alt}
-              className="h-[360px] w-full border-2 border-black object-cover"
-            />
+            <img key={photo.src} src={photo.src} alt={photo.alt} className={styles.photo} />
           ))}
         </div>
       </div>
@@ -157,12 +155,12 @@ function CultureCollage() {
 
 function Community() {
   return (
-    <section className="border-b-2 border-black bg-ink">
-      <div className="container-page grid gap-6 py-16 md:grid-cols-3">
+    <section className={styles.community}>
+      <div className={cx('container', styles.stats)}>
         {community.map((stat) => (
-          <div key={stat.label} className="flex flex-col gap-4 border-2 border-black bg-steel p-10">
-            <p className="text-6xl font-extrabold text-pink">{stat.value}</p>
-            <p className="text-sm font-bold">{stat.label}</p>
+          <div key={stat.label} className={styles.stat}>
+            <p className={styles.statValue}>{stat.value}</p>
+            <p className={styles.statLabel}>{stat.label}</p>
           </div>
         ))}
       </div>
@@ -172,21 +170,18 @@ function Community() {
 
 function Careers() {
   return (
-    <section id="careers" className="scroll-mt-24 bg-steel">
-      <div className="container-page flex flex-col items-start gap-10 py-20">
-        <div className="flex flex-col items-start gap-4">
+    <section id="careers" className={styles.careers}>
+      <div className={cx('container', styles.steelInner)}>
+        <div className={styles.heading}>
           <ZineTag>Now hiring outlaws</ZineTag>
-          <h2 className="text-4xl font-extrabold uppercase md:text-5xl">Enlist in our revolution</h2>
+          <h2 className={ui.h2}>Enlist in our revolution</h2>
         </div>
-        <div className="grid w-full gap-6 md:grid-cols-3">
+        <div className={styles.threeUp}>
           {roles.map((role) => (
-            <article key={role.title} className="flex flex-col gap-5 border-2 border-black bg-ink p-8">
-              <h3 className="text-[22px] font-bold uppercase">{role.title}</h3>
-              <p className="text-sm leading-normal text-muted">{role.body}</p>
-              <Link
-                to="/contact?topic=careers"
-                className="mt-auto border-2 border-black bg-lime py-2.5 text-center text-sm font-bold text-black uppercase transition hover:-translate-y-0.5 hover:shadow-hard-sm"
-              >
+            <article key={role.title} className={styles.role}>
+              <h3 className={styles.roleTitle}>{role.title}</h3>
+              <p className={styles.roleBody}>{role.body}</p>
+              <Link to="/contact?topic=careers" className={styles.roleCta}>
                 Hijack the role
               </Link>
             </article>

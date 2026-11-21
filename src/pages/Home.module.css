@@ -1,0 +1,349 @@
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+}
+.heroBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.12;
+}
+.heroInner {
+  position: relative;
+  display: flex;
+  min-height: 760px;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding-block: 64px;
+}
+@media (min-width: 1024px) {
+  .heroInner {
+    flex-direction: row;
+  }
+}
+.heroText {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+@media (min-width: 1024px) {
+  .heroText {
+    width: 560px;
+    flex-shrink: 0;
+  }
+}
+.heroScrawl {
+  padding: 4px;
+  font-family: var(--font-scrawl);
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--pink);
+}
+.titleBlock {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 16px;
+}
+.slogan {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.slogan img {
+  width: 100px;
+  flex-shrink: 0;
+}
+.slogan p {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.heroBody {
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.poster {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2px solid #000;
+  background: var(--steel);
+}
+.posterImage {
+  width: 100%;
+  height: 100%;
+  border: 2px solid #000;
+  object-fit: cover;
+}
+.posterCaption {
+  position: absolute;
+  inset-inline: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 2px solid #000;
+  background: var(--ink);
+  padding: 16px;
+  font-weight: 700;
+}
+.posterTitle {
+  font-size: 20px;
+  line-height: 28px;
+  text-transform: uppercase;
+}
+@media (min-width: 640px) {
+  .posterTitle {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+.posterMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.version {
+  font-size: 14px;
+  line-height: 20px;
+}
+.streetDate {
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+/* ---------- Shared section layout ---------- */
+.section {
+  background: var(--ink);
+}
+.sectionInner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-top: 64px;
+  padding-bottom: 80px;
+}
+
+.gamesGrid {
+  display: grid;
+  align-items: start;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .gamesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .gamesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Manifesto strip ---------- */
+.manifesto {
+  position: relative;
+  border-block: 1px solid #000;
+}
+.manifestoBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.manifestoShade {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.35);
+}
+.manifestoInner {
+  position: relative;
+  display: flex;
+  min-height: 560px;
+  align-items: flex-end;
+  padding-block: 80px;
+}
+.sticker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 2px solid #000;
+  background: var(--lime);
+  padding: 24px;
+  font-weight: 700;
+  color: #000;
+  box-shadow: var(--shadow-hard-sm);
+}
+.stickerTitle {
+  font-size: 24px;
+  line-height: 32px;
+  text-transform: uppercase;
+}
+.stickerBody {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---------- Capabilities ---------- */
+.capabilitiesIntro {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--muted);
+}
+.serviceGrid {
+  display: grid;
+  align-items: start;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .serviceGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border: 2px solid #000;
+  padding: 32px;
+  box-shadow: var(--shadow-hard);
+}
+.serviceDark {
+  background: var(--steel);
+  color: #fff;
+}
+.serviceSand {
+  background: var(--sand);
+  color: #000;
+}
+.serviceTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.serviceTop img {
+  width: 24px;
+  height: 24px;
+}
+.serviceNumber {
+  font-size: 40px;
+  font-weight: 700;
+}
+.accentLime {
+  color: var(--lime);
+}
+.accentPink {
+  color: var(--pink);
+}
+.accentBlack {
+  color: #000;
+}
+.serviceTitle {
+  font-size: 28px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.serviceBody {
+  line-height: 1.5;
+}
+.serviceDark .serviceBody {
+  color: var(--muted);
+}
+
+.teamGrid {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .teamGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Testimonials ---------- */
+.testimonials {
+  border-block: 1px solid #000;
+  background: var(--steel);
+}
+.testimonialsInner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-block: 64px;
+}
+.testimonialsHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.quoteGrid {
+  display: grid;
+  align-items: start;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .quoteGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border: 2px solid #000;
+  padding: 40px;
+  box-shadow: var(--shadow-hard);
+}
+.quoteSand {
+  background: var(--sand);
+  color: #000;
+}
+.quoteInk {
+  background: var(--ink);
+  color: #fff;
+}
+.quoteText {
+  font-size: 24px;
+  line-height: 1.3;
+}
+.quoteFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.quoteSource {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.quoteInk .quoteSource {
+  color: var(--muted);
+}
+.quoteBadge {
+  border: 2px solid #000;
+  background: var(--lime);
+  padding: 6px 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #000;
+}

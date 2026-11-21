@@ -1,0 +1,84 @@
+.card {
+  display: flex;
+  width: 100%;
+  scroll-margin-top: 112px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid #000;
+  border-radius: 4px;
+  background: var(--steel);
+  box-shadow: var(--shadow-hard);
+}
+
+.media {
+  overflow: hidden;
+  border-bottom: 2px solid #000;
+}
+.image {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  transition: scale 300ms var(--ease);
+}
+.image:hover {
+  scale: 1.05;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.genreRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.genre {
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+.platforms {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+.platforms img {
+  width: 16px;
+  height: 16px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.title a:hover {
+  color: var(--lime);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag {
+  border: 1px solid #000;
+  background: var(--ink);
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

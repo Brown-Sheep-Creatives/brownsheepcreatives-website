@@ -1,13 +1,15 @@
 import type { ReactNode } from 'react'
+import { cx } from '../utils/cx'
+import styles from './ZineTag.module.css'
 
 type Tone = 'orange' | 'orange-dark' | 'pink' | 'pink-dark' | 'lime'
 
 const tones: Record<Tone, string> = {
-  orange: 'bg-orange text-white',
-  'orange-dark': 'bg-orange text-black',
-  pink: 'bg-pink text-white',
-  'pink-dark': 'bg-pink text-black',
-  lime: 'bg-lime text-black',
+  orange: styles.orange,
+  'orange-dark': styles.orangeDark,
+  pink: styles.pink,
+  'pink-dark': styles.pinkDark,
+  lime: styles.lime,
 }
 
 type ZineTagProps = {
@@ -19,11 +21,5 @@ type ZineTagProps = {
 
 /** Small boxed label, used above section titles. */
 export default function ZineTag({ children, tone = 'orange', shadow = true }: ZineTagProps) {
-  return (
-    <span
-      className={`inline-flex shrink-0 rounded-[2px] border-2 border-black px-4 py-1.5 text-sm font-bold uppercase whitespace-nowrap ${shadow ? 'shadow-hard-sm' : ''} ${tones[tone]}`}
-    >
-      {children}
-    </span>
-  )
+  return <span className={cx(styles.tag, shadow && styles.shadow, tones[tone])}>{children}</span>
 }

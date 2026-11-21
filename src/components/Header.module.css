@@ -1,0 +1,133 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--steel);
+  background: var(--ink);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 20px;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.badge {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #000;
+  background: var(--orange);
+  font-family: var(--font-riot);
+  font-size: 24px;
+  line-height: 32px;
+  color: #000;
+}
+.wordmark {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .wordmark {
+    font-size: 20px;
+  }
+}
+
+/* Desktop navigation (≥1280px) */
+.desktopNav {
+  display: none;
+  align-items: center;
+  gap: 32px;
+}
+@media (min-width: 1280px) {
+  .desktopNav {
+    display: flex;
+  }
+}
+
+.link {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  transition: color 150ms var(--ease);
+}
+.link:hover,
+.active {
+  color: var(--lime);
+}
+
+/* Hamburger (<1280px) */
+.menuButton {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 2px solid #000;
+  background: var(--lime);
+}
+@media (min-width: 1280px) {
+  .menuButton {
+    display: none;
+  }
+}
+.bun {
+  width: 20px;
+  height: 2px;
+  background: #000;
+  transition:
+    transform 150ms var(--ease),
+    opacity 150ms var(--ease);
+}
+.open .bun:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.open .bun:nth-child(2) {
+  opacity: 0;
+}
+.open .bun:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile menu */
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-top: 1px solid var(--steel);
+  padding-top: 20px;
+  padding-bottom: 24px;
+}
+@media (min-width: 1280px) {
+  .mobileNav {
+    display: none;
+  }
+}
+.mobileLink {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+}
+.mobileCta {
+  align-self: flex-start;
+}

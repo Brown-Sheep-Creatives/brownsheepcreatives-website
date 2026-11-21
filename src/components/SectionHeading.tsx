@@ -1,4 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react'
+import ui from '../styles/ui.module.css'
+import { cx } from '../utils/cx'
+import styles from './SectionHeading.module.css'
 import ZineTag from './ZineTag'
 
 type SectionHeadingProps = {
@@ -7,7 +10,7 @@ type SectionHeadingProps = {
   title: ReactNode
   /** Handwritten accent shown on the right (left-aligned headings only). */
   scrawl?: string
-  scrawlClassName?: string
+  scrawlColor?: 'lime' | 'pink'
   align?: 'left' | 'center'
   children?: ReactNode
 }
@@ -17,27 +20,27 @@ export default function SectionHeading({
   tagTone,
   title,
   scrawl,
-  scrawlClassName = 'text-lime',
+  scrawlColor = 'lime',
   align = 'left',
   children,
 }: SectionHeadingProps) {
   if (align === 'center') {
     return (
-      <div className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-4 text-center">
+      <div className={styles.center}>
         <ZineTag tone={tagTone}>{tag}</ZineTag>
-        <h2 className="text-4xl font-extrabold uppercase md:text-5xl">{title}</h2>
+        <h2 className={ui.h2}>{title}</h2>
         {children}
       </div>
     )
   }
 
   return (
-    <div className="flex w-full flex-col justify-between gap-4 md:flex-row md:items-end">
-      <div className="flex max-w-[600px] flex-col items-start gap-4">
+    <div className={styles.left}>
+      <div className={styles.leftText}>
         <ZineTag tone={tagTone}>{tag}</ZineTag>
-        <h2 className="text-4xl font-extrabold uppercase md:text-5xl">{title}</h2>
+        <h2 className={ui.h2}>{title}</h2>
       </div>
-      {scrawl && <p className={`p-1 font-scrawl text-2xl ${scrawlClassName}`}>{scrawl}</p>}
+      {scrawl && <p className={cx(styles.scrawl, styles[scrawlColor])}>{scrawl}</p>}
     </div>
   )
 }

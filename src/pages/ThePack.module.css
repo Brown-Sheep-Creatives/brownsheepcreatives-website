@@ -1,0 +1,160 @@
+.section {
+  background: var(--ink);
+}
+
+/* ---------- Hero ---------- */
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  padding-block: 80px;
+}
+.heroScrawl {
+  font-family: var(--font-scrawl);
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--lime);
+}
+.heroBody {
+  max-width: 760px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- Team ---------- */
+.teamInner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-block: 64px;
+}
+.teamGrid {
+  display: grid;
+  gap: 40px 24px;
+}
+@media (min-width: 768px) {
+  .teamGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .teamGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Shared heading block (tag + title) */
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* ---------- Culture collage ---------- */
+.collage {
+  border-block: 2px solid #000;
+  background: var(--steel);
+}
+.steelInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  padding-block: 80px;
+}
+.threeUp {
+  display: grid;
+  width: 100%;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .threeUp {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.photo {
+  width: 100%;
+  height: 360px;
+  border: 2px solid #000;
+  object-fit: cover;
+}
+
+/* ---------- Community stats ---------- */
+.community {
+  border-bottom: 2px solid #000;
+  background: var(--ink);
+}
+.stats {
+  display: grid;
+  gap: 24px;
+  padding-block: 64px;
+}
+@media (min-width: 768px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 2px solid #000;
+  background: var(--steel);
+  padding: 40px;
+}
+.statValue {
+  font-size: 60px;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--pink);
+}
+.statLabel {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+/* ---------- Careers ---------- */
+.careers {
+  scroll-margin-top: 96px;
+  background: var(--steel);
+}
+.role {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 2px solid #000;
+  background: var(--ink);
+  padding: 32px;
+}
+.roleTitle {
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.roleBody {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.roleCta {
+  margin-top: auto;
+  border: 2px solid #000;
+  background: var(--lime);
+  padding-block: 10px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #000;
+  transition:
+    translate 150ms var(--ease),
+    box-shadow 150ms var(--ease);
+}
+.roleCta:hover {
+  translate: 0 -2px;
+  box-shadow: var(--shadow-hard-sm);
+}

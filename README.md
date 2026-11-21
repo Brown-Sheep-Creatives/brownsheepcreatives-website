@@ -2,7 +2,7 @@
 
 Official website of **Brown Sheep Creatives**, an indie game studio building gritty, high-octane rebellious games.
 
-Built with React, TypeScript, Vite and Tailwind CSS, implemented from the studio's Figma design.
+Built with React, TypeScript, Vite and CSS Modules, implemented from the studio's Figma design.
 
 ## Pages
 
@@ -63,11 +63,20 @@ src/
   data/         Content such as the games list (swap for a CMS/API later)
   pages/        One file per route
   services/     Calls to external services (newsletter…)
-  utils/        Small helpers (intro sound, intro state)
+  styles/       Global CSS (tokens, reset) and shared UI classes
+  utils/        Small helpers (class names, intro sound, intro state)
   lib/          Figma shader runtime — vendored, do not edit
 ```
 
-Design tokens (colors, fonts, shadows) are defined in `src/index.css` under `@theme`.
+## Styling
+
+- **CSS Modules:** each component has a matching file, e.g. `Footer.tsx` + `Footer.module.css`.
+  Class names are scoped to that component automatically, so they never clash.
+- **Global styles** (`src/styles/global.css`): design tokens as CSS variables (`--lime`, `--ink`, …),
+  base reset, the `.container` page gutter and `.sr-only`.
+- **Shared building blocks** (`src/styles/ui.module.css`): page titles, filter pills, fact sheets.
+- Breakpoints: `640px` (sm), `768px` (md), `1024px` (lg), `1280px` (xl), always `min-width`.
+- Combine classes with `cx()` from `src/utils/cx.ts`: `className={cx(styles.card, isActive && styles.active)}`.
 
 ## Editing content
 

@@ -1,0 +1,46 @@
+.button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid;
+  padding: 12px 20px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    translate 150ms var(--ease),
+    box-shadow 150ms var(--ease);
+}
+.button:hover {
+  translate: -2px -2px;
+  box-shadow: var(--shadow-hard-sm);
+}
+.button:active {
+  translate: 0 0;
+  box-shadow: none;
+}
+
+.lime {
+  background: var(--lime);
+  border-color: #000;
+  color: #000;
+}
+.pink {
+  background: var(--pink);
+  border-color: #000;
+  color: #fff;
+}
+.black {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+.outline {
+  background: var(--ink);
+  border-color: var(--lime);
+  color: var(--lime);
+}

@@ -1,0 +1,48 @@
+/* Left-aligned: tag + title on the left, scrawl on the right (stacked on mobile) */
+.left {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .left {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.leftText {
+  display: flex;
+  max-width: 600px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.scrawl {
+  padding: 4px;
+  font-family: var(--font-scrawl);
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.lime {
+  color: var(--lime);
+}
+.pink {
+  color: var(--pink);
+}
+
+/* Centered variant */
+.center {
+  display: flex;
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}

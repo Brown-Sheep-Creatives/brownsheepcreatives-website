@@ -1,9 +1,8 @@
-import bunker1 from '../assets/images/bunker-1.jpg'
-import bunker2 from '../assets/images/bunker-2.jpg'
-import catalogAsphaltRush from '../assets/images/catalog-asphalt-rush.jpg'
-import catalogConcreteNightmares from '../assets/images/catalog-concrete-nightmares.jpg'
-import catalogPlutosDoom from '../assets/images/catalog-plutos-doom.jpg'
-import projectBlackSheep from '../assets/images/project-black-sheep.jpg'
+import bunker1 from '../assets/images/bunker-1.webp'
+import catalogAsphaltRush from '../assets/images/catalog-asphalt-rush.webp'
+import catalogConcreteNightmares from '../assets/images/catalog-concrete-nightmares.webp'
+import catalogPlutosDoom from '../assets/images/catalog-plutos-doom.webp'
+import projectBlackSheep from '../assets/images/project-black-sheep.webp'
 
 /*
  * News & devlogs (DUMMY DATA — replace before launch, or load from a CMS).
@@ -98,19 +97,6 @@ export const newsPosts: NewsPost[] = [
     body: [
       { type: 'p', text: 'Plutos Doom is our love letter to synth music and shooters that do not apologise. Shoot on the beat and your damage multiplies.' },
       { type: 'p', text: 'Wishlist it now on Steam — it helps more than you know.' },
-    ],
-  },
-  {
-    slug: 'we-are-hiring-2026',
-    title: 'We are hiring: three outlaws wanted',
-    excerpt: 'Engine coder, stencil designer, synth trash sounder. No neckties. Remote-friendly.',
-    category: 'studio',
-    date: '2026-07-04',
-    author: 'SHEEP_04 // SPIKE',
-    image: bunker2,
-    body: [
-      { type: 'p', text: 'The pack is growing. We are looking for three people who care more about the feel of a jump than the shape of a spreadsheet.' },
-      { type: 'p', text: 'All roles are listed on The Pack page. Remote-friendly, flexible hours, unlimited arcade tokens.' },
     ],
   },
   {

@@ -1,6 +1,6 @@
 import { site } from '../config/site'
 
-export type ContactTopic = 'business' | 'press' | 'support' | 'careers'
+export type ContactTopic = 'business' | 'press' | 'support'
 
 export type ContactMessage = {
   topic: ContactTopic

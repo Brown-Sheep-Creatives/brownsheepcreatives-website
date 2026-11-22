@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import arrowLongBlack from '../assets/icons/arrow-long-black.svg'
 import underlineLime from '../assets/icons/underline-lime.svg'
-import projectBlackSheep from '../assets/images/project-black-sheep.jpg'
-import sheepRevolution from '../assets/images/game-sheep-revolution.jpg'
+import projectBlackSheep from '../assets/images/project-black-sheep.webp'
+import sheepRevolution from '../assets/images/game-sheep-revolution.webp'
 import Button from '../components/Button'
 import SectionBanner from '../components/SectionBanner'
 import Seo from '../components/Seo'
@@ -37,10 +37,11 @@ const flagshipShader = {
   manifest: concentricManifest,
 }
 
+// What the studio makes (no invented numbers while the studio is new).
 const stats = [
-  { value: '09', label: 'GAMES SNEAKED OUT' },
-  { value: '4.2M+', label: 'ACTIVE VANDALS IN CO-OP' },
-  { value: '37', label: 'STREET AWARDS HIJACKED' },
+  { value: '01', label: 'PREMIUM OFFLINE GAMES' },
+  { value: '02', label: 'LIVE-SERVICE WORLDS' },
+  { value: '03', label: 'OUR OWN PLATFORM & TOOLS' },
 ]
 
 const marqueeText = '* DEATH BY SPRAYPAINT * CONCRETE NIGHTMARES * ASPHALT RUSH'
@@ -105,7 +106,7 @@ function CatalogCard({ game }: { game: Game }) {
   return (
     <article id={game.slug} className={styles.card}>
       <Link to={`/games/${game.slug}`} className={styles.cardMedia}>
-        <img src={game.catalogImage} alt={`${game.title} key art`} className={styles.cardImage} />
+        <img src={game.catalogImage} alt={`${game.title} key art`} loading="lazy" className={styles.cardImage} />
       </Link>
       <div className={styles.cardBody}>
         <div className={styles.cardTop}>
@@ -179,7 +180,7 @@ function ComingSoonTeaser() {
           <span className={styles.streetDate}>STREET DATE COMING</span>
         </div>
         <div className={styles.teaserBox}>
-          <img src={projectBlackSheep} alt="Neon sheep sign in a dark alley" className={styles.teaserImage} />
+          <img src={projectBlackSheep} alt="Neon sheep sign in a dark alley" loading="lazy" className={styles.teaserImage} />
           <span className={styles.stamp}>{'CLASSIFIED // Q4 2026'}</span>
         </div>
       </div>

@@ -20,9 +20,8 @@ export const site = {
   /** Privacy-friendly analytics (Plausible) — only loaded after cookie consent. */
   analyticsDomain: env.ANALYTICS_DOMAIN ?? '',
   contactEmail,
-  /** Used by "Enlist project" / "Hijack the role" until a contact form or ATS is wired up. */
-  contactHref: contactEmail ? `mailto:${contactEmail}` : '/contact',
   steamUrl: env.STEAM_URL || '#',
+  discordUrl: env.DISCORD_URL || '#',
   channels: [
     { label: 'Discord Server', href: env.DISCORD_URL || '#' },
     { label: 'Steam Hub', href: env.STEAM_URL || '#' },

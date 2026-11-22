@@ -1,20 +1,40 @@
 const STORAGE_KEY = 'bsc-intro-seen'
 
-/** Whether the intro should play: once per browser session, never for reduced-motion users. */
+/** How long before a returning visitor sees the intro again. */
+const REPLAY_AFTER_DAYS = 30
+
+/**
+ * Whether the intro should play. It only plays when a visitor lands on the home page
+ * (not on a shared link to a game or devlog post), once every 30 days, and never for
+ * visitors who ask their device for reduced motion.
+ */
 export function shouldShowIntro(): boolean {
   if (typeof window === 'undefined') return false
+  if (window.location.pathname !== '/') return false
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
   try {
-    return sessionStorage.getItem(STORAGE_KEY) !== '1'
+    const seenAt = Number(localStorage.getItem(STORAGE_KEY))
+    if (!seenAt) return true
+    return Date.now() - seenAt > REPLAY_AFTER_DAYS * 24 * 60 * 60 * 1000
   } catch {
-    return true
+    // Storage blocked (some private modes): skip the intro rather than replay it on every page load.
+    return false
   }
 }
 
 export function markIntroSeen() {
   try {
-    sessionStorage.setItem(STORAGE_KEY, '1')
+    localStorage.setItem(STORAGE_KEY, String(Date.now()))
   } catch {
-    // Storage can be blocked (private mode); the intro will simply play again next load.
+    // Storage can be blocked; shouldShowIntro already skips the intro in that case.
+  }
+}
+
+/** Clears the "seen" flag so the intro plays on the next visit to the home page. */
+export function resetIntro() {
+  try {
+    localStorage.removeItem(STORAGE_KEY)
+  } catch {
+    // Ignore: nothing to reset.
   }
 }

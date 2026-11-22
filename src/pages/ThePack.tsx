@@ -1,18 +1,17 @@
-import bunker1 from '../assets/images/bunker-1.jpg'
-import bunker2 from '../assets/images/bunker-2.jpg'
-import bunker3 from '../assets/images/bunker-3.jpg'
-import packBuck from '../assets/images/pack-buck.jpg'
-import packDisco from '../assets/images/pack-disco.jpg'
-import packMarquee from '../assets/images/pack-marquee.jpg'
-import packRoxy from '../assets/images/pack-roxy.jpg'
-import packSabotage from '../assets/images/pack-sabotage.jpg'
-import packSpike from '../assets/images/pack-spike.jpg'
+import bunker1 from '../assets/images/bunker-1.webp'
+import bunker2 from '../assets/images/bunker-2.webp'
+import bunker3 from '../assets/images/bunker-3.webp'
+import packBuck from '../assets/images/pack-buck.webp'
+import packDisco from '../assets/images/pack-disco.webp'
+import packMarquee from '../assets/images/pack-marquee.webp'
+import packRoxy from '../assets/images/pack-roxy.webp'
+import packSabotage from '../assets/images/pack-sabotage.webp'
+import packSpike from '../assets/images/pack-spike.webp'
 import Button from '../components/Button'
 import SectionBanner from '../components/SectionBanner'
 import SectionHeading from '../components/SectionHeading'
 import TeamMemberCard, { type TeamMember } from '../components/TeamMemberCard'
 import ZineTag from '../components/ZineTag'
-import { Link } from 'react-router'
 import Seo from '../components/Seo'
 import ui from '../styles/ui.module.css'
 import { cx } from '../utils/cx'
@@ -63,25 +62,11 @@ const bunkerPhotos = [
   { src: bunker3, alt: 'Neon green rebel sheep graffiti on a concrete pillar' },
 ]
 
+// What we stand for. No invented numbers: swap in real stats (Discord members, wishlists) once they exist.
 const community = [
-  { value: '45K+', label: 'TUNNEL DISCORD REBELS' },
-  { value: '92%', label: 'CRITICAL SYNERGY INDEX' },
-  { value: '100%', label: 'UNPUBLISHER DEPENDENCY' },
-]
-
-const roles = [
-  {
-    title: 'Machine Sweat Coder',
-    body: 'Write low-level C++ engines with retro arcade physics. Strictly optimize CPU cycles, trash compiler limits.',
-  },
-  {
-    title: 'Neon Stencil Designer',
-    body: 'Build gorgeous zine layouts and graffiti graphics. Vandalize sterile corporate game screens with stencils.',
-  },
-  {
-    title: 'Synth Trash Sounder',
-    body: 'Convert industrial metal noise and digital glitch errors into roaring synth soundtracks.',
-  },
+  { value: '03', label: 'WAYS WE MAKE GAMES: PREMIUM, LIVE, PLATFORM' },
+  { value: 'DAY 1', label: 'BUILDING IN PUBLIC FROM THE START' },
+  { value: 'YOU', label: 'SHAPE WHAT WE BUILD NEXT' },
 ]
 
 function PackHero() {
@@ -98,12 +83,12 @@ function PackHero() {
           rebel pack
         </h1>
         <p className={styles.heroBody}>
-          We're the makers of Death by Spraypaint, Concrete Nightmares, and Asphalt Rush-built by a small, loud team
-          that treats every game like a street-level intervention.
+          We're a small, loud, independent team making premium games, live-service worlds, and the tech behind them,
+          treating every game like a street-level intervention.
         </p>
         <div className={ui.buttonRow}>
           <Button to="/games" variant="pink">
-            Play the demos
+            Explore our games
           </Button>
           <Button to="/manifesto" variant="outline">
             Read the manifesto
@@ -145,7 +130,7 @@ function CultureCollage() {
         </div>
         <div className={styles.threeUp}>
           {bunkerPhotos.map((photo) => (
-            <img key={photo.src} src={photo.src} alt={photo.alt} className={styles.photo} />
+            <img key={photo.src} src={photo.src} alt={photo.alt} loading="lazy" className={styles.photo} />
           ))}
         </div>
       </div>
@@ -168,43 +153,18 @@ function Community() {
   )
 }
 
-function Careers() {
-  return (
-    <section id="careers" className={styles.careers}>
-      <div className={cx('container', styles.steelInner)}>
-        <div className={styles.heading}>
-          <ZineTag>Now hiring outlaws</ZineTag>
-          <h2 className={ui.h2}>Enlist in our revolution</h2>
-        </div>
-        <div className={styles.threeUp}>
-          {roles.map((role) => (
-            <article key={role.title} className={styles.role}>
-              <h3 className={styles.roleTitle}>{role.title}</h3>
-              <p className={styles.roleBody}>{role.body}</p>
-              <Link to="/contact?topic=careers" className={styles.roleCta}>
-                Hijack the role
-              </Link>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 export default function ThePack() {
   return (
     <>
       <Seo
         title="The Pack"
-        description="Meet the rebels behind Brown Sheep Creatives, look inside the bunker, and join the revolution — we're hiring."
+        description="Meet the rebels behind Brown Sheep Creatives and look inside the bunker."
       />
       <PackHero />
       <SectionBanner title="Staggered chaos command center" scrawl="Click to hijack" />
       <TeamGrid />
       <CultureCollage />
       <Community />
-      <Careers />
     </>
   )
 }

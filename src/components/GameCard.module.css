@@ -11,6 +11,7 @@
 }
 
 .media {
+  position: relative;
   overflow: hidden;
   border-bottom: 2px solid #000;
 }
@@ -81,4 +82,26 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+/* Premium / Live service badge on the key art */
+.model {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  border: 2px solid #000;
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #000;
+  box-shadow: var(--shadow-hard-sm);
+}
+.premium {
+  background: var(--lime);
+}
+.live {
+  background: var(--pink);
+  color: #fff;
 }

@@ -5,13 +5,15 @@ import { featuredGames } from '../data/games'
 import { openConsentBanner } from '../services/consent'
 import { subscribeToNewsletter } from '../services/newsletter'
 import { cx } from '../utils/cx'
+import { resetIntro } from '../utils/intro'
 import Button from './Button'
 import styles from './Footer.module.css'
 
 const riots = featuredGames.map((game) => ({ label: game.title, to: `/games/${game.slug}` }))
 
 const studioLinks = [
-  { label: 'News', to: '/news' },
+  { label: 'What We Do', to: '/what-we-do' },
+  { label: 'Devlog', to: '/news' },
   { label: 'Manifesto', to: '/manifesto' },
   { label: 'The Pack', to: '/the-pack' },
   { label: 'Press Kit', to: '/press' },
@@ -82,7 +84,7 @@ export default function Footer() {
 
           <div className={styles.columns}>
             <div className={styles.column}>
-              <p className={styles.columnTitle}>Riots</p>
+              <p className={styles.columnTitle}>Games</p>
               {riots.map((link) => (
                 <Link key={link.label} to={link.to} className={styles.link}>
                   {link.label}
@@ -123,6 +125,15 @@ export default function Footer() {
               ))}
               <button type="button" onClick={openConsentBanner}>
                 Cookie settings
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  resetIntro()
+                  window.location.assign('/')
+                }}
+              >
+                Replay intro
               </button>
             </nav>
           </div>

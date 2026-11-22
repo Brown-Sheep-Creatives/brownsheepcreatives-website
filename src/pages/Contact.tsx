@@ -14,7 +14,6 @@ const topics: { id: ContactTopic; label: string; hint: string }[] = [
   { id: 'business', label: 'Business', hint: 'Partnerships, publishing, licensing, collabs.' },
   { id: 'press', label: 'Press', hint: 'Interviews, review keys, creator programs.' },
   { id: 'support', label: 'Player support', hint: 'Bugs, refunds, save files, crashes.' },
-  { id: 'careers', label: 'Careers', hint: 'Open roles or an open application.' },
 ]
 
 type Status = { state: 'idle' | 'sending' | 'sent' | 'mail-app' } | { state: 'error'; message: string }
@@ -47,7 +46,7 @@ export default function Contact() {
 
   return (
     <>
-      <Seo title="Contact" description="Business, press, player support or careers — get in touch with the Brown Sheep Creatives pack." />
+      <Seo title="Contact" description="Business, press or player support — get in touch with the Brown Sheep Creatives pack." />
 
       <section className={styles.section}>
         <div className={cx('container', styles.inner)}>

@@ -1,15 +1,16 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
+import { site } from '../config/site'
 import { cx } from '../utils/cx'
 import Button from './Button'
 import styles from './Header.module.css'
 
 const navLinks = [
   { to: '/games', label: 'Games' },
-  { to: '/news', label: 'News' },
-  { to: '/manifesto', label: 'Manifesto' },
-  { to: '/the-pack', label: 'The Pack' },
-  { to: '/press', label: 'Press' },
+  { to: '/what-we-do', label: 'What We Do' },
+  { to: '/news', label: 'Devlog' },
+  { to: '/the-pack', label: 'Studio' },
+  { to: '/contact', label: 'Contact' },
 ]
 
 export function Logo() {
@@ -39,7 +40,7 @@ export default function Header() {
               {link.label}
             </NavLink>
           ))}
-          <Button to="/the-pack#careers">Join Rebel Pack</Button>
+          <Button href={site.discordUrl}>Join our Discord</Button>
         </nav>
 
         <button
@@ -67,8 +68,8 @@ export default function Header() {
               {link.label}
             </NavLink>
           ))}
-          <Button to="/the-pack#careers" className={styles.mobileCta}>
-            Join Rebel Pack
+          <Button href={site.discordUrl} className={styles.mobileCta}>
+            Join our Discord
           </Button>
         </nav>
       )}

@@ -21,13 +21,14 @@ const BOOT_LINES = [
 
 const TITLE = 'BROWN SHEEP CREATIVES'
 
-// Timeline in ms — the whole intro runs ~10.15s (EXIT_AT + EXIT_DURATION)
-const BOOT_LINE_STAGGER = 380
-const LOAD_AT = 2700
-const LOAD_DURATION = 2800
-const TITLE_AT = 5800
-const PROMPT_AT = 7400
-const EXIT_AT = 9600
+// Timeline in ms — the whole intro runs ~6.85s (EXIT_AT + EXIT_DURATION).
+// The title needs ~1.6s for its letters and tagline to land, so keep PROMPT_AT at least that far after TITLE_AT.
+const BOOT_LINE_STAGGER = 260
+const LOAD_AT = 1800
+const LOAD_DURATION = 1700
+const TITLE_AT = 3600
+const PROMPT_AT = 5200
+const EXIT_AT = 6300
 const EXIT_DURATION = 550
 
 // Sound cue timing

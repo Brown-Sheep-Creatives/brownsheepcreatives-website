@@ -2,7 +2,8 @@ import airplay from '../assets/icons/airplay.svg'
 import gamepad from '../assets/icons/gamepad.svg'
 import { Link } from 'react-router'
 import { site } from '../config/site'
-import type { Game } from '../data/games'
+import { gameModelLabels, type Game } from '../data/games'
+import { cx } from '../utils/cx'
 import { track } from '../services/analytics'
 import Button from './Button'
 import styles from './GameCard.module.css'
@@ -13,9 +14,11 @@ export default function GameCard({ game }: { game: Game }) {
       <Link to={`/games/${game.slug}`} className={styles.media}>
         <img
           src={game.image}
+          loading="lazy"
           alt={`${game.title} key art`}
           className={styles.image}
         />
+        <span className={cx(styles.model, styles[game.model])}>{gameModelLabels[game.model]}</span>
       </Link>
       <div className={styles.body}>
         <div className={styles.genreRow}>

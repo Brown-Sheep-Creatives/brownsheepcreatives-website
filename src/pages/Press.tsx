@@ -17,7 +17,7 @@ const logos = [
 ]
 
 function fileName(game: string, i: number) {
-  return `${game}-screenshot-${i + 1}.jpg`
+  return `${game}-screenshot-${i + 1}.webp`
 }
 
 export default function Press() {

@@ -1,18 +1,19 @@
-import catalogAsphaltRush from '../assets/images/catalog-asphalt-rush.jpg'
-import catalogConcreteNightmares from '../assets/images/catalog-concrete-nightmares.jpg'
-import catalogDeathBySpraypaint from '../assets/images/catalog-death-by-spraypaint.jpg'
-import catalogGlitchProtocol from '../assets/images/catalog-glitch-protocol.jpg'
-import catalogNeonVandals from '../assets/images/catalog-neon-vandals.jpg'
-import catalogPlutosDoom from '../assets/images/catalog-plutos-doom.jpg'
-import asphaltRush from '../assets/images/game-asphalt-rush.jpg'
-import concreteNightmares from '../assets/images/game-concrete-nightmares.jpg'
-import deathBySpraypaint from '../assets/images/game-death-by-spraypaint.jpg'
-import sheepRevolution from '../assets/images/game-sheep-revolution.jpg'
-import bunker1 from '../assets/images/bunker-1.jpg'
-import bunker2 from '../assets/images/bunker-2.jpg'
-import bunker3 from '../assets/images/bunker-3.jpg'
-import projectBlackSheep from '../assets/images/project-black-sheep.jpg'
+import catalogAsphaltRush from '../assets/images/catalog-asphalt-rush.webp'
+import catalogConcreteNightmares from '../assets/images/catalog-concrete-nightmares.webp'
+import catalogDeathBySpraypaint from '../assets/images/catalog-death-by-spraypaint.webp'
+import catalogGlitchProtocol from '../assets/images/catalog-glitch-protocol.webp'
+import catalogNeonVandals from '../assets/images/catalog-neon-vandals.webp'
+import catalogPlutosDoom from '../assets/images/catalog-plutos-doom.webp'
+import asphaltRush from '../assets/images/game-asphalt-rush.webp'
+import concreteNightmares from '../assets/images/game-concrete-nightmares.webp'
+import deathBySpraypaint from '../assets/images/game-death-by-spraypaint.webp'
+import sheepRevolution from '../assets/images/game-sheep-revolution.webp'
+import bunker1 from '../assets/images/bunker-1.webp'
+import bunker2 from '../assets/images/bunker-2.webp'
+import bunker3 from '../assets/images/bunker-3.webp'
+import projectBlackSheep from '../assets/images/project-black-sheep.webp'
 import { site } from '../config/site'
+import type { PillarId } from './pillars'
 
 /*
  * Game content (DUMMY DATA — replace before launch).
@@ -22,6 +23,8 @@ import { site } from '../config/site'
 
 export type GameCategory = 'action' | 'psych' | 'velocity' | 'coop'
 export type GameStatus = 'out-now' | 'early-access' | 'coming-soon'
+/** Premium = offline, buy-once, no updates. Live = online, keeps getting updates and seasons. */
+export type GameModel = Extract<PillarId, 'premium' | 'live'>
 export type Platform = 'PC' | 'PS5' | 'Xbox Series X|S' | 'Switch'
 
 export type Game = {
@@ -36,6 +39,7 @@ export type Game = {
   catalogImage: string
   description: string
   categories: GameCategory[]
+  model: GameModel
   featured?: boolean
   status: GameStatus
   releaseDate: string
@@ -62,6 +66,7 @@ const steam = { label: 'Wishlist on Steam', href: site.steamUrl }
 export const games: Game[] = [
   {
     slug: 'death-by-spraypaint',
+    model: 'premium',
     title: 'Death by Spraypaint',
     genre: 'Street Survival',
     tagline: 'Tag the city. Outrun the cleanup. Die trying.',
@@ -91,6 +96,7 @@ export const games: Game[] = [
   },
   {
     slug: 'concrete-nightmares',
+    model: 'premium',
     title: 'Concrete Nightmares',
     genre: 'Psychological Thriller',
     tagline: 'The city is watching. So is something else.',
@@ -120,6 +126,7 @@ export const games: Game[] = [
   },
   {
     slug: 'asphalt-rush',
+    model: 'live',
     title: 'Asphalt Rush',
     genre: 'Street Racer Platformer',
     tagline: 'Four wheels, two friends, zero brakes.',
@@ -154,6 +161,7 @@ export const games: Game[] = [
   },
   {
     slug: 'glitch-protocol',
+    model: 'premium',
     title: 'Glitch Protocol',
     genre: 'Matrix Heist Puzzle',
     tagline: 'Break in. Break the code. Break out.',
@@ -179,6 +187,7 @@ export const games: Game[] = [
   },
   {
     slug: 'neon-vandals',
+    model: 'live',
     title: 'Neon Vandals',
     genre: 'Co-op Skate Riot',
     tagline: 'Grind the rails. Paint the city. Bring friends.',
@@ -204,6 +213,7 @@ export const games: Game[] = [
   },
   {
     slug: 'plutos-doom',
+    model: 'premium',
     title: 'Plutos Doom',
     genre: 'Dark Synth Shooter',
     tagline: 'Turn it up until the walls bleed.',
@@ -229,6 +239,11 @@ export const games: Game[] = [
     pressQuotes: [{ quote: 'If DOOM and a synth festival had a very loud baby.', source: 'Bass Drop Daily' }],
   },
 ]
+
+export const gameModelLabels: Record<GameModel, string> = {
+  premium: 'Premium · Offline',
+  live: 'Live service',
+}
 
 export const featuredGames = games.filter((game) => game.featured)
 

@@ -10,7 +10,7 @@ export type TeamMember = {
 export default function TeamMemberCard({ member }: { member: TeamMember }) {
   return (
     <article className={styles.card}>
-      <img src={member.image} alt={`Portrait of ${member.name}`} className={styles.photo} />
+      <img src={member.image} alt={`Portrait of ${member.name}`} loading="lazy" className={styles.photo} />
       <div className={styles.text}>
         <h3 className={styles.name}>{member.name}</h3>
         <p className={styles.role}>{member.role}</p>

@@ -16,6 +16,7 @@ import NewsPost from './pages/NewsPost'
 import Placeholder from './pages/Placeholder'
 import Press from './pages/Press'
 import ThePack from './pages/ThePack'
+import WhatWeDo from './pages/WhatWeDo'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -56,6 +57,7 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="games" element={<Games />} />
           <Route path="games/:slug" element={<GamePage />} />
+          <Route path="what-we-do" element={<WhatWeDo />} />
           <Route path="news" element={<News />} />
           <Route path="news/:slug" element={<NewsPost />} />
           <Route path="press" element={<Press />} />

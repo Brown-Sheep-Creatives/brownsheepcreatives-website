@@ -8,20 +8,21 @@ Built with React, TypeScript, Vite and CSS Modules, implemented from the studio'
 
 | Route        | Page                                                        |
 | ------------ | ----------------------------------------------------------- |
-| `/`          | Home: hero, featured games, services, team, testimonials    |
+| `/`          | Home: hero, what we do, featured games, team, devlog        |
+| `/what-we-do` | The three pillars: premium games, live-service games, platform & tools |
 | `/games`     | Games catalog with filters, flagship title, upcoming project |
 | `/manifesto` | Studio principles                                           |
-| `/the-pack`  | Team, culture and careers                                   |
+| `/the-pack`  | Team and culture                                            |
 | `/games/:slug` | Game page: trailer, features, gallery, press quotes, stores |
 | `/news`, `/news/:slug` | Announcements, devlogs and patch notes            |
 | `/press`     | Press kit: fact sheet, logos, screenshots                   |
-| `/contact`   | Contact form (business, press, support, careers)            |
+| `/contact`   | Contact form (business, press, support)                     |
 | `/privacy`, `/terms`, `/cookies` | Legal pages (placeholder text)          |
 
 > **All content is dummy data** (games, stats, quotes, news, legal text). Search engines are blocked
 > (`public/robots.txt` + `noindex`) until `SITE_INDEXABLE=true` at launch.
 
-First-time visitors see an arcade-style intro with sound (`src/components/IntroScreen.tsx`).
+Visitors landing on the home page see an arcade-style intro (~7s, skippable, sound off until tapped) once every 30 days (`src/components/IntroScreen.tsx`, `src/utils/intro.ts`). "Replay intro" in the footer plays it again.
 
 ## Getting started
 
@@ -39,6 +40,8 @@ npm run dev            # http://localhost:5173
 | `npm run build`   | Type-check and build to `dist/`       |
 | `npm run preview` | Serve the production build locally    |
 | `npm run lint`    | Lint with oxlint                      |
+| `npm run images`  | Convert new .jpg/.png in `src/assets/images` to WebP (then update the imports) |
+| `npm run og-image` | Rebuild the social share preview `public/og-image.jpg` |
 
 ## Configuration
 
@@ -47,7 +50,7 @@ Settings live in `.env` (never committed). See `.env.example` for the full list:
 | Variable              | Used for                                           |
 | --------------------- | -------------------------------------------------- |
 | `DISCORD_URL`, `STEAM_URL`, `ITCH_URL`, `TWITTER_URL` | Footer channel links |
-| `CONTACT_EMAIL`       | "Enlist project" / "Hijack the role" buttons       |
+| `CONTACT_EMAIL`       | Public email shown on Contact and Press pages       |
 | `NEWSLETTER_ENDPOINT` | Footer newsletter signup (POST `{ email }`)        |
 | `API_BASE_URL`        | Future backend / CMS                               |
 

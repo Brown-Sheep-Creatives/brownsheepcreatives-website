@@ -8,6 +8,7 @@ import styles from './IntroScreen.module.css'
  * Arcade-style boot sequence shown when a visitor first lands on the site.
  * Phases: boot text → loading bar with a running pixel sheep → title slam → CRT switch-off.
  * Skippable with the button, any key, or a click.
+ * In recording mode (?record-intro) it waits for a click to start, hides the HUD buttons and can't be skipped.
  */
 
 const BOOT_LINES = [
@@ -60,7 +61,9 @@ function PixelSheep() {
   )
 }
 
-export default function IntroScreen({ onDone }: { onDone: () => void }) {
+export default function IntroScreen({ onDone, recording = false }: { onDone: () => void; recording?: boolean }) {
+  // In recording mode nothing plays until the first click, so the video starts cleanly with sound on.
+  const [started, setStarted] = useState(!recording)
   const [phase, setPhase] = useState<Phase>('boot')
   const [showPrompt, setShowPrompt] = useState(false)
   const [sound, setSound] = useState<SoundState>(() => (canPlayIntroSound() ? 'blocked' : 'unsupported'))
@@ -97,6 +100,7 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
 
   // Drive the timeline (visuals + sound cues)
   useEffect(() => {
+    if (!started) return
     const cue = (at: number, play: (fx: IntroSound) => void) =>
       window.setTimeout(() => {
         if (!exiting.current && audio.current) play(audio.current)
@@ -115,7 +119,7 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
       window.setTimeout(exit, EXIT_AT),
     ]
     return () => timers.forEach(window.clearTimeout)
-  }, [exit])
+  }, [exit, started])
 
   // The first tap / click / key press anywhere turns sound on if the browser blocked it
   useEffect(() => {
@@ -139,9 +143,11 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
     setSound(next)
   }
 
-  // Any key skips; lock page scroll while the intro is up
+  // Any key skips (except while recording); lock page scroll while the intro is up
   useEffect(() => {
-    const onKey = () => exit()
+    const onKey = () => {
+      if (!recording) exit()
+    }
     window.addEventListener('keydown', onKey)
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -149,19 +155,31 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = previousOverflow
     }
-  }, [exit])
+  }, [exit, recording])
+
+  function handleScreenClick() {
+    if (!recording) {
+      exit()
+      return
+    }
+    if (!started) {
+      // This click is the "user gesture" browsers require before playing sound
+      void unlockSound()
+      setStarted(true)
+    }
+  }
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Brown Sheep Creatives intro"
-      onClick={exit}
+      onClick={handleScreenClick}
       className={cx(styles.screen, phase === 'exit' && styles.exiting)}
     >
       {/* Game screen */}
       <div className={styles.stage}>
-        {phase === 'boot' && (
+        {phase === 'boot' && started && (
           <div className={styles.boot}>
             {BOOT_LINES.map((line, i) => (
               <p
@@ -245,7 +263,8 @@ export default function IntroScreen({ onDone }: { onDone: () => void }) {
       <div className={styles.score}>
         1UP <span>000420</span>
       </div>
-      <div className={styles.controls}>
+      {!started && <p className={styles.recordHint}>CLICK TO START</p>}
+      <div className={cx(styles.controls, recording && styles.hidden)}>
         {sound !== 'unsupported' && (
           <button
             type="button"

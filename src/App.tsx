@@ -4,7 +4,7 @@ import Footer from './components/Footer'
 import Header from './components/Header'
 import CookieBanner from './components/CookieBanner'
 import IntroScreen from './components/IntroScreen'
-import { shouldShowIntro } from './utils/intro'
+import { isIntroRecording, shouldShowIntro } from './utils/intro'
 import Contact from './pages/Contact'
 import GamePage from './pages/GamePage'
 import Games from './pages/Games'
@@ -37,7 +37,7 @@ function Layout() {
 
   return (
     <>
-      {showIntro && <IntroScreen onDone={() => setShowIntro(false)} />}
+      {showIntro && <IntroScreen recording={isIntroRecording()} onDone={() => setShowIntro(false)} />}
       <ScrollToTop />
       <Header />
       <main>

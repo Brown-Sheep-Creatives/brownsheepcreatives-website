@@ -381,3 +381,18 @@
     filter: brightness(5);
   }
 }
+
+/* ---------- Recording mode (?record-intro) ---------- */
+.hidden {
+  display: none;
+}
+.recordHint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: rgb(255 255 255 / 0.35);
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Brown Sheep Creatives",
+  "short_name": "Brown Sheep",
+  "description": "Independent game studio making premium offline games, live-service worlds, and our own platform and tools.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#17181a",
+  "theme_color": "#17181a",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -42,6 +42,7 @@ npm run dev            # http://localhost:5173
 | `npm run lint`    | Lint with oxlint                      |
 | `npm run images`  | Convert new .jpg/.png in `src/assets/images` to WebP (then update the imports) |
 | `npm run og-image` | Rebuild the social share preview `public/og-image.jpg` |
+| `npm run favicons` | Rebuild all icons (ico, Apple, Android) from `public/favicon.svg` |
 
 ## Configuration
 

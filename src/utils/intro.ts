@@ -10,6 +10,7 @@ const REPLAY_AFTER_DAYS = 30
  */
 export function shouldShowIntro(): boolean {
   if (typeof window === 'undefined') return false
+  if (isIntroRecording()) return true
   if (window.location.pathname !== '/') return false
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
   try {
@@ -20,6 +21,16 @@ export function shouldShowIntro(): boolean {
     // Storage blocked (some private modes): skip the intro rather than replay it on every page load.
     return false
   }
+}
+
+/**
+ * Recording mode for capturing the intro as a video (e.g. an Instagram teaser):
+ * open any page with ?record-intro. The intro waits for a click, plays with sound,
+ * hides the Skip/sound buttons and can't be skipped by accident.
+ */
+export function isIntroRecording(): boolean {
+  if (typeof window === 'undefined') return false
+  return new URLSearchParams(window.location.search).has('record-intro')
 }
 
 export function markIntroSeen() {

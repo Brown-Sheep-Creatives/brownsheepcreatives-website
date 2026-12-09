@@ -6,6 +6,17 @@
 
 const env = import.meta.env
 
+/**
+ * Folder the site is served from: "/" normally, "/brownsheepcreatives-website/" on GitHub Pages.
+ * Set with BASE_PATH at build time (see vite.config.ts).
+ */
+export const basePath = env.BASE_URL
+
+/** Turns a file in /public into a link that works under any base path, e.g. publicUrl('press/logo.svg'). */
+export function publicUrl(path: string) {
+  return basePath + path.replace(/^\//, '')
+}
+
 const contactEmail = env.CONTACT_EMAIL ?? ''
 
 export const site = {

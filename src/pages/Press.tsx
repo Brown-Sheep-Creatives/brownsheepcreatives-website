@@ -4,7 +4,7 @@ import SectionBanner from '../components/SectionBanner'
 import SectionHeading from '../components/SectionHeading'
 import Seo from '../components/Seo'
 import ZineTag from '../components/ZineTag'
-import { site } from '../config/site'
+import { publicUrl, site } from '../config/site'
 import { games, statusLabels } from '../data/games'
 import { studio } from '../data/studio'
 import ui from '../styles/ui.module.css'
@@ -12,8 +12,8 @@ import { cx } from '../utils/cx'
 import styles from './Press.module.css'
 
 const logos = [
-  { label: 'Logo badge (SVG)', file: '/press/bsc-logo-badge.svg', preview: styles.previewSteel },
-  { label: 'Wordmark (SVG)', file: '/press/bsc-logo-wordmark.svg', preview: styles.previewInk },
+  { label: 'Logo badge (SVG)', file: publicUrl('press/bsc-logo-badge.svg'), preview: styles.previewSteel },
+  { label: 'Wordmark (SVG)', file: publicUrl('press/bsc-logo-wordmark.svg'), preview: styles.previewInk },
 ]
 
 function fileName(game: string, i: number) {

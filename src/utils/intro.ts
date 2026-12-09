@@ -11,7 +11,7 @@ const REPLAY_AFTER_DAYS = 30
 export function shouldShowIntro(): boolean {
   if (typeof window === 'undefined') return false
   if (isIntroRecording()) return true
-  if (window.location.pathname !== '/') return false
+  if (window.location.pathname !== import.meta.env.BASE_URL) return false
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
   try {
     const seenAt = Number(localStorage.getItem(STORAGE_KEY))

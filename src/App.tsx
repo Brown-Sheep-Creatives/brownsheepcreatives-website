@@ -4,6 +4,7 @@ import Footer from './components/Footer'
 import Header from './components/Header'
 import CookieBanner from './components/CookieBanner'
 import IntroScreen from './components/IntroScreen'
+import { basePath } from './config/site'
 import { isIntroRecording, shouldShowIntro } from './utils/intro'
 import Contact from './pages/Contact'
 import GamePage from './pages/GamePage'
@@ -51,7 +52,7 @@ function Layout() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basePath}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />

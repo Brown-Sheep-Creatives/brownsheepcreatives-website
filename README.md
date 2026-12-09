@@ -44,6 +44,16 @@ npm run dev            # http://localhost:5173
 | `npm run og-image` | Rebuild the social share preview `public/og-image.jpg` |
 | `npm run favicons` | Rebuild all icons (ico, Apple, Android) from `public/favicon.svg` |
 
+## Hosting (GitHub Pages)
+
+Every push to `main` builds and publishes the site with [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml)
+to https://brown-sheep-creatives.github.io/brownsheepcreatives-website/.
+The site is served from that subfolder, so the build sets `BASE_PATH` to it, and copies `index.html` to `404.html`
+so links like `/games` survive a refresh.
+Site settings (`CONTACT_EMAIL`, `DISCORD_URL`, …) come from the repository's **Actions variables**, not `.env`.
+A GitHub Pages site is public to anyone with the link; `noindex` keeps it out of search engines until launch.
+(`netlify.toml` is kept in case the site moves to Netlify later.)
+
 ## Configuration
 
 Settings live in `.env` (never committed). See `.env.example` for the full list:

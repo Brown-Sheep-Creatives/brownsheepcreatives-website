@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
-import { site } from '../config/site'
+import { basePath, site } from '../config/site'
 import { featuredGames } from '../data/games'
 import { openConsentBanner } from '../services/consent'
 import { subscribeToNewsletter } from '../services/newsletter'
@@ -130,7 +130,7 @@ export default function Footer() {
                 type="button"
                 onClick={() => {
                   resetIntro()
-                  window.location.assign('/')
+                  window.location.assign(basePath)
                 }}
               >
                 Replay intro

@@ -4,6 +4,7 @@ import Footer from './components/Footer'
 import Header from './components/Header'
 import CookieBanner from './components/CookieBanner'
 import IntroScreen from './components/IntroScreen'
+import TvGlitch from './components/TvGlitch'
 import { basePath } from './config/site'
 import { isIntroRecording, shouldShowIntro } from './utils/intro'
 import Contact from './pages/Contact'
@@ -46,6 +47,8 @@ function Layout() {
       </main>
       <Footer />
       {!showIntro && <CookieBanner />}
+      {/* Old-TV scanlines + random signal glitches; paused while the intro (which has its own CRT effect) plays */}
+      <TvGlitch paused={showIntro} />
     </>
   )
 }

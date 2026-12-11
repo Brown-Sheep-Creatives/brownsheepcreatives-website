@@ -11,6 +11,7 @@
 /* Big page title: ~40px on phones → 72px */
 .h1 {
   font-family: var(--font-display);
+  animation: title-glitch 7s steps(1) infinite;
   text-transform: uppercase;
   font-size: clamp(32px, 11vw, 72px);
   line-height: 1;
@@ -21,11 +22,52 @@
 /* Biggest display page title: ~44px on phones → 96px */
 .h1Riot {
   font-family: var(--font-riot);
+  animation: title-glitch 7s steps(1) 2s infinite;
   text-transform: uppercase;
   font-size: clamp(36px, 12vw, 96px);
   line-height: 0.95;
   font-weight: 400;
   text-transform: uppercase;
+}
+
+/* (Keyframes live in this module so CSS Modules scopes the name together with .h1/.h1Riot.)
+   Big titles twitch with a colour split now and then (most of the cycle they sit still). */
+@keyframes title-glitch {
+  0%,
+  91%,
+  100% {
+    text-shadow: none;
+    transform: none;
+  }
+  92% {
+    text-shadow:
+      -3px 0 var(--pink),
+      3px 0 #00e5ff;
+    transform: translateX(3px);
+  }
+  94% {
+    text-shadow:
+      3px 0 var(--pink),
+      -3px 0 #00e5ff;
+    transform: translateX(-3px) skewX(-8deg);
+  }
+  96% {
+    text-shadow:
+      -2px 0 var(--lime),
+      2px 0 var(--pink);
+    transform: translateX(1px);
+  }
+  97% {
+    text-shadow: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h1,
+  .h1Riot {
+    animation: none;
+  }
 }
 
 /* Section title: 32px → 48px */

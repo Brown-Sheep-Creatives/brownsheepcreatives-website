@@ -192,3 +192,34 @@ hr {
     opacity: 0;
   }
 }
+
+/* ---------- Old-TV signal glitch (see components/TvGlitch.tsx) ----------
+   During a burst the page itself jumps sideways and its colours split, for a few frames. */
+html.tv-glitching main {
+  animation: tv-jitter 380ms steps(1) both;
+}
+@keyframes tv-jitter {
+  0% {
+    transform: translateX(-6px) skewX(-1.5deg);
+    filter: drop-shadow(4px 0 0 rgb(255 0 127 / 0.55)) drop-shadow(-4px 0 0 rgb(0 229 255 / 0.55));
+  }
+  30% {
+    transform: translateX(5px);
+    filter: drop-shadow(-3px 0 0 rgb(255 0 127 / 0.5)) drop-shadow(3px 0 0 rgb(0 229 255 / 0.5)) contrast(1.2);
+  }
+  60% {
+    transform: translateX(-2px) skewX(1deg);
+    filter: hue-rotate(25deg) saturate(1.4);
+  }
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.tv-glitching main {
+    animation: none;
+  }
+}
+

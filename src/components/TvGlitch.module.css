@@ -1,0 +1,101 @@
+/* Full-screen layer above the page; never blocks clicks. */
+.tv {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+/* Faint CRT scanlines, always on */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Signal glitch burst (~380ms) ---------- */
+.burst {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* TV static: generated grain, flickering between positions */
+.noise {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: static-flicker 380ms steps(1) both;
+}
+@keyframes static-flicker {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-12%, 8%);
+  }
+  50% {
+    transform: translate(9%, -14%);
+    opacity: 0.22;
+  }
+  75% {
+    transform: translate(-6%, 18%);
+  }
+  100% {
+    transform: translate(14%, -4%);
+    opacity: 0;
+  }
+}
+
+/* Rolling band of bad signal, like a misaligned vertical hold */
+.band {
+  position: absolute;
+  inset-inline: 0;
+  top: -20%;
+  height: 18%;
+  background:
+    linear-gradient(to bottom, transparent, rgb(255 0 127 / 0.12) 30%, rgb(0 229 255 / 0.12) 70%, transparent),
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.06) 0 2px, transparent 2px 4px);
+  animation: band-roll 380ms linear both;
+}
+@keyframes band-roll {
+  to {
+    transform: translateY(700%);
+  }
+}
+
+/* Thin horizontal tear lines */
+.tear {
+  position: absolute;
+  inset-inline: 0;
+  top: 38%;
+  height: 3px;
+  background: rgb(191 255 0 / 0.35);
+  box-shadow:
+    0 37vh 0 rgb(255 0 127 / 0.3),
+    0 -21vh 0 rgb(0 229 255 / 0.25);
+  animation: tear-jump 380ms steps(1) both;
+}
+@keyframes tear-jump {
+  0% {
+    transform: translate(-8%, 0);
+  }
+  33% {
+    transform: translate(6%, 12vh);
+  }
+  66% {
+    transform: translate(-3%, -18vh);
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burst {
+    display: none;
+  }
+}

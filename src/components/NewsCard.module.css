@@ -44,12 +44,14 @@
   text-transform: uppercase;
 }
 .category {
+  font-family: var(--font-label);
   border: 1px solid #000;
   background: var(--ink);
   padding: 4px 8px;
   color: var(--lime);
 }
 .date {
+  font-family: var(--font-label);
   color: var(--muted);
 }
 

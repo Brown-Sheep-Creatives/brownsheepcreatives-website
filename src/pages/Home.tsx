@@ -211,9 +211,7 @@ function Journey() {
 
 export default function Home() {
   return (
-    // FONT EXPERIMENT: the wrapper switches every font on the home page to Pixelify Sans.
-    // To undo, remove the wrapper class (and Pixelify Sans from the Google Fonts link in index.html).
-    <div className={styles.pixelFont}>
+    <>
       <Seo description="Brown Sheep Creatives is an independent game studio making premium offline games, live-service worlds, and the platform and tools that power them." />
       <Hero />
       <WhatWeDo />
@@ -221,6 +219,6 @@ export default function Home() {
       <Manifesto />
       <Team />
       <Journey />
-    </div>
+    </>
   )
 }

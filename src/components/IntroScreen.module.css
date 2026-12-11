@@ -27,8 +27,8 @@
 .boot {
   width: 100%;
   max-width: 640px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 18px;
+  line-height: 22px;
   color: var(--lime);
 }
 .boot > * + * {
@@ -36,8 +36,8 @@
 }
 @media (min-width: 640px) {
   .boot {
-    font-size: 16px;
-    line-height: 24px;
+    font-size: 22px;
+    line-height: 26px;
   }
 }
 .bootLine {
@@ -144,10 +144,10 @@
   }
 }
 .name {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: 36px;
   line-height: 1;
-  font-weight: 800;
+  font-weight: 400;
   color: #fff;
   animation: glitch 2.4s steps(1) 0.9s infinite;
 }
@@ -193,6 +193,7 @@
   gap: 8px;
 }
 .ready {
+  font-family: var(--font-label);
   font-size: 12px;
   line-height: 16px;
   letter-spacing: 0.3em;
@@ -230,7 +231,7 @@
   position: absolute;
   top: 16px;
   left: 16px;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 12px;
   line-height: 16px;
   color: var(--muted);
@@ -259,7 +260,7 @@
   cursor: pointer;
   border: 2px solid rgb(255 255 255 / 0.4);
   padding: 6px 12px;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 12px;
   line-height: 16px;
   color: #fff;

@@ -39,6 +39,7 @@
   gap: 16px;
 }
 .genre {
+  font-family: var(--font-label);
   font-weight: 700;
   text-transform: uppercase;
   color: var(--pink);
@@ -68,6 +69,7 @@
   gap: 8px;
 }
 .tag {
+  font-family: var(--font-label);
   border: 1px solid #000;
   background: var(--ink);
   padding: 4px 8px;
@@ -86,6 +88,7 @@
 
 /* Premium / Live service badge on the key art */
 .model {
+  font-family: var(--font-label);
   position: absolute;
   top: 12px;
   left: 12px;

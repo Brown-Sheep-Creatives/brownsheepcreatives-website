@@ -30,6 +30,7 @@
 
 .role {
   font-family: var(--font-scrawl);
+  text-transform: uppercase;
   font-size: 18px;
   line-height: 28px;
   color: var(--orange);

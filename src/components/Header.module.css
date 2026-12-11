@@ -20,29 +20,34 @@
   gap: 12px;
 }
 .badge {
-  display: flex;
+  /* The favicon artwork, so the header, browser tab and intro share one logo mark. */
+  display: block;
   width: 40px;
   height: 40px;
   flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #000;
-  background: var(--orange);
-  font-family: var(--font-riot);
-  font-size: 24px;
-  line-height: 32px;
-  color: #000;
 }
 .wordmark {
-  font-size: 18px;
+  /* Silkscreen keeps the studio name crisp; it matches the other labels. */
+  font-family: var(--font-label);
+  font-size: 10px;
   line-height: 28px;
   font-weight: 700;
   text-transform: uppercase;
   white-space: nowrap;
 }
+@media (min-width: 360px) {
+  .wordmark {
+    font-size: 12px;
+  }
+}
+@media (min-width: 480px) {
+  .wordmark {
+    font-size: 14px;
+  }
+}
 @media (min-width: 768px) {
   .wordmark {
-    font-size: 20px;
+    font-size: 18px;
   }
 }
 

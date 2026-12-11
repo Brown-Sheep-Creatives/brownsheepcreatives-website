@@ -14,6 +14,7 @@
 
 .scrawl {
   font-family: var(--font-scrawl);
+  text-transform: uppercase;
   font-size: 24px;
   line-height: 32px;
   color: var(--pink);

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
-import { site } from '../config/site'
+import { publicUrl, site } from '../config/site'
 import { cx } from '../utils/cx'
 import Button from './Button'
 import styles from './Header.module.css'
@@ -16,7 +16,7 @@ const navLinks = [
 export function Logo() {
   return (
     <Link to="/" className={styles.logo}>
-      <span className={styles.badge}>B</span>
+      <img src={publicUrl('favicon.svg')} alt="" width={40} height={40} className={styles.badge} />
       <span className={styles.wordmark}>Brown Sheep Creatives</span>
     </Link>
   )

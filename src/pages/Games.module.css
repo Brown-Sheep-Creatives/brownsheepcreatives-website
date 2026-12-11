@@ -28,6 +28,7 @@
   display: inline-block;
   transform: rotate(3deg);
   font-family: var(--font-scrawl);
+  text-transform: uppercase;
   font-size: 28px;
   color: var(--lime);
 }
@@ -131,6 +132,7 @@
 }
 .flagshipScrawl {
   font-family: var(--font-scrawl);
+  text-transform: uppercase;
   font-size: 24px;
   line-height: 32px;
   color: var(--lime);
@@ -254,11 +256,13 @@
   background: var(--pink);
   padding: 6px 16px;
   font-family: var(--font-riot);
+  text-transform: uppercase;
   font-size: 16px;
   line-height: 24px;
 }
 .teaserTitle {
   font-family: var(--font-riot);
+  text-transform: uppercase;
   font-size: 36px;
   line-height: 40px;
   text-transform: uppercase;
@@ -276,6 +280,7 @@
   background: var(--lime);
   padding: 12px;
   font-family: var(--font-riot);
+  text-transform: uppercase;
   font-size: 24px;
   line-height: 32px;
   color: #000;
@@ -311,6 +316,7 @@
   background: var(--orange);
   padding: 16px 24px;
   font-family: var(--font-riot);
+  text-transform: uppercase;
   font-size: 30px;
   line-height: 36px;
   text-transform: uppercase;

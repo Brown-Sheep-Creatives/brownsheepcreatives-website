@@ -21,6 +21,7 @@
 }
 .introScrawl {
   font-family: var(--font-scrawl);
+  text-transform: uppercase;
   font-size: 24px;
   line-height: 32px;
   color: var(--lime);
@@ -103,6 +104,7 @@
 }
 .hint {
   font-family: var(--font-scrawl);
+  text-transform: uppercase;
   font-size: 18px;
   line-height: 28px;
   color: var(--lime);
@@ -161,6 +163,7 @@
 }
 .status {
   font-family: var(--font-scrawl);
+  text-transform: uppercase;
   font-size: 18px;
   line-height: 28px;
 }

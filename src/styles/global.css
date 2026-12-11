@@ -17,14 +17,16 @@
 
   /* Pixel font mix ("arcade + old computer"):
      - Tiny5 Duo     wide, blocky arcade marquee → big titles and accents     (--font-display)
-     - Pixelify Sans readable pixel font          → body text, menu, buttons  (--font-pixel)
+     - DotGothic16   clean, readable dot font     → body text, menu, buttons  (--font-pixel)
      - Silkscreen    tiny crisp caps              → tags, badges, dates, labels (--font-label)
      - VT323         old computer terminal        → boot text, captions        (--font-terminal)
      The older role names below stay so each one can be pointed at a different font later
      (previously Archivo, Caveat Brush, Protest Riot and the system mono font). */
-  --font-pixel: 'Pixelify Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Tiny5 Duo', 'Pixelify Sans', ui-sans-serif, sans-serif;
-  --font-label: 'Silkscreen', 'Pixelify Sans', ui-sans-serif, sans-serif;
+  /* DotGothic16 replaced Pixelify Sans, whose capital C reads as an O on normal screens ("OONTAOT").
+     It has a single weight, so text styled bold shows at regular weight (no fake bold, see html below). */
+  --font-pixel: 'DotGothic16', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Tiny5 Duo', 'DotGothic16', ui-sans-serif, sans-serif;
+  --font-label: 'Silkscreen', 'DotGothic16', ui-sans-serif, sans-serif;
   --font-terminal: 'VT323', ui-monospace, Consolas, monospace;
   --font-sans: var(--font-pixel);
   --font-mono: var(--font-terminal);
@@ -56,7 +58,7 @@ html {
   -webkit-text-size-adjust: 100%;
   tab-size: 4;
   scroll-behavior: smooth;
-  /* Tiny5 Duo has a single weight; never let the browser fake a smeared "bold" version of it. */
+  /* Tiny5 Duo and DotGothic16 have a single weight; never let the browser fake a smeared "bold" version. */
   font-synthesis: none;
 }
 

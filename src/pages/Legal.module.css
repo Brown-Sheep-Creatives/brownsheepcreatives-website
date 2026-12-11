@@ -17,6 +17,7 @@
 }
 .updated {
   font-family: var(--font-scrawl);
+  text-transform: uppercase;
   font-size: 20px;
   line-height: 28px;
   color: var(--muted);

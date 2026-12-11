@@ -62,6 +62,7 @@
   margin-bottom: 64px;
   text-align: center;
   font-family: var(--font-riot);
+  text-transform: uppercase;
   font-size: 24px;
   line-height: 32px;
   color: #fff;
@@ -121,30 +122,21 @@
   text-align: center;
 }
 .logo {
-  display: flex;
+  /* The favicon artwork (orange badge with the black "B") */
+  display: block;
   width: 64px;
   height: 64px;
-  align-items: center;
-  justify-content: center;
-  border: 4px solid #000;
-  background: var(--orange);
-  font-family: var(--font-riot);
-  font-size: 36px;
-  line-height: 40px;
-  color: #000;
   box-shadow: var(--shadow-hard);
-  animation: slam 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
 @media (min-width: 640px) {
   .logo {
     width: 80px;
     height: 80px;
-    font-size: 48px;
-    line-height: 1;
   }
 }
 .name {
   font-family: var(--font-display);
+  text-transform: uppercase;
   font-size: 36px;
   line-height: 1;
   font-weight: 400;
@@ -172,6 +164,7 @@
 }
 .tagline {
   font-family: var(--font-scrawl);
+  text-transform: uppercase;
   font-size: 24px;
   line-height: 32px;
   color: var(--lime);
@@ -201,6 +194,7 @@
 }
 .start {
   font-family: var(--font-riot);
+  text-transform: uppercase;
   font-size: 24px;
   line-height: 32px;
   color: #fff;

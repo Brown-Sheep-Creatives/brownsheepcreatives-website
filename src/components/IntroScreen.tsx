@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { publicUrl } from '../config/site'
 import { cx } from '../utils/cx'
 import { markIntroSeen } from '../utils/intro'
 import { canPlayIntroSound, createIntroSound, type IntroSound } from '../utils/introSound'
@@ -221,9 +222,7 @@ export default function IntroScreen({ onDone, recording = false }: { onDone: () 
 
         {(phase === 'title' || phase === 'exit') && (
           <div className={styles.title}>
-            <span className={styles.logo}>
-              B
-            </span>
+            <img src={publicUrl('favicon.svg')} alt="" className={styles.logo} />
             <h1 className={styles.name}>
               {TITLE.split(' ').map((word, w) => (
                 <span key={word} className={styles.word}>

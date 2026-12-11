@@ -11,6 +11,7 @@
 /* Big page title: ~40px on phones → 72px */
 .h1 {
   font-family: var(--font-display);
+  text-transform: uppercase;
   font-size: clamp(32px, 11vw, 72px);
   line-height: 1;
   font-weight: 400;
@@ -20,6 +21,7 @@
 /* Biggest display page title: ~44px on phones → 96px */
 .h1Riot {
   font-family: var(--font-riot);
+  text-transform: uppercase;
   font-size: clamp(36px, 12vw, 96px);
   line-height: 0.95;
   font-weight: 400;
@@ -29,6 +31,7 @@
 /* Section title: 32px → 48px */
 .h2 {
   font-family: var(--font-display);
+  text-transform: uppercase;
   font-size: 32px;
   line-height: 1.1;
   font-weight: 400;
@@ -44,6 +47,7 @@
 /* Accent text (--font-scrawl, Tiny5 Duo) */
 .scrawl {
   font-family: var(--font-scrawl);
+  text-transform: uppercase;
   font-size: 24px;
   line-height: 32px;
 }

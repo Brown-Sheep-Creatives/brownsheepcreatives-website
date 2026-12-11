@@ -1,3 +1,4 @@
+import { authors } from './team'
 import bunker1 from '../assets/images/bunker-1.webp'
 import catalogAsphaltRush from '../assets/images/catalog-asphalt-rush.webp'
 import catalogConcreteNightmares from '../assets/images/catalog-concrete-nightmares.webp'
@@ -40,7 +41,7 @@ export const newsPosts: NewsPost[] = [
     excerpt: 'Our biggest riot yet steps out of the shadows. Here is what we can tell you (and what we absolutely cannot).',
     category: 'announcement',
     date: '2026-10-18',
-    author: 'SHEEP_01 // BUCK',
+    author: authors.founder1,
     image: projectBlackSheep,
     body: [
       { type: 'p', text: 'For two years we have been building something in the basement we were not allowed to talk about. Today the tape comes off: Project Black Sheep is our first open-city action game, and it lands Q4 2026.' },
@@ -57,7 +58,7 @@ export const newsPosts: NewsPost[] = [
     excerpt: 'The biggest free update so far adds a whole new district, tow-rope co-op and 12 new tracks on the soundtrack.',
     category: 'update',
     date: '2026-09-30',
-    author: 'SHEEP_05 // SABOTAGE',
+    author: authors.founder1,
     image: catalogAsphaltRush,
     game: 'asphalt-rush',
     body: [
@@ -74,7 +75,7 @@ export const newsPosts: NewsPost[] = [
     excerpt: 'Our sound team on why the scariest thing in the game is the moment the music stops.',
     category: 'devlog',
     date: '2026-09-12',
-    author: 'SHEEP_03 // DISCO',
+    author: authors.founder2,
     image: catalogConcreteNightmares,
     game: 'concrete-nightmares',
     body: [
@@ -91,7 +92,7 @@ export const newsPosts: NewsPost[] = [
     excerpt: 'Rhythm-fueled shooting, a 30-floor megacorp tower and a soundtrack you remix by playing.',
     category: 'announcement',
     date: '2026-08-21',
-    author: 'SHEEP_02 // ROXY',
+    author: authors.founder2,
     image: catalogPlutosDoom,
     game: 'plutos-doom',
     body: [
@@ -101,14 +102,14 @@ export const newsPosts: NewsPost[] = [
   },
   {
     slug: 'inside-the-bunker',
-    title: 'Inside the bunker: how six people ship three games',
+    title: 'Inside the bunker: how two founders build a studio',
     excerpt: 'Small team, loud ideas. A look at how we work, what we refuse to do, and why we stay independent.',
     category: 'studio',
     date: '2026-06-15',
-    author: 'SHEEP_01 // BUCK',
+    author: authors.founder1,
     image: bunker1,
     body: [
-      { type: 'p', text: 'People ask how a team this small ships this much. The honest answer: we say no to almost everything.' },
+      { type: 'p', text: 'People ask how two people can build a studio. The honest answer: we say no to almost everything.' },
       { type: 'h2', text: 'Our rules' },
       { type: 'p', text: 'No crunch. No microtransactions. No meetings that could have been a Discord message. Every Friday is playtest day.' },
     ],

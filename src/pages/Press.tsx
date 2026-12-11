@@ -7,6 +7,7 @@ import ZineTag from '../components/ZineTag'
 import { publicUrl, site } from '../config/site'
 import { games, statusLabels } from '../data/games'
 import { studio } from '../data/studio'
+import { foundersLine } from '../data/team'
 import ui from '../styles/ui.module.css'
 import { cx } from '../utils/cx'
 import styles from './Press.module.css'
@@ -25,6 +26,7 @@ export default function Press() {
     ['Studio', site.name],
     ['Founded', studio.founded],
     ['Based in', studio.basedIn],
+    ['Founders', foundersLine],
     ['Team', studio.teamSize],
     ['Releases', studio.releases],
     ['Website', site.url.replace('https://', '')],

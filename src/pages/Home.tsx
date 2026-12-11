@@ -1,9 +1,6 @@
 import lineLime from '../assets/icons/line-lime.svg'
 import heroImage from '../assets/images/hero.webp'
 import manifestoImage from '../assets/images/manifesto.webp'
-import teamBuck from '../assets/images/team-buck.webp'
-import teamDisco from '../assets/images/team-disco.webp'
-import teamRoxy from '../assets/images/team-roxy.webp'
 import Button from '../components/Button'
 import GameCard from '../components/GameCard'
 import NewsCard from '../components/NewsCard'
@@ -15,31 +12,11 @@ import { site } from '../config/site'
 import { featuredGames } from '../data/games'
 import { sortedNews } from '../data/news'
 import { pillars } from '../data/pillars'
+import { team } from '../data/team'
 import ui from '../styles/ui.module.css'
 import { cx } from '../utils/cx'
 import styles from './Home.module.css'
 
-// DUMMY DATA — replace with the real team before launch.
-const team = [
-  {
-    name: 'SHEEP_01 // BUCK',
-    role: 'INSTIGATOR & TECH',
-    bio: 'Writes engines in pure machine sweat. Hates garbage collection, loves neon noise.',
-    image: teamBuck,
-  },
-  {
-    name: 'SHEEP_02 // ROXY',
-    role: 'CHAOS & ART',
-    bio: 'Vandalizes clean canvases with explosive spray graphics. Runs our wheat-paste operations.',
-    image: teamRoxy,
-  },
-  {
-    name: 'SHEEP_03 // DISCO',
-    role: 'SOUND SYSTEM',
-    bio: 'Synthesizes industrial trash into heavy arcade audio. Decibels over limits, always.',
-    image: teamDisco,
-  },
-]
 
 function Hero() {
   return (

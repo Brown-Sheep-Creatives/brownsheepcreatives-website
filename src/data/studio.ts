@@ -5,13 +5,12 @@
 export const studio = {
   founded: '2024',
   basedIn: 'Remote-first, worldwide',
-  teamSize: '6 rebels',
-  releases: '3 shipped, 3 in the oven',
+  teamSize: '2 co-founders',
+  releases: 'First games in development',
   boilerplate:
-    'Brown Sheep Creatives is an independent game studio building gritty, high-octane games with a punk attitude. Founded in 2024 and fully self-funded, the studio has shipped Death by Spraypaint, Asphalt Rush and Glitch Protocol, with Concrete Nightmares in early access and Project Black Sheep in development.',
+    'Brown Sheep Creatives is an independent game studio founded by Sayandeep Patra (CEO) and Agnik Karan (COO). It makes premium offline games, live-service games, and its own platform and tools, and is building its first games in the open with its community.',
   history: [
-    'Started in 2024 by three friends in a basement with one working arcade cabinet and zero investors.',
-    'Shipped Glitch Protocol in 2025, followed by Asphalt Rush, which grew a co-op community of millions of players.',
-    'Today the pack is six people, still self-published, still loud.',
+    'Started by two co-founders with a love for loud, rebellious games and zero investors.',
+    'Now building our first games, plus the platform and tools behind them, and sharing the journey as we go.',
   ],
 }

@@ -32,16 +32,12 @@
 }
 .teamGrid {
   display: grid;
+  max-width: 880px;
   gap: 40px 24px;
 }
 @media (min-width: 768px) {
   .teamGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1024px) {
-  .teamGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

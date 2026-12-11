@@ -1,60 +1,17 @@
 import bunker1 from '../assets/images/bunker-1.webp'
 import bunker2 from '../assets/images/bunker-2.webp'
 import bunker3 from '../assets/images/bunker-3.webp'
-import packBuck from '../assets/images/pack-buck.webp'
-import packDisco from '../assets/images/pack-disco.webp'
-import packMarquee from '../assets/images/pack-marquee.webp'
-import packRoxy from '../assets/images/pack-roxy.webp'
-import packSabotage from '../assets/images/pack-sabotage.webp'
-import packSpike from '../assets/images/pack-spike.webp'
 import Button from '../components/Button'
 import SectionBanner from '../components/SectionBanner'
 import SectionHeading from '../components/SectionHeading'
-import TeamMemberCard, { type TeamMember } from '../components/TeamMemberCard'
+import TeamMemberCard from '../components/TeamMemberCard'
 import ZineTag from '../components/ZineTag'
 import Seo from '../components/Seo'
+import { team } from '../data/team'
 import ui from '../styles/ui.module.css'
 import { cx } from '../utils/cx'
 import styles from './ThePack.module.css'
 
-const pack: TeamMember[] = [
-  {
-    name: 'SHEEP_01 // BUCK',
-    role: 'INSTIGATOR & TECH',
-    bio: 'Chief Chaos Officer. Sweats engine machine code, and runs wheat-paste operations daily.',
-    image: packBuck,
-  },
-  {
-    name: 'SHEEP_02 // ROXY',
-    role: 'CHAOS & ART',
-    bio: 'Vandalism Lead. Sweats engine machine code, and runs wheat-paste operations daily.',
-    image: packRoxy,
-  },
-  {
-    name: 'SHEEP_03 // DISCO',
-    role: 'SOUND SYSTEM',
-    bio: 'Noise Architect. Sweats engine machine code, and runs wheat-paste operations daily.',
-    image: packDisco,
-  },
-  {
-    name: 'SHEEP_04 // SPIKE',
-    role: 'COMMUNITY ENGAGEMENT',
-    bio: 'Pack Organizer. Runs server hacks, organizes the pack, and builds alternate controller systems.',
-    image: packSpike,
-  },
-  {
-    name: 'SHEEP_05 // SABOTAGE',
-    role: 'GAMEPLAY PHYSICS',
-    bio: 'Havoc Engineer. Runs server hacks, organizes the pack, and builds alternate controller systems.',
-    image: packSabotage,
-  },
-  {
-    name: 'SHEEP_06 // MARQUEE',
-    role: 'VISUAL DESIGNS',
-    bio: 'Sticker Bomber. Runs server hacks, organizes the pack, and builds alternate controller systems.',
-    image: packMarquee,
-  },
-]
 
 const bunkerPhotos = [
   { src: bunker1, alt: 'Black-and-white hacker den full of arcade cabinets and protest posters' },
@@ -83,7 +40,7 @@ function PackHero() {
           rebel pack
         </h1>
         <p className={styles.heroBody}>
-          We're a small, loud, independent team making premium games, live-service worlds, and the tech behind them,
+          We're two founders and a loud, independent idea making premium games, live-service worlds, and the tech behind them,
           treating every game like a street-level intervention.
         </p>
         <div className={ui.buttonRow}>
@@ -111,7 +68,7 @@ function TeamGrid() {
           scrawlColor="pink"
         />
         <div className={styles.teamGrid}>
-          {pack.map((member) => (
+          {team.map((member) => (
             <TeamMemberCard key={member.name} member={member} />
           ))}
         </div>

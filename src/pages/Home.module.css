@@ -1,3 +1,15 @@
+/* ---------- FONT EXPERIMENT: Pixelify Sans on the home page only ----------
+   Redefines the font variables for everything inside the home page, so headings,
+   handwritten scrawls, graffiti titles and labels all switch to the pixel font.
+   Header and footer are outside this wrapper and keep the normal fonts. */
+.pixelFont {
+  --font-sans: 'Pixelify Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-scrawl: 'Pixelify Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-riot: 'Pixelify Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Pixelify Sans', ui-monospace, monospace;
+  font-family: var(--font-sans);
+}
+
 /* ---------- Hero ---------- */
 .hero {
   position: relative;

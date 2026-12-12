@@ -288,6 +288,20 @@
 .pillarPoints li::before {
   content: '+ ';
 }
+.pillarLink {
+  align-self: flex-start;
+  margin-top: 16px;
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--pink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pillarLink:hover {
+  color: var(--lime);
+}
 
 .centerRow {
   display: flex;

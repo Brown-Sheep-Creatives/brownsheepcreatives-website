@@ -13,6 +13,7 @@ import Games from './pages/Games'
 import Home from './pages/Home'
 import Legal from './pages/Legal'
 import Manifesto from './pages/Manifesto'
+import Nebula from './pages/Nebula'
 import News from './pages/News'
 import NewsPost from './pages/NewsPost'
 import Placeholder from './pages/Placeholder'
@@ -62,6 +63,7 @@ export default function App() {
           <Route path="games" element={<Games />} />
           <Route path="games/:slug" element={<GamePage />} />
           <Route path="what-we-do" element={<WhatWeDo />} />
+          <Route path="nebula" element={<Nebula />} />
           <Route path="news" element={<News />} />
           <Route path="news/:slug" element={<NewsPost />} />
           <Route path="press" element={<Press />} />

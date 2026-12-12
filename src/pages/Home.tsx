@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import lineLime from '../assets/icons/line-lime.svg'
 import heroImage from '../assets/images/hero.webp'
 import manifestoImage from '../assets/images/manifesto.webp'
@@ -97,6 +98,11 @@ function WhatWeDo() {
                   <li key={point}>{point}</li>
                 ))}
               </ul>
+              {pillar.link && (
+                <Link to={pillar.link.to} className={styles.pillarLink}>
+                  {pillar.link.label} &rarr;
+                </Link>
+              )}
             </article>
           ))}
         </div>

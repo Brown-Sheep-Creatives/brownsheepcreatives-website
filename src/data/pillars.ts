@@ -22,6 +22,8 @@ export type Pillar = {
   icon: string
   tone: 'dark' | 'sand'
   accent: 'lime' | 'pink' | 'black'
+  /** Optional page that goes deeper on this pillar. */
+  link?: { to: string; label: string }
 }
 
 export const pillars: Pillar[] = [
@@ -60,15 +62,16 @@ export const pillars: Pillar[] = [
     number: '03',
     label: 'Platform',
     title: 'Our platform & tools',
-    summary: 'The tech behind our games: our own platform and tools, built in-house so we control how our games are made and run.',
+    summary: 'The tech behind our games, starting with Nebula: our own game engine, built from scratch in-house.',
     details: [
-      'We build our own platform and tools instead of renting someone else’s. They power our games behind the scenes, from development to running live worlds.',
-      'Over time we plan to open parts of it up to players and creators. More on that soon.',
+      'We build our own tech instead of renting someone else’s. At its heart is Nebula, our own game engine, with its own editor, 2D and 3D rendering, physics and scripting.',
+      'Owning the engine means we control how our games are made and run, and we can build tools around how we actually work.',
     ],
-    points: ['Built in-house', 'Powers our live games', 'Faster development', 'More to be announced'],
+    points: ['Nebula game engine', 'Built in-house', 'Visual editor', 'In development'],
     icon: zapPink,
     tone: 'dark',
     accent: 'pink',
+    link: { to: '/nebula', label: 'Meet Nebula' },
   },
 ]
 

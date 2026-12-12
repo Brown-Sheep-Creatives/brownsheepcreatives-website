@@ -13,6 +13,7 @@ const riots = featuredGames.map((game) => ({ label: game.title, to: `/games/${ga
 
 const studioLinks = [
   { label: 'What We Do', to: '/what-we-do' },
+  { label: 'Nebula Engine', to: '/nebula' },
   { label: 'Devlog', to: '/news' },
   { label: 'Manifesto', to: '/manifesto' },
   { label: 'The Pack', to: '/the-pack' },

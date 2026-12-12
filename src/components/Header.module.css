@@ -76,8 +76,92 @@
   color: var(--lime);
 }
 
+/* ---------- Highlighted link (Nebula): impossible to miss ---------- */
+.highlight,
+.highlight:hover,
+.highlight.active {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid #000;
+  padding: 6px 14px;
+  background: linear-gradient(110deg, #3b0a5c, var(--pink) 35%, #7a2bff 60%, #00c8ff 85%, #3b0a5c);
+  background-size: 300% 100%;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+  box-shadow:
+    4px 4px 0 #000,
+    0 0 18px rgb(255 0 127 / 0.55);
+  animation:
+    nebula-drift 6s linear infinite,
+    nebula-glow 2.4s ease-in-out infinite;
+  transition: transform 150ms var(--ease);
+}
+.highlight:hover {
+  transform: translate(-2px, -2px) rotate(-1deg);
+  box-shadow:
+    6px 6px 0 #000,
+    0 0 28px rgb(255 0 127 / 0.9);
+}
+/* On the Nebula page itself: lime frame instead of black */
+.highlight.active {
+  border-color: var(--lime);
+}
+.star {
+  display: inline-block;
+  color: var(--lime);
+  animation: star-twinkle 1.6s steps(2) infinite;
+}
+.newTag {
+  position: absolute;
+  top: -12px;
+  right: -14px;
+  border: 2px solid #000;
+  background: var(--lime);
+  padding: 0 5px;
+  font-family: var(--font-label);
+  font-size: 10px;
+  line-height: 14px;
+  color: #000;
+  text-shadow: none;
+  transform: rotate(10deg);
+  animation: tag-bob 1.2s steps(2) infinite;
+}
+@keyframes nebula-drift {
+  to {
+    background-position: 300% 0;
+  }
+}
+@keyframes nebula-glow {
+  50% {
+    box-shadow:
+      4px 4px 0 #000,
+      0 0 30px rgb(122 43 255 / 0.85);
+  }
+}
+@keyframes star-twinkle {
+  50% {
+    transform: scale(0.6) rotate(45deg);
+    color: #fff;
+  }
+}
+@keyframes tag-bob {
+  50% {
+    transform: rotate(10deg) translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .highlight,
+  .star,
+  .newTag {
+    animation: none;
+  }
+}
+
 /* Hamburger (<1280px) */
 .menuButton {
+  position: relative;
   display: flex;
   width: 40px;
   height: 40px;
@@ -112,6 +196,23 @@
   transform: translateY(-8px) rotate(-45deg);
 }
 
+/* Pink "something new inside" dot on the closed hamburger */
+.menuDot {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #000;
+  background: var(--pink);
+  animation: star-twinkle 1.6s steps(2) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menuDot {
+    animation: none;
+  }
+}
+
 /* Mobile menu */
 .mobileNav {
   display: flex;
@@ -132,6 +233,10 @@
   font-weight: 700;
   text-transform: uppercase;
   color: #fff;
+}
+.mobileNav .highlight {
+  align-self: flex-start;
+  margin-top: 6px;
 }
 .mobileCta {
   align-self: flex-start;

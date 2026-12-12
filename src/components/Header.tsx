@@ -5,13 +5,30 @@ import { cx } from '../utils/cx'
 import Button from './Button'
 import styles from './Header.module.css'
 
-const navLinks = [
+type NavItem = { to: string; label: string; /** Stand-out style for something we want nobody to miss. */ highlight?: boolean }
+
+const navLinks: NavItem[] = [
   { to: '/games', label: 'Games' },
   { to: '/what-we-do', label: 'What We Do' },
+  { to: '/nebula', label: 'Nebula', highlight: true },
   { to: '/news', label: 'Devlog' },
   { to: '/the-pack', label: 'Studio' },
   { to: '/contact', label: 'Contact' },
 ]
+
+/** Link text; highlighted links get a twinkling star and a "NEW" sticker. */
+function LinkContent({ link }: { link: NavItem }) {
+  if (!link.highlight) return <>{link.label}</>
+  return (
+    <>
+      <span className={styles.star} aria-hidden="true">
+        ✦
+      </span>
+      {link.label}
+      <span className={styles.newTag}>New</span>
+    </>
+  )
+}
 
 export function Logo() {
   return (
@@ -35,9 +52,11 @@ export default function Header() {
             <NavLink
               key={link.to}
               to={link.to}
-              className={({ isActive }) => cx(styles.link, isActive && styles.active)}
+              className={({ isActive }) =>
+                cx(styles.link, isActive && styles.active, link.highlight && styles.highlight)
+              }
             >
-              {link.label}
+              <LinkContent link={link} />
             </NavLink>
           ))}
           <Button href={site.discordUrl}>Join our Discord</Button>
@@ -53,6 +72,7 @@ export default function Header() {
           <span className={styles.bun} />
           <span className={styles.bun} />
           <span className={styles.bun} />
+          {!open && <span className={styles.menuDot} aria-hidden="true" />}
         </button>
       </div>
 
@@ -63,9 +83,11 @@ export default function Header() {
               key={link.to}
               to={link.to}
               onClick={() => setOpen(false)}
-              className={({ isActive }) => cx(styles.mobileLink, isActive && styles.active)}
+              className={({ isActive }) =>
+                cx(styles.mobileLink, isActive && styles.active, link.highlight && styles.highlight)
+              }
             >
-              {link.label}
+              <LinkContent link={link} />
             </NavLink>
           ))}
           <Button href={site.discordUrl} className={styles.mobileCta}>

@@ -5,6 +5,7 @@ import Seo from '../components/Seo'
 import ZineTag from '../components/ZineTag'
 import { site } from '../config/site'
 import { games } from '../data/games'
+import { nebula } from '../data/nebula'
 import { pillars, type Pillar } from '../data/pillars'
 import ui from '../styles/ui.module.css'
 import { cx } from '../utils/cx'
@@ -40,10 +41,28 @@ function PillarSection({ pillar }: { pillar: Pillar }) {
               <GameCard key={game.slug} game={game} />
             ))}
           </div>
+        ) : pillar.link ? (
+          <div className={styles.feature}>
+            <img
+              src={nebula.screenshot.src}
+              alt={nebula.screenshot.alt}
+              width={1600}
+              height={817}
+              loading="lazy"
+              className={styles.featureImage}
+            />
+            <div className={styles.featureText}>
+              <p className={styles.soonTitle}>{nebula.name}</p>
+              <p>{nebula.tagline} Editor, 2D and 3D rendering, physics, audio and scripting, all made in-house.</p>
+              <Button to={pillar.link.to} variant="pink">
+                {pillar.link.label}
+              </Button>
+            </div>
+          </div>
         ) : (
           <div className={styles.soon}>
             <p className={styles.soonTitle}>Under construction</p>
-            <p>We’ll share more about our platform and tools as they take shape. Follow the devlog for updates.</p>
+            <p>We’ll share more as it takes shape. Follow the devlog for updates.</p>
             <Button to="/news" variant="black">
               Read the devlog
             </Button>

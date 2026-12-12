@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
-import { publicUrl, site } from '../config/site'
+import ramPixel from '../assets/brand/ram-pixel-48.png'
+import { site } from '../config/site'
 import { cx } from '../utils/cx'
 import Button from './Button'
 import styles from './Header.module.css'
@@ -33,7 +34,7 @@ function LinkContent({ link }: { link: NavItem }) {
 export function Logo() {
   return (
     <Link to="/" className={styles.logo}>
-      <img src={publicUrl('favicon.svg')} alt="" width={40} height={40} className={styles.badge} />
+      <img src={ramPixel} alt="" width={48} height={48} className={styles.badge} />
       <span className={styles.wordmark}>Brown Sheep Creatives</span>
     </Link>
   )

@@ -122,16 +122,27 @@
   text-align: center;
 }
 .logo {
-  /* The favicon artwork (orange badge with the black "B") */
+  /* The astronaut ram mascot drops in with a little bounce */
   display: block;
-  width: 64px;
-  height: 64px;
-  box-shadow: var(--shadow-hard);
+  width: 150px;
+  height: auto;
+  filter: drop-shadow(6px 6px 0 #000);
+  animation: logo-drop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 @media (min-width: 640px) {
   .logo {
-    width: 80px;
-    height: 80px;
+    width: 200px;
+  }
+}
+@keyframes logo-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.7) rotate(-10deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo {
+    animation: none;
   }
 }
 .name {

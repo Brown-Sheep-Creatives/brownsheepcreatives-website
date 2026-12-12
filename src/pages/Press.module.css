@@ -108,6 +108,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+@media (min-width: 1024px) {
+  .logoGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 .logoCard {
   display: flex;
   flex-direction: column;
@@ -132,6 +137,19 @@
 }
 .previewInk {
   background: var(--ink);
+}
+.previewPaper {
+  background: var(--paper);
+}
+.previewPink {
+  background: var(--pink);
+}
+.previewOrange {
+  background: var(--orange);
+}
+.pixelated img {
+  height: 100%;
+  image-rendering: pixelated;
 }
 .logoFooter {
   display: flex;
@@ -227,4 +245,9 @@
 }
 .shot:hover .download {
   opacity: 1;
+}
+
+/* "TROUBLEMAKERS" is one long word: keep it inside narrow phone screens */
+h1.title {
+  font-size: clamp(26px, 8.4vw, 72px);
 }

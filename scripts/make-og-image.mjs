@@ -11,6 +11,9 @@ const WIDTH = 1200
 const HEIGHT = 630
 const BACKGROUND = 'src/assets/images/hero.webp'
 const OUTPUT = 'public/og-image.jpg'
+// Logo files from `npm run brand`
+const RAM_BADGE = 'brand/export/ram-badge.png'
+const RAM_PIXEL = 'brand/export/ram-pixel-64.png'
 
 const TAG = 'INDEPENDENT GAME STUDIO'
 const TITLE_LINES = ['WE MAKE', 'REBELLIOUS GAMES']
@@ -35,9 +38,7 @@ const overlay = `
   </defs>
   <rect width="100%" height="100%" fill="url(#shade)"/>
 
-  <!-- Logo badge + studio name -->
-  <rect x="72" y="64" width="64" height="64" fill="${ORANGE}" stroke="#000" stroke-width="4"/>
-  <text x="104" y="114" text-anchor="middle" font-family="${FONT}" font-size="44" font-weight="900" fill="#000">B</text>
+  <!-- Studio name (the pixel ram sits to its left, composited below) -->
   <text x="156" y="108" font-family="${FONT}" font-size="30" font-weight="900" fill="#fff">BROWN SHEEP CREATIVES</text>
 
   <!-- Tag -->
@@ -61,9 +62,18 @@ const overlay = `
   <rect x="${(WIDTH / 3) * 2}" y="${HEIGHT - 14}" width="${WIDTH / 3}" height="14" fill="${PINK}"/>
 </svg>`
 
+const pixelRam = await sharp(RAM_PIXEL).resize(72, 72, { kernel: 'nearest' }).png().toBuffer()
+const badge = await sharp(RAM_BADGE).resize({ height: 300 }).png().toBuffer()
+const badgeWidth = (await sharp(badge).metadata()).width
+
 await sharp(BACKGROUND)
   .resize(WIDTH, HEIGHT, { fit: 'cover', position: 'right' })
-  .composite([{ input: Buffer.from(overlay) }])
+  .composite([
+    { input: Buffer.from(overlay) },
+    { input: pixelRam, left: 68, top: 60 },
+    // The astronaut ram, top right, above the headline
+    { input: badge, left: WIDTH - badgeWidth - 56, top: 36 },
+  ])
   .jpeg({ quality: 86 })
   .toFile(OUTPUT)
 

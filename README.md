@@ -41,8 +41,9 @@ npm run dev            # http://localhost:5173
 | `npm run preview` | Serve the production build locally    |
 | `npm run lint`    | Lint with oxlint                      |
 | `npm run images`  | Convert new .jpg/.png in `src/assets/images` to WebP (then update the imports) |
-| `npm run og-image` | Rebuild the social share preview `public/og-image.jpg` |
-| `npm run favicons` | Rebuild all icons (ico, Apple, Android) from `public/favicon.svg` |
+| `npm run og-image` | Rebuild the social share preview `public/og-image.jpg` (uses the logo set) |
+| `npm run brand` | Cut the logo set (transparent logo, ram badge, lettering, pixel ram) from `brand/source/logo-original.jpg` into `brand/export/` |
+| `npm run favicons` | Rebuild all site icons (tab, Apple, Android) from the logo set; run `npm run brand` first |
 
 ## Hosting (GitHub Pages)
 

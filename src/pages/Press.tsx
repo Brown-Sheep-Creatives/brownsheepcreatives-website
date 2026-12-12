@@ -1,4 +1,10 @@
 import { Link } from 'react-router'
+import previewWordBlack from '../assets/brand/press-bsc-wordmark-black.webp'
+import previewWordWhite from '../assets/brand/press-bsc-wordmark-white.webp'
+import previewFullDark from '../assets/brand/press-logo-full-dark-text.webp'
+import previewFull from '../assets/brand/press-logo-full.webp'
+import previewBadge from '../assets/brand/press-ram-badge.webp'
+import previewPixel from '../assets/brand/press-ram-pixel-icon.png'
 import Button from '../components/Button'
 import SectionBanner from '../components/SectionBanner'
 import SectionHeading from '../components/SectionHeading'
@@ -12,9 +18,34 @@ import ui from '../styles/ui.module.css'
 import { cx } from '../utils/cx'
 import styles from './Press.module.css'
 
+/** Downloads are full-size transparent PNGs in public/press; previews are small copies. */
 const logos = [
-  { label: 'Logo badge (SVG)', file: publicUrl('press/bsc-logo-badge.svg'), preview: styles.previewSteel },
-  { label: 'Wordmark (SVG)', file: publicUrl('press/bsc-logo-wordmark.svg'), preview: styles.previewInk },
+  { label: 'Full logo · dark bg', file: publicUrl('press/logo-full.png'), image: previewFull, preview: styles.previewInk },
+  {
+    label: 'Full logo · light bg',
+    file: publicUrl('press/logo-full-dark-text.png'),
+    image: previewFullDark,
+    preview: styles.previewPaper,
+  },
+  { label: 'Ram badge', file: publicUrl('press/ram-badge.png'), image: previewBadge, preview: styles.previewPink },
+  {
+    label: 'BSC lettering · white',
+    file: publicUrl('press/bsc-wordmark-white.png'),
+    image: previewWordWhite,
+    preview: styles.previewSteel,
+  },
+  {
+    label: 'BSC lettering · black',
+    file: publicUrl('press/bsc-wordmark-black.png'),
+    image: previewWordBlack,
+    preview: styles.previewPaper,
+  },
+  {
+    label: 'Pixel ram icon',
+    file: publicUrl('press/ram-pixel-icon.png'),
+    image: previewPixel,
+    preview: cx(styles.previewOrange, styles.pixelated),
+  },
 ]
 
 function fileName(game: string, i: number) {
@@ -43,7 +74,7 @@ export default function Press() {
             <ZineTag>Press kit</ZineTag>
             <p className={styles.heroScrawl}>Steal these. We mean it.</p>
           </div>
-          <h1 className={ui.h1}>
+          <h1 className={cx(ui.h1, styles.title)}>
             For journalists,
             <br />
             creators &amp; <span className={styles.lime}>troublemakers</span>
@@ -98,7 +129,7 @@ export default function Press() {
             {logos.map((logo) => (
               <div key={logo.file} className={styles.logoCard}>
                 <div className={cx(styles.logoPreview, logo.preview)}>
-                  <img src={logo.file} alt={logo.label} />
+                  <img src={logo.image} alt={logo.label} loading="lazy" />
                 </div>
                 <div className={styles.logoFooter}>
                   <p className={styles.logoLabel}>{logo.label}</p>

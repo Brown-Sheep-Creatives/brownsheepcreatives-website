@@ -20,11 +20,16 @@
   gap: 12px;
 }
 .badge {
-  /* The favicon artwork, so the header, browser tab and intro share one logo mark. */
+  /* Pixel-art astronaut ram (same mark as the browser tab icon). 48px = the art's own grid, so it stays sharp. */
   display: block;
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
+  image-rendering: pixelated;
+  transition: transform 150ms var(--ease);
+}
+.logo:hover .badge {
+  transform: rotate(-8deg) scale(1.08);
 }
 .wordmark {
   /* Silkscreen keeps the studio name crisp; it matches the other labels. */

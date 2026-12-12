@@ -1,35 +1,61 @@
 /*
- * Builds every site icon from public/favicon.svg:
+ * Builds every site icon from the astronaut-ram logo (run `npm run brand` first):
+ *   favicon.svg            the 32×32 pixel ram as crisp SVG squares (modern browsers' tab icon)
  *   favicon.ico            16/32/48px, for old browsers and Windows shortcuts
- *   apple-touch-icon.png   180px, iPhone/iPad home screen (no border: iOS rounds the corners itself)
+ *   apple-touch-icon.png   180px, iPhone/iPad home screen
  *   icon-192.png, icon-512.png   Android home screen / installed app
- *   icon-maskable-512.png  Android adaptive icon (the "B" sits inside the safe zone)
+ *   icon-maskable-512.png  Android adaptive icon (ram inside the safe zone)
  *
- * Usage:  npm run favicons   (after editing public/favicon.svg)
+ * Small sizes use the pixel-art ram (readable in a browser tab); big home-screen
+ * icons use the full illustrated ram badge on the site's dark ink colour.
+ *
+ * Usage:  npm run favicons
  */
-import { readFile, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
 
-const ORANGE = '#ff5500'
-const source = await readFile('public/favicon.svg', 'utf8')
+const INK = '#17181a'
+const PIXEL_32 = 'brand/export/ram-pixel-32.png'
+const PIXEL_48 = 'brand/export/ram-pixel-48.png'
+const PIXEL_64 = 'brand/export/ram-pixel-64.png'
+const BADGE = 'brand/export/ram-badge.png'
 
-// Reuse the "B" from the favicon so every icon matches it.
-const bPath = source.match(/<path id="b"[^>]*\/>/)?.[0]
-if (!bPath) throw new Error('public/favicon.svg needs a <path id="b" …/> for the letter.')
-
-/** Full-bleed orange square with the B scaled to `scale` of the icon (1 = same as the favicon). */
-function appIcon(scale) {
-  const offset = 32 - 32 * scale
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-    <rect width="64" height="64" fill="${ORANGE}"/>
-    <g transform="translate(${offset} ${offset}) scale(${scale})">${bPath}</g>
-  </svg>`
+/** Pixel art → SVG of squares (one rect per horizontal run of the same colour). */
+async function pixelSvg(file) {
+  const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  const { width, height } = info
+  const hex = (i) => '#' + [0, 1, 2].map((k) => data[i + k].toString(16).padStart(2, '0')).join('')
+  const rects = []
+  for (let y = 0; y < height; y++) {
+    let x = 0
+    while (x < width) {
+      const i = (y * width + x) * 4
+      if (data[i + 3] < 128) {
+        x++
+        continue
+      }
+      const colour = hex(i)
+      let run = 1
+      while (x + run < width) {
+        const j = (y * width + x + run) * 4
+        if (data[j + 3] < 128 || hex(j) !== colour) break
+        run++
+      }
+      rects.push(`<rect x="${x}" y="${y}" width="${run}" height="1" fill="${colour}"/>`)
+      x += run
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" shape-rendering="crispEdges">${rects.join('')}</svg>\n`
 }
 
-async function png(svg, size) {
-  // Render the vector at high density, then downscale, for crisp edges at every size.
-  return sharp(Buffer.from(svg), { density: Math.ceil((72 * size * 4) / 64) })
-    .resize(size, size)
+/** The ram badge centred on an ink square, taking up `fill` of the width. */
+async function appIcon(size, fill) {
+  const art = await sharp(BADGE)
+    .resize(Math.round(size * fill), Math.round(size * fill), { fit: 'inside' })
+    .png()
+    .toBuffer()
+  return sharp({ create: { width: size, height: size, channels: 4, background: INK } })
+    .composite([{ input: art, gravity: 'center' }])
     .png()
     .toBuffer()
 }
@@ -56,12 +82,20 @@ function ico(images) {
   return Buffer.concat([header, ...images.map((image) => image.data)])
 }
 
-const icoImages = await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await png(source, size) })))
-await writeFile('public/favicon.ico', ico(icoImages))
+await writeFile('public/favicon.svg', await pixelSvg(PIXEL_32))
 
-await writeFile('public/apple-touch-icon.png', await png(appIcon(1), 180))
-await writeFile('public/icon-192.png', await png(appIcon(1), 192))
-await writeFile('public/icon-512.png', await png(appIcon(1), 512))
-await writeFile('public/icon-maskable-512.png', await png(appIcon(0.8), 512))
+await writeFile(
+  'public/favicon.ico',
+  ico([
+    { size: 16, data: await sharp(PIXEL_64).resize(16, 16, { kernel: 'lanczos3' }).png().toBuffer() },
+    { size: 32, data: await sharp(PIXEL_32).png().toBuffer() },
+    { size: 48, data: await sharp(PIXEL_48).png().toBuffer() },
+  ]),
+)
 
-console.log('Wrote favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png in public/')
+await writeFile('public/apple-touch-icon.png', await appIcon(180, 0.84))
+await writeFile('public/icon-192.png', await appIcon(192, 0.86))
+await writeFile('public/icon-512.png', await appIcon(512, 0.86))
+await writeFile('public/icon-maskable-512.png', await appIcon(512, 0.62))
+
+console.log('Wrote favicon.svg, favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png in public/')

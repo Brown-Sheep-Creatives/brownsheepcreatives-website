@@ -9,6 +9,9 @@ export const nebula = {
   name: 'Nebula',
   status: 'In development',
   tagline: 'Our own game engine, built from scratch.',
+  /** Search result snippet: Google shows about 155 characters. */
+  seoDescription:
+    'Nebula is our own game engine, written from scratch in C++: a visual editor, 3D and 2D rendering, physics, audio and scripting.',
   intro:
     'Nebula is the engine behind our games. We write it ourselves in C++, with its own editor, renderer, physics and scripting, so every part of how our games are made is ours to shape.',
   why: [

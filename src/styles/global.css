@@ -223,3 +223,8 @@ html.tv-glitching main {
   }
 }
 
+
+/* Empty space while a page's code downloads (see App.tsx), so the footer doesn't jump up. */
+.page-loading {
+  min-height: 100vh;
+}

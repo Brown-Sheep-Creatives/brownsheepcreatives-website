@@ -5,11 +5,12 @@ import NewsCard from '../components/NewsCard'
 import SectionHeading from '../components/SectionHeading'
 import Seo from '../components/Seo'
 import ZineTag from '../components/ZineTag'
-import { site } from '../config/site'
+import { team } from '../data/team'
 import { getGame } from '../data/games'
 import { formatDate, getPost, newsCategoryLabels, sortedNews, type NewsBlock } from '../data/news'
 import ui from '../styles/ui.module.css'
 import { cx } from '../utils/cx'
+import { absoluteUrl, organization, pageUrl, studioRef } from '../utils/structuredData'
 import styles from './NewsPost.module.css'
 import Placeholder from './Placeholder'
 
@@ -26,15 +27,32 @@ export default function NewsPost() {
 
   const jsonLd = useMemo(
     () =>
-      post && {
-        '@context': 'https://schema.org',
-        '@type': 'NewsArticle',
-        headline: post.title,
-        datePublished: post.date,
-        image: `${site.url}${post.image}`,
-        author: { '@type': 'Person', name: post.author },
-        publisher: { '@type': 'Organization', name: site.name },
-      },
+      post && [
+        {
+          '@type': 'NewsArticle',
+          headline: post.title,
+          description: post.excerpt,
+          datePublished: post.date,
+          dateModified: post.date,
+          url: pageUrl(`/news/${post.slug}/`),
+          image: [absoluteUrl(post.image)],
+          // Bylines are handles ("SHEEP_01 // SAYANDEEP"); Google wants the person's real name.
+          author: {
+            '@type': 'Person',
+            name: team.find((founder) => founder.name === post.author)?.fullName ?? post.author,
+          },
+          publisher: studioRef,
+        },
+        organization(),
+      ],
+    [post],
+  )
+  const breadcrumbs = useMemo(
+    () =>
+      post && [
+        { name: 'News', path: '/news/' },
+        { name: post.title, path: `/news/${post.slug}/` },
+      ],
     [post],
   )
 
@@ -44,7 +62,7 @@ export default function NewsPost() {
 
   return (
     <>
-      <Seo title={post.title} description={post.excerpt} image={post.image} type="article" jsonLd={jsonLd} />
+      <Seo title={post.title} description={post.excerpt} image={post.image} type="article" jsonLd={jsonLd} breadcrumbs={breadcrumbs} />
 
       <article className={styles.article}>
         <header className={cx('container', styles.header)}>
@@ -63,7 +81,7 @@ export default function NewsPost() {
         </header>
 
         <div className="container">
-          <img src={post.image} alt="" className={styles.cover} />
+          <img src={post.image} alt="" className={styles.cover} fetchPriority="high" />
         </div>
 
         <div className={cx('container', styles.bodyWrap)}>

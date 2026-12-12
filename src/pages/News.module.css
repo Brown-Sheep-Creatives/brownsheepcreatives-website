@@ -28,6 +28,32 @@
   font-size: 28px;
   color: var(--lime);
 }
+/* RSS feed link: for feed readers, game news sites and Discord bots */
+.rss {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--orange);
+  padding: 6px 12px;
+  font-family: var(--font-label);
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--paper);
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.rss span {
+  color: var(--orange);
+}
+.rss:hover,
+.rss:focus-visible {
+  background: var(--orange);
+  color: #000;
+}
+.rss:hover span,
+.rss:focus-visible span {
+  color: #000;
+}
 
 /* ---------- Featured post ---------- */
 .featuredWrap {

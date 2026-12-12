@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router'
 import Footer from './components/Footer'
 import Header from './components/Header'
@@ -7,19 +7,21 @@ import IntroScreen from './components/IntroScreen'
 import TvGlitch from './components/TvGlitch'
 import { basePath } from './config/site'
 import { isIntroRecording, shouldShowIntro } from './utils/intro'
-import Contact from './pages/Contact'
-import GamePage from './pages/GamePage'
-import Games from './pages/Games'
-import Home from './pages/Home'
-import Legal from './pages/Legal'
-import Manifesto from './pages/Manifesto'
-import Nebula from './pages/Nebula'
-import News from './pages/News'
-import NewsPost from './pages/NewsPost'
-import Placeholder from './pages/Placeholder'
-import Press from './pages/Press'
-import ThePack from './pages/ThePack'
-import WhatWeDo from './pages/WhatWeDo'
+import {
+  Contact,
+  GamePage,
+  Games,
+  Home,
+  Legal,
+  Manifesto,
+  Nebula,
+  News,
+  NewsPost,
+  Placeholder,
+  Press,
+  ThePack,
+  WhatWeDo,
+} from './pages'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -44,7 +46,11 @@ function Layout() {
       <ScrollToTop />
       <Header />
       <main>
-        <Outlet />
+        {/* Shown only if a page's code is still downloading. Moving between pages keeps the old page
+            on screen until the new one is ready, so visitors rarely see this. */}
+        <Suspense fallback={<div className="page-loading" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       {!showIntro && <CookieBanner />}

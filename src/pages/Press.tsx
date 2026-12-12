@@ -18,32 +18,36 @@ import ui from '../styles/ui.module.css'
 import { cx } from '../utils/cx'
 import styles from './Press.module.css'
 
-/** Downloads are full-size transparent PNGs in public/press; previews are small copies. */
+/** Downloads are full-size transparent PNGs in public/press; previews are small copies (size = preview's pixel size). */
 const logos = [
-  { label: 'Full logo · dark bg', file: publicUrl('press/logo-full.png'), image: previewFull, preview: styles.previewInk },
+  { label: 'Full logo · dark bg', file: publicUrl('press/logo-full.png'), image: previewFull, size: [295, 360], preview: styles.previewInk },
   {
     label: 'Full logo · light bg',
     file: publicUrl('press/logo-full-dark-text.png'),
     image: previewFullDark,
+    size: [295, 360],
     preview: styles.previewPaper,
   },
-  { label: 'Ram badge', file: publicUrl('press/ram-badge.png'), image: previewBadge, preview: styles.previewPink },
+  { label: 'Ram badge', file: publicUrl('press/ram-badge.png'), image: previewBadge, size: [397, 360], preview: styles.previewPink },
   {
     label: 'BSC lettering · white',
     file: publicUrl('press/bsc-wordmark-white.png'),
     image: previewWordWhite,
+    size: [820, 350],
     preview: styles.previewSteel,
   },
   {
     label: 'BSC lettering · black',
     file: publicUrl('press/bsc-wordmark-black.png'),
     image: previewWordBlack,
+    size: [820, 350],
     preview: styles.previewPaper,
   },
   {
     label: 'Pixel ram icon',
     file: publicUrl('press/ram-pixel-icon.png'),
     image: previewPixel,
+    size: [512, 512],
     preview: cx(styles.previewOrange, styles.pixelated),
   },
 ]
@@ -129,7 +133,7 @@ export default function Press() {
             {logos.map((logo) => (
               <div key={logo.file} className={styles.logoCard}>
                 <div className={cx(styles.logoPreview, logo.preview)}>
-                  <img src={logo.image} alt={logo.label} loading="lazy" />
+                  <img src={logo.image} alt={logo.label} width={logo.size[0]} height={logo.size[1]} loading="lazy" />
                 </div>
                 <div className={styles.logoFooter}>
                   <p className={styles.logoLabel}>{logo.label}</p>

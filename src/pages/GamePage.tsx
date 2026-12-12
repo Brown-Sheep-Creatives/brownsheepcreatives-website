@@ -11,6 +11,7 @@ import { games, getGame, statusLabels, type Game } from '../data/games'
 import { track } from '../services/analytics'
 import ui from '../styles/ui.module.css'
 import { cx } from '../utils/cx'
+import { absoluteUrl, organization, pageUrl, studioRef } from '../utils/structuredData'
 import styles from './GamePage.module.css'
 import Placeholder from './Placeholder'
 
@@ -21,7 +22,7 @@ function GameHero({ game }: { game: Game }) {
   const [primaryStore] = game.stores
   return (
     <section className={styles.hero}>
-      <img src={game.catalogImage} alt="" className={styles.heroBg} />
+      <img src={game.catalogImage} alt="" className={styles.heroBg} fetchPriority="high" />
       <div className={styles.heroShade} />
       <div className={cx('container', styles.heroInner)}>
         <Link to="/games" className={ui.backLink}>
@@ -214,17 +215,28 @@ export default function GamePage() {
 
   const jsonLd = useMemo(
     () =>
-      game && {
-        '@context': 'https://schema.org',
-        '@type': 'VideoGame',
-        name: game.title,
-        description: game.description,
-        genre: game.genre,
-        gamePlatform: game.platforms,
-        image: `${site.url}${game.catalogImage}`,
-        author: { '@type': 'Organization', name: site.name },
-        publisher: { '@type': 'Organization', name: site.name },
-      },
+      game && [
+        {
+          '@type': 'VideoGame',
+          name: game.title,
+          description: game.description,
+          genre: game.genre,
+          gamePlatform: game.platforms,
+          url: pageUrl(`/games/${game.slug}/`),
+          image: absoluteUrl(game.catalogImage),
+          author: studioRef,
+          publisher: studioRef,
+        },
+        organization(),
+      ],
+    [game],
+  )
+  const breadcrumbs = useMemo(
+    () =>
+      game && [
+        { name: 'Games', path: '/games/' },
+        { name: game.title, path: `/games/${game.slug}/` },
+      ],
     [game],
   )
 
@@ -238,6 +250,7 @@ export default function GamePage() {
         image={game.catalogImage}
         type="video.game"
         jsonLd={jsonLd}
+        breadcrumbs={breadcrumbs}
       />
       <GameHero game={game} />
       <SectionBanner title={`${statusLabels[game.status]} // ${game.releaseDate}`} scrawl={game.players} />

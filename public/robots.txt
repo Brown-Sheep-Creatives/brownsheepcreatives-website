@@ -1,6 +1,5 @@
 # Pre-launch: the site contains dummy content, so keep all crawlers out.
-# At launch replace with:
-#   User-agent: *
-#   Allow: /
+# At launch set the SITE_INDEXABLE repository variable to "true": `npm run prerender` then replaces
+# this file with one that allows crawling and points to the sitemap.
 User-agent: *
 Disallow: /

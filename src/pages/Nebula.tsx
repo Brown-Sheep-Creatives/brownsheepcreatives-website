@@ -11,7 +11,7 @@ import styles from './Nebula.module.css'
 export default function Nebula() {
   return (
     <>
-      <Seo title={`${nebula.name} engine`} description={`${nebula.tagline} ${nebula.intro}`} image={nebula.screenshot.src} />
+      <Seo title={`${nebula.name} engine`} description={nebula.seoDescription} image={nebula.screenshot.src} />
 
       {/* ---------- Hero ---------- */}
       <section className={styles.hero}>

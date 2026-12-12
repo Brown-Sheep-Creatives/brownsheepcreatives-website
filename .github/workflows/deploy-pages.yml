@@ -22,6 +22,22 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Used by both the build and the pre-render step
+    env:
+      # The site lives at https://<account>.github.io/<repo-name>/, so every link needs this folder.
+      BASE_PATH: /${{ github.event.repository.name }}/
+      SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+      # Set to "true" at launch: opens the site to search engines (robots meta + robots.txt + sitemap).
+      SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE }}
+      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+      CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
+      NEWSLETTER_ENDPOINT: ${{ vars.NEWSLETTER_ENDPOINT }}
+      ANALYTICS_DOMAIN: ${{ vars.ANALYTICS_DOMAIN }}
+      DISCORD_URL: ${{ vars.DISCORD_URL }}
+      STEAM_URL: ${{ vars.STEAM_URL }}
+      ITCH_URL: ${{ vars.ITCH_URL }}
+      TWITTER_URL: ${{ vars.TWITTER_URL }}
+      API_BASE_URL: ${{ vars.API_BASE_URL }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,25 +50,12 @@ jobs:
 
       - name: Build
         run: npm run build
-        env:
-          # The site lives at https://<account>.github.io/<repo-name>/, so every link needs this folder.
-          BASE_PATH: /${{ github.event.repository.name }}/
-          SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
-          SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE }}
-          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
-          CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
-          NEWSLETTER_ENDPOINT: ${{ vars.NEWSLETTER_ENDPOINT }}
-          ANALYTICS_DOMAIN: ${{ vars.ANALYTICS_DOMAIN }}
-          DISCORD_URL: ${{ vars.DISCORD_URL }}
-          STEAM_URL: ${{ vars.STEAM_URL }}
-          ITCH_URL: ${{ vars.ITCH_URL }}
-          TWITTER_URL: ${{ vars.TWITTER_URL }}
-          API_BASE_URL: ${{ vars.API_BASE_URL }}
 
-      # GitHub Pages has no "send every page to index.html" setting, so refreshing /games would 404.
-      # Serving the app as the 404 page lets React Router handle those links.
-      - name: Single-page app fallback
-        run: cp dist/index.html dist/404.html
+      # Saves every page as its own HTML file (so Google sees real pages with a 200 status, and
+      # share previews show each page's own title), plus sitemap.xml, robots.txt and 404.html.
+      # Uses the Google Chrome that GitHub's build machines already have.
+      - name: Pre-render pages
+        run: npm run prerender
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -4,6 +4,7 @@ import NewsCard from '../components/NewsCard'
 import SectionBanner from '../components/SectionBanner'
 import Seo from '../components/Seo'
 import ZineTag from '../components/ZineTag'
+import { publicUrl } from '../config/site'
 import { formatDate, newsCategoryLabels, sortedNews, type NewsCategory } from '../data/news'
 import ui from '../styles/ui.module.css'
 import { cx } from '../utils/cx'
@@ -34,6 +35,10 @@ export default function News() {
             <br />
             from the bunker
           </h1>
+          {/* feed.xml is generated at build time by scripts/prerender.mjs */}
+          <a className={styles.rss} href={publicUrl('feed.xml')}>
+            <span aria-hidden="true">◉</span> Subscribe via RSS
+          </a>
         </div>
       </section>
 

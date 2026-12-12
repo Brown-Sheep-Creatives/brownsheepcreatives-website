@@ -17,12 +17,16 @@ import { team } from '../data/team'
 import ui from '../styles/ui.module.css'
 import { cx } from '../utils/cx'
 import styles from './Home.module.css'
+import { organization, website } from '../utils/structuredData'
+
+/** Home page structured data: who the studio is (logo, founders, profiles) and the site itself. */
+const homeJsonLd = [organization(), website()]
 
 
 function Hero() {
   return (
     <section className={styles.hero}>
-      <img src={heroImage} alt="" className={styles.heroBg} />
+      <img src={heroImage} alt="" className={styles.heroBg} fetchPriority="high" />
       <div className={cx('container', styles.heroInner)}>
         <div className={styles.heroText}>
           <div className={ui.tagRow}>
@@ -195,7 +199,7 @@ function Journey() {
 export default function Home() {
   return (
     <>
-      <Seo description="Brown Sheep Creatives is an independent game studio making premium offline games, live-service worlds, and the platform and tools that power them." />
+      <Seo jsonLd={homeJsonLd} description="Brown Sheep Creatives is an independent game studio making premium offline games, live-service worlds, and the platform and tools that power them." />
       <Hero />
       <WhatWeDo />
       <GamesShowcase />

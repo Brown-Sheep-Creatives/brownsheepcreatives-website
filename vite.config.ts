@@ -23,6 +23,11 @@ export default defineConfig(({ mode }) => {
     // Folder the site is served from. "/" by default; GitHub Pages needs "/<repo-name>/" (set BASE_PATH in the workflow).
     base: env.BASE_PATH || '/',
     plugins: [react(), siteUrlInHtml(env.SITE_URL || DEFAULT_SITE_URL)],
+    build: {
+      // Never embed font files in the CSS: the accented-letter sets are rarely needed, and embedding them would
+      // make the main stylesheet (which blocks the first paint) bigger for everyone.
+      assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined),
+    },
     server: { allowedHosts: SHARE_HOSTS },
     preview: { allowedHosts: SHARE_HOSTS },
     // Only these .env variables are exposed to the browser (they end up in the public site),

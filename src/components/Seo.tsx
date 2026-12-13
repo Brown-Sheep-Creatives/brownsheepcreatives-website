@@ -26,6 +26,7 @@ const MAX_TITLE = 60
 
 function fullTitle(title?: string) {
   if (!title) return `${site.name} — Rebellious Indie Games`
+  if (title.includes(site.name)) return title // e.g. "Hello, we're Brown Sheep Creatives": don't repeat it
   const withStudio = `${title} | ${site.name}`
   return withStudio.length <= MAX_TITLE ? withStudio : title
 }

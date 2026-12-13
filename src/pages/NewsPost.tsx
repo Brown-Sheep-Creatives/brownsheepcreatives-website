@@ -17,6 +17,14 @@ import Placeholder from './Placeholder'
 function Block({ block }: { block: NewsBlock }) {
   if (block.type === 'h2') return <h2 className={styles.subheading}>{block.text}</h2>
   if (block.type === 'quote') return <blockquote className={styles.quote}>"{block.text}"</blockquote>
+  if (block.type === 'image') {
+    return (
+      <figure className={styles.figure}>
+        <img src={block.src} alt={block.alt} width={block.width} height={block.height} loading="lazy" />
+        {block.caption && <figcaption className={styles.figureCaption}>{block.caption}</figcaption>}
+      </figure>
+    )
+  }
   return <p className={styles.paragraph}>{block.text}</p>
 }
 
@@ -101,20 +109,34 @@ export default function NewsPost() {
                 </Button>
               </aside>
             )}
+
+            {post.related && (
+              <aside className={styles.related}>
+                <div>
+                  <p className={styles.relatedLabel}>{post.related.label}</p>
+                  <p className={styles.relatedTitle}>{post.related.title}</p>
+                </div>
+                <Button to={post.related.to} variant="black">
+                  {post.related.button}
+                </Button>
+              </aside>
+            )}
           </div>
         </div>
       </article>
 
-      <section className={styles.more}>
-        <div className={cx('container', styles.moreInner)}>
-          <SectionHeading tag="Keep reading" tagTone="orange" title="More dispatches" />
-          <div className={styles.grid}>
-            {more.map((item) => (
-              <NewsCard key={item.slug} post={item} />
-            ))}
+      {more.length > 0 && (
+        <section className={styles.more}>
+          <div className={cx('container', styles.moreInner)}>
+            <SectionHeading tag="Keep reading" tagTone="orange" title="More dispatches" />
+            <div className={styles.grid}>
+              {more.map((item) => (
+                <NewsCard key={item.slug} post={item} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   )
 }

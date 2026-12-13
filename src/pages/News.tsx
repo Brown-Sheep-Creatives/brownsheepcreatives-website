@@ -10,9 +10,12 @@ import ui from '../styles/ui.module.css'
 import { cx } from '../utils/cx'
 import styles from './News.module.css'
 
+// Only offer filters for categories that actually have posts
 const filters: { id: NewsCategory | 'all'; label: string }[] = [
   { id: 'all', label: 'All dispatches' },
-  ...(Object.entries(newsCategoryLabels) as [NewsCategory, string][]).map(([id, label]) => ({ id, label })),
+  ...(Object.entries(newsCategoryLabels) as [NewsCategory, string][])
+    .filter(([id]) => sortedNews.some((post) => post.category === id))
+    .map(([id, label]) => ({ id, label })),
 ]
 
 export default function News() {
@@ -65,37 +68,42 @@ export default function News() {
         </section>
       )}
 
-      <SectionBanner title="The archive" scrawl="Every riot, on the record" />
+      {/* The archive appears once there's more than the featured post */}
+      {sortedNews.length > 1 && (
+        <>
+          <SectionBanner title="The archive" scrawl="Every riot, on the record" />
 
-      <section className={styles.section}>
-        <div className={cx('container', styles.archiveInner)}>
-          <div className={ui.filters} role="group" aria-label="Filter news">
-            {filters.map((item) => {
-              const active = item.id === category
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setCategory(item.id)}
-                  className={cx(ui.filter, active && ui.filterActive)}
-                >
-                  {item.label}
-                </button>
-              )
-            })}
-          </div>
-          {list.length ? (
-            <div className={styles.grid}>
-              {list.map((post) => (
-                <NewsCard key={post.slug} post={post} />
-              ))}
+          <section className={styles.section}>
+            <div className={cx('container', styles.archiveInner)}>
+              <div className={ui.filters} role="group" aria-label="Filter news">
+                {filters.map((item) => {
+                  const active = item.id === category
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setCategory(item.id)}
+                      className={cx(ui.filter, active && ui.filterActive)}
+                    >
+                      {item.label}
+                    </button>
+                  )
+                })}
+              </div>
+              {list.length ? (
+                <div className={styles.grid}>
+                  {list.map((post) => (
+                    <NewsCard key={post.slug} post={post} />
+                  ))}
+                </div>
+              ) : (
+                <p className={styles.empty}>Nothing here yet. The photocopier is warming up.</p>
+              )}
             </div>
-          ) : (
-            <p className={styles.empty}>Nothing here yet. The photocopier is warming up.</p>
-          )}
-        </div>
-      </section>
+          </section>
+        </>
+      )}
     </>
   )
 }

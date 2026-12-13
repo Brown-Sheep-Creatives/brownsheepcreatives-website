@@ -155,6 +155,19 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+/* Fewer than three posts: centre them instead of leaving empty columns */
+@media (min-width: 768px) {
+  .newsGrid[data-count='1'] {
+    grid-template-columns: minmax(0, 400px);
+    justify-content: center;
+  }
+}
+@media (min-width: 1024px) {
+  .newsGrid[data-count='2'] {
+    grid-template-columns: repeat(2, minmax(0, 400px));
+    justify-content: center;
+  }
+}
 
 /* ---------- Manifesto strip ---------- */
 .manifesto {

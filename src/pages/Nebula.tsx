@@ -3,7 +3,7 @@ import Button from '../components/Button'
 import Seo from '../components/Seo'
 import ZineTag from '../components/ZineTag'
 import { site } from '../config/site'
-import { nebula, nebulaFeatures, nebulaScenes, nebulaSpecs } from '../data/nebula'
+import { nebula, nebulaFeatures, nebulaPanels, nebulaScenes, nebulaSpecs } from '../data/nebula'
 import ui from '../styles/ui.module.css'
 import { cx } from '../utils/cx'
 import styles from './Nebula.module.css'
@@ -109,6 +109,35 @@ export default function Nebula() {
         </div>
       </section>
 
+      {/* ---------- Editor close-ups ---------- */}
+      <section className={styles.panels}>
+        <div className={cx('container', styles.panelsInner)}>
+          <div>
+            <h2 className={ui.h2}>Inside the editor</h2>
+            <p className={styles.panelsBody}>Real captures from the editor as it stands today.</p>
+          </div>
+          <div className={styles.panelGrid}>
+            {nebulaPanels.map((panel) => (
+              <figure key={panel.area} className={cx(styles.panel, styles[panel.area])}>
+                {/* The asset browser scrolls sideways on phones, so it must be reachable by keyboard too */}
+                <div
+                  className={styles.panelImage}
+                  tabIndex={panel.area === 'assets' ? 0 : undefined}
+                  role={panel.area === 'assets' ? 'region' : undefined}
+                  aria-label={panel.area === 'assets' ? panel.title : undefined}
+                >
+                  <img src={panel.src} alt={panel.alt} width={panel.width} height={panel.height} loading="lazy" />
+                </div>
+                <figcaption className={styles.panelCaption}>
+                  <span className={styles.panelTitle}>{panel.title}</span>
+                  {panel.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ---------- Sandbox scenes ---------- */}
       <section className={styles.sandbox}>
         <div className={cx('container', styles.sandboxInner)}>
@@ -119,8 +148,13 @@ export default function Nebula() {
           <ol className={styles.scenes}>
             {nebulaScenes.map((scene) => (
               <li key={scene.name} className={styles.scene}>
-                <p className={styles.sceneName}>{scene.name}</p>
-                <p>{scene.detail}</p>
+                <a href={scene.shot.src} target="_blank" rel="noreferrer" className={styles.sceneShot}>
+                  <img src={scene.shot.src} alt={scene.shot.alt} width={scene.shot.width} height={scene.shot.height} loading="lazy" />
+                </a>
+                <div className={styles.sceneText}>
+                  <p className={styles.sceneName}>{scene.name}</p>
+                  <p>{scene.detail}</p>
+                </div>
               </li>
             ))}
           </ol>

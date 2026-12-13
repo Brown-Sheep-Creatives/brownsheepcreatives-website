@@ -178,7 +178,8 @@ function Journey() {
     <section className={styles.journey}>
       <div className={cx('container', styles.sectionInner)}>
         <SectionHeading tag="Building in public" tagTone="pink" title="Follow the journey" scrawl="Fresh from the lab" />
-        <div className={styles.gamesGrid}>
+        {/* data-count centres the cards while there are fewer than three posts */}
+        <div className={cx(styles.gamesGrid, styles.newsGrid)} data-count={Math.min(sortedNews.length, 3)}>
           {sortedNews.slice(0, 3).map((post) => (
             <NewsCard key={post.slug} post={post} />
           ))}

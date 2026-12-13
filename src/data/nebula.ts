@@ -1,4 +1,10 @@
+import assetBrowserShot from '../assets/images/nebula-asset-browser.webp'
+import aspectShot from '../assets/images/nebula-aspect-presets.webp'
 import editorShot from '../assets/images/nebula-editor.webp'
+import emptySceneShot from '../assets/images/nebula-empty-scene.webp'
+import hierarchyShot from '../assets/images/nebula-hierarchy.webp'
+import inspectorShot from '../assets/images/nebula-inspector-material.webp'
+import sandboxShot from '../assets/images/nebula-sandbox-3d.webp'
 
 /*
  * Nebula: the studio's own game engine (the "platform & tools" pillar).
@@ -71,7 +77,8 @@ export const nebulaFeatures: NebulaFeatureGroup[] = [
     features: [
       {
         name: '3D renderer',
-        detail: 'OpenGL 4.1 with directional and point lights, atmospheric fog, a viewport grid and off-screen rendering.',
+        detail:
+          'OpenGL 4.1 with Blinn-Phong materials, directional and point lights, atmospheric fog, a viewport grid and off-screen rendering.',
       },
       { name: 'Model loading', detail: 'Imports 3D models from standard .obj files, plus built-in primitive shapes.' },
       { name: '2D sprites', detail: 'Batched, layered sprite rendering with bitmap fonts and frame-by-frame animation.' },
@@ -94,6 +101,7 @@ export const nebulaFeatures: NebulaFeatureGroup[] = [
 export const nebulaSpecs: [label: string, value: string][] = [
   ['Language', 'C++'],
   ['Graphics', 'OpenGL 4.1'],
+  ['Shading', 'Blinn-Phong'],
   ['Architecture', 'ECS (EnTT)'],
   ['Editor UI', 'Dear ImGui'],
   ['Audio & windowing', 'SDL2'],
@@ -101,9 +109,73 @@ export const nebulaSpecs: [label: string, value: string][] = [
   ['Status', 'In development'],
 ]
 
-/** Built-in test scenes that ship with the sandbox. */
-export const nebulaScenes = [
-  { name: 'Aether Station', detail: 'A 3D environment we use to test the engine end to end.' },
-  { name: '3D Sandbox', detail: 'A showcase of lights and primitive shapes.' },
-  { name: 'Empty scene', detail: 'A clean start with just a camera and a light.' },
+export type NebulaShot = { src: string; alt: string; width: number; height: number }
+
+/** Built-in test scenes that ship with the sandbox. Screenshots are real editor captures. */
+export const nebulaScenes: { name: string; detail: string; shot: NebulaShot }[] = [
+  {
+    name: 'Aether Station',
+    detail: 'A 3D environment we use to test the engine end to end.',
+    shot: { src: editorShot, alt: 'The Aether Station scene in the Nebula editor.', width: 1600, height: 817 },
+  },
+  {
+    name: '3D Sandbox',
+    detail: 'A showcase of lights, materials and primitive shapes.',
+    shot: {
+      src: sandboxShot,
+      alt: 'The 3D Sandbox scene: a cube, torus, sphere and pyramid lit by a sun and two coloured point lights, with the scene switcher open.',
+      width: 1600,
+      height: 614,
+    },
+  },
+  {
+    name: 'Empty scene',
+    detail: 'A clean start with just a camera and a light.',
+    shot: {
+      src: emptySceneShot,
+      alt: 'An empty scene in the Nebula editor: only a camera and a directional light on the grid.',
+      width: 1600,
+      height: 618,
+    },
+  },
+]
+
+/** Close-ups of editor panels for the "Inside the editor" section. `area` places them in the grid. */
+export const nebulaPanels: (NebulaShot & { area: 'assets' | 'hierarchy' | 'inspector' | 'aspect'; title: string; caption: string })[] = [
+  {
+    area: 'assets',
+    title: 'Asset browser',
+    caption: 'Meshes, materials and textures with thumbnails, folders and favourites.',
+    src: assetBrowserShot,
+    alt: 'The Nebula asset browser showing Aether Station meshes and materials as thumbnails, with a folder tree on the left.',
+    width: 1047,
+    height: 200,
+  },
+  {
+    area: 'hierarchy',
+    title: 'Scene hierarchy',
+    caption: 'Folders and nested objects, with search.',
+    src: hierarchyShot,
+    alt: 'The scene hierarchy for Aether Station: lighting, environment and architecture folders with nested meshes.',
+    width: 266,
+    height: 663,
+  },
+  {
+    area: 'inspector',
+    title: 'Inspector',
+    caption: 'Transform, mesh and material settings, edited live.',
+    src: inspectorShot,
+    alt: 'The inspector for an ocean plane: position, rotation and scale, a static mesh, and material colour, specular, shininess and ambient settings.',
+    width: 316,
+    height: 565,
+  },
+  {
+    area: 'aspect',
+    title: 'Game view',
+    caption: 'Preview the game at free size, 16:9, 16:10 or 4:3.',
+    src: aspectShot,
+    alt: 'The game view aspect menu with Free Aspect, 16:9, 16:10 and 4:3 options.',
+    width: 479,
+    height: 139,
+  },
 ]

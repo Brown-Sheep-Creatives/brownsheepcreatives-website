@@ -2,7 +2,7 @@
  * Pre-renders every page of the built site into real HTML files, plus sitemap.xml, robots.txt and
  * feed.xml (RSS feed of the news posts, built from the posts' structured data).
  *
- * Why: the site is a single-page app. Without this, GitHub Pages only has dist/index.html, so
+ * Why: the site is a single-page app. Without this, the host only has dist/index.html, so
  * /games, /nebula, … are served by the 404 fallback with a "404 Not Found" status, and Google
  * won't index them. Share previews would also always show the home page's title.
  *
@@ -228,7 +228,7 @@ try {
       }
     }
   }
-  // The 404 page, used by GitHub Pages for any unknown address
+  // The 404 page, served for any unknown address (wrangler.jsonc: not_found_handling)
   const notFound = await render(NOT_FOUND_PATH)
 
   if (errors.length) throw new Error('Pages had errors:\n' + errors.join('\n'))

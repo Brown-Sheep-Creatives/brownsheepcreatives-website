@@ -46,16 +46,30 @@ npm run dev            # http://localhost:5173
 | `npm run prerender` | After `npm run build`: save every page as real HTML + `sitemap.xml` + `feed.xml` (needs Chrome; use the same `BASE_PATH`/`SITE_URL` as the build) |
 | `npm run favicons` | Rebuild all site icons (tab, Apple, Android) from the logo set; run `npm run brand` first |
 
-## Hosting (GitHub Pages)
+## Hosting (Cloudflare)
 
-Every push to `main` builds and publishes the site with [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml)
-to https://brown-sheep-creatives.github.io/brownsheepcreatives-website/.
-The site is served from that subfolder, so the build sets `BASE_PATH` to it.
+Every push to `main` runs [.github/workflows/deploy-cloudflare.yml](.github/workflows/deploy-cloudflare.yml): it builds and
+pre-renders the site on GitHub (the pre-render needs Chrome), then uploads `dist/` to Cloudflare (Workers static assets, free)
+with `npx wrangler deploy`. Live at https://brownsheepcreatives.brownsheepcreative223.workers.dev (until the own domain).
+Hosting settings are in [wrangler.jsonc](wrangler.jsonc): project name, the 404 page, and `/games` → `/games/` redirects.
+The site is served from the root of its address, so the build uses `BASE_PATH=/`.
+
 After the build, `npm run prerender` opens the built site in Chrome, follows every internal link and saves each page as
-its own `index.html` (e.g. `dist/games/index.html`), plus `404.html`, `sitemap.xml`, `robots.txt` and `feed.xml` (RSS feed of the news posts, linked from every page
-and the News page). Search engines
-and share previews then see real pages with their own titles, and visitors still get the normal app.
-New pages are picked up automatically as long as some page links to them.
+its own `index.html` (e.g. `dist/games/index.html`), plus `404.html`, `sitemap.xml`, `robots.txt` and `feed.xml` (RSS feed
+of the news posts, linked from every page and the News page). Search engines and share previews then see real pages with
+their own titles, and visitors still get the normal app. New pages are picked up automatically as long as some page links to them.
+
+Repository settings (Settings → Secrets and variables → Actions; site settings work as Variables or Secrets):
+- `CLOUDFLARE_API_TOKEN` (secret; template "Edit Cloudflare Workers"), `CLOUDFLARE_ACCOUNT_ID` (secret)
+- `CLOUDFLARE_SITE_URL`: the site's address, no trailing slash (later your own domain)
+- Site settings: `CONTACT_EMAIL`, `DISCORD_URL`, `STEAM_URL`, … (not read from `.env`, which is never committed)
+
+The site is public to anyone with the link; `noindex` keeps it out of search engines until launch.
+**At launch**, set `SITE_INDEXABLE` to `true` and push: every page switches to `index, follow`
+and `robots.txt` allows crawling and points to the sitemap.
+
+Try it locally: `BASE_PATH=/ npm run build && npm run prerender && npx wrangler dev`, then open http://localhost:8787.
+`BASE_PATH` also supports hosting in a subfolder (e.g. `/my-repo/`). `netlify.toml` is kept in case the site moves to Netlify.
 
 **SEO notes:**
 - Titles: Google shows about 60 characters, so long page titles drop the "| Brown Sheep Creatives" ending (`Seo.tsx`).
@@ -70,26 +84,6 @@ New pages are picked up automatically as long as some page links to them.
 **Adding a page:** each page is downloaded separately, only when needed (code splitting). Register a new page in
 [src/pages/index.ts](src/pages/index.ts) (`lazyPage(...)`, add it to `allPages` and to `pageForPath`), then add its
 `<Route>` in [src/App.tsx](src/App.tsx).
-
-Site settings (`CONTACT_EMAIL`, `DISCORD_URL`, …) come from the repository's **Actions variables**, not `.env`.
-A GitHub Pages site is public to anyone with the link; `noindex` keeps it out of search engines until launch.
-**At launch**, set the Actions variable `SITE_INDEXABLE` to `true` and push: every page switches to `index, follow`
-and `robots.txt` allows crawling and points to the sitemap.
-(`netlify.toml` is kept in case the site moves to Netlify later.)
-
-## Hosting (Cloudflare)
-
-[.github/workflows/deploy-cloudflare.yml](.github/workflows/deploy-cloudflare.yml) builds and pre-renders the site on GitHub
-(the pre-render needs Chrome), then uploads `dist/` to Cloudflare (Workers static assets, free) with `npx wrangler deploy`.
-Hosting settings are in [wrangler.jsonc](wrangler.jsonc): project name, the 404 page, and `/games` → `/games/` redirects.
-The site is served from the root of its address, so the build uses `BASE_PATH=/`.
-
-Repository settings it needs (Settings → Secrets and variables → Actions):
-- Secrets: `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare Workers"), `CLOUDFLARE_ACCOUNT_ID`
-- Variable: `CLOUDFLARE_SITE_URL`, the site's Cloudflare address (e.g. `https://brownsheepcreatives.<subdomain>.workers.dev`,
-  later your own domain). The other site settings are shared with the GitHub Pages workflow.
-
-Try it locally: `BASE_PATH=/ npm run build && npm run prerender && npx wrangler dev`, then open http://localhost:8787.
 
 ## Configuration
 

@@ -4,7 +4,7 @@
 # Needs, in the repo's Settings → Secrets and variables → Actions:
 #   Secrets:  CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
 #   Settings: CLOUDFLARE_SITE_URL (the site's address on Cloudflare, e.g. https://brownsheepcreatives.<you>.workers.dev or your own
-#   domain later), plus the same site settings the GitHub Pages workflow uses (DISCORD_URL, CONTACT_EMAIL, …).
+#   domain later), plus the site settings (DISCORD_URL, CONTACT_EMAIL, …).
 #   Site settings work as Variables or Secrets (Variables are better: they're public on the site anyway, and secrets
 #   get hidden as *** in the logs).
 # Hosting settings (project name, 404 page, trailing slashes) are in wrangler.jsonc.

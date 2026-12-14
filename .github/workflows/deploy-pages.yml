@@ -26,22 +26,22 @@ jobs:
     env:
       # The site lives at https://<account>.github.io/<repo-name>/, so every link needs this folder.
       BASE_PATH: /${{ github.event.repository.name }}/
-      SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+      SITE_URL: ${{ vars.SITE_URL || secrets.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
       # Set to "true" at launch: opens the site to search engines (robots meta + robots.txt + sitemap).
-      SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE }}
-      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
-      CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
-      NEWSLETTER_ENDPOINT: ${{ vars.NEWSLETTER_ENDPOINT }}
-      ANALYTICS_DOMAIN: ${{ vars.ANALYTICS_DOMAIN }}
-      DISCORD_URL: ${{ vars.DISCORD_URL }}
-      STEAM_URL: ${{ vars.STEAM_URL }}
-      ITCH_URL: ${{ vars.ITCH_URL }}
-      TWITTER_URL: ${{ vars.TWITTER_URL }}
-      API_BASE_URL: ${{ vars.API_BASE_URL }}
+      SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE || secrets.SITE_INDEXABLE }}
+      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL || secrets.CONTACT_EMAIL }}
+      CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT || secrets.CONTACT_ENDPOINT }}
+      NEWSLETTER_ENDPOINT: ${{ vars.NEWSLETTER_ENDPOINT || secrets.NEWSLETTER_ENDPOINT }}
+      ANALYTICS_DOMAIN: ${{ vars.ANALYTICS_DOMAIN || secrets.ANALYTICS_DOMAIN }}
+      DISCORD_URL: ${{ vars.DISCORD_URL || secrets.DISCORD_URL }}
+      STEAM_URL: ${{ vars.STEAM_URL || secrets.STEAM_URL }}
+      ITCH_URL: ${{ vars.ITCH_URL || secrets.ITCH_URL }}
+      TWITTER_URL: ${{ vars.TWITTER_URL || secrets.TWITTER_URL }}
+      API_BASE_URL: ${{ vars.API_BASE_URL || secrets.API_BASE_URL }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm

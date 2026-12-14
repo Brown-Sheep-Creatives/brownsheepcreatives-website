@@ -2,9 +2,11 @@
 # Built here, not on Cloudflare, because the pre-render step needs Google Chrome, which GitHub's machines have.
 #
 # Needs, in the repo's Settings → Secrets and variables → Actions:
-#   Secrets:   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
-#   Variables: CLOUDFLARE_SITE_URL (the site's address on Cloudflare, e.g. https://brownsheepcreatives.<you>.workers.dev
-#              or your own domain later), plus the same site settings the GitHub Pages workflow uses.
+#   Secrets:  CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+#   Settings: CLOUDFLARE_SITE_URL (the site's address on Cloudflare, e.g. https://brownsheepcreatives.<you>.workers.dev or your own
+#   domain later), plus the same site settings the GitHub Pages workflow uses (DISCORD_URL, CONTACT_EMAIL, …).
+#   Site settings work as Variables or Secrets (Variables are better: they're public on the site anyway, and secrets
+#   get hidden as *** in the logs).
 # Hosting settings (project name, 404 page, trailing slashes) are in wrangler.jsonc.
 
 name: Deploy to Cloudflare
@@ -28,22 +30,22 @@ jobs:
     env:
       # On Cloudflare the site is served from the root of its address, not a subfolder
       BASE_PATH: /
-      SITE_URL: ${{ vars.CLOUDFLARE_SITE_URL }}
+      SITE_URL: ${{ vars.CLOUDFLARE_SITE_URL || secrets.CLOUDFLARE_SITE_URL }}
       # Set to "true" at launch: opens the site to search engines (robots meta + robots.txt + sitemap).
-      SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE }}
-      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
-      CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
-      NEWSLETTER_ENDPOINT: ${{ vars.NEWSLETTER_ENDPOINT }}
-      ANALYTICS_DOMAIN: ${{ vars.ANALYTICS_DOMAIN }}
-      DISCORD_URL: ${{ vars.DISCORD_URL }}
-      STEAM_URL: ${{ vars.STEAM_URL }}
-      ITCH_URL: ${{ vars.ITCH_URL }}
-      TWITTER_URL: ${{ vars.TWITTER_URL }}
-      API_BASE_URL: ${{ vars.API_BASE_URL }}
+      SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE || secrets.SITE_INDEXABLE }}
+      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL || secrets.CONTACT_EMAIL }}
+      CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT || secrets.CONTACT_ENDPOINT }}
+      NEWSLETTER_ENDPOINT: ${{ vars.NEWSLETTER_ENDPOINT || secrets.NEWSLETTER_ENDPOINT }}
+      ANALYTICS_DOMAIN: ${{ vars.ANALYTICS_DOMAIN || secrets.ANALYTICS_DOMAIN }}
+      DISCORD_URL: ${{ vars.DISCORD_URL || secrets.DISCORD_URL }}
+      STEAM_URL: ${{ vars.STEAM_URL || secrets.STEAM_URL }}
+      ITCH_URL: ${{ vars.ITCH_URL || secrets.ITCH_URL }}
+      TWITTER_URL: ${{ vars.TWITTER_URL || secrets.TWITTER_URL }}
+      API_BASE_URL: ${{ vars.API_BASE_URL || secrets.API_BASE_URL }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -52,7 +54,7 @@ jobs:
       - name: Check settings
         run: |
           if [ -z "$SITE_URL" ]; then
-            echo "::error::Set the CLOUDFLARE_SITE_URL repository variable (see the top of this file)."
+            echo "::error::Set CLOUDFLARE_SITE_URL in the repo settings, as a variable or secret (see the top of this file)."
             exit 1
           fi
 

@@ -1,0 +1,15 @@
+// Cloudflare hosting settings (Workers static assets: free for a static site).
+// Deployed by .github/workflows/deploy-cloudflare.yml; the finished site in dist/ is uploaded as-is.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Project name: also the first part of the free address, https://<name>.<your-subdomain>.workers.dev
+  "name": "brownsheepcreatives",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses get our 404.html page, with a real 404 status
+    "not_found_handling": "404-page",
+    // /games serves /games/index.html and adds the slash (/games/), matching our canonical links
+    "html_handling": "auto-trailing-slash",
+  },
+}

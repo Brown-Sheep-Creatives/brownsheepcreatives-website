@@ -77,6 +77,20 @@ A GitHub Pages site is public to anyone with the link; `noindex` keeps it out of
 and `robots.txt` allows crawling and points to the sitemap.
 (`netlify.toml` is kept in case the site moves to Netlify later.)
 
+## Hosting (Cloudflare)
+
+[.github/workflows/deploy-cloudflare.yml](.github/workflows/deploy-cloudflare.yml) builds and pre-renders the site on GitHub
+(the pre-render needs Chrome), then uploads `dist/` to Cloudflare (Workers static assets, free) with `npx wrangler deploy`.
+Hosting settings are in [wrangler.jsonc](wrangler.jsonc): project name, the 404 page, and `/games` → `/games/` redirects.
+The site is served from the root of its address, so the build uses `BASE_PATH=/`.
+
+Repository settings it needs (Settings → Secrets and variables → Actions):
+- Secrets: `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare Workers"), `CLOUDFLARE_ACCOUNT_ID`
+- Variable: `CLOUDFLARE_SITE_URL`, the site's Cloudflare address (e.g. `https://brownsheepcreatives.<subdomain>.workers.dev`,
+  later your own domain). The other site settings are shared with the GitHub Pages workflow.
+
+Try it locally: `BASE_PATH=/ npm run build && npm run prerender && npx wrangler dev`, then open http://localhost:8787.
+
 ## Configuration
 
 Settings live in `.env` (never committed). See `.env.example` for the full list:

@@ -1,0 +1,73 @@
+# Builds the site on GitHub and uploads it to Cloudflare (Workers static assets, free) on every push to main.
+# Built here, not on Cloudflare, because the pre-render step needs Google Chrome, which GitHub's machines have.
+#
+# Needs, in the repo's Settings → Secrets and variables → Actions:
+#   Secrets:   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+#   Variables: CLOUDFLARE_SITE_URL (the site's address on Cloudflare, e.g. https://brownsheepcreatives.<you>.workers.dev
+#              or your own domain later), plus the same site settings the GitHub Pages workflow uses.
+# Hosting settings (project name, 404 page, trailing slashes) are in wrangler.jsonc.
+
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # also allows a manual run from the Actions tab
+
+permissions:
+  contents: read
+
+# Only one deploy at a time; a newer push waits for the running one.
+concurrency:
+  group: cloudflare
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      # On Cloudflare the site is served from the root of its address, not a subfolder
+      BASE_PATH: /
+      SITE_URL: ${{ vars.CLOUDFLARE_SITE_URL }}
+      # Set to "true" at launch: opens the site to search engines (robots meta + robots.txt + sitemap).
+      SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE }}
+      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+      CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT }}
+      NEWSLETTER_ENDPOINT: ${{ vars.NEWSLETTER_ENDPOINT }}
+      ANALYTICS_DOMAIN: ${{ vars.ANALYTICS_DOMAIN }}
+      DISCORD_URL: ${{ vars.DISCORD_URL }}
+      STEAM_URL: ${{ vars.STEAM_URL }}
+      ITCH_URL: ${{ vars.ITCH_URL }}
+      TWITTER_URL: ${{ vars.TWITTER_URL }}
+      API_BASE_URL: ${{ vars.API_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Stops early with a clear message instead of publishing a site with wrong links
+      - name: Check settings
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "::error::Set the CLOUDFLARE_SITE_URL repository variable (see the top of this file)."
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # Saves every page as real HTML, plus sitemap.xml, robots.txt, feed.xml and 404.html
+      - name: Pre-render pages
+        run: npm run prerender
+
+      - name: Upload to Cloudflare
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'

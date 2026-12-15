@@ -22,12 +22,14 @@ const contactEmail = env.CONTACT_EMAIL ?? ''
 export const site = {
   name: 'Brown Sheep Creatives',
   /** Public URL, used for canonical links and social previews. */
-  url: (env.SITE_URL || 'https://brownsheepcreatives.netlify.app').replace(/\/$/, ''),
+  url: (env.SITE_URL || 'https://brownsheepcreatives.brownsheepcreative223.workers.dev').replace(/\/$/, ''),
   /** Search engines are told not to index the site until this is "true" (keeps dummy content out of Google). */
   indexable: env.SITE_INDEXABLE === 'true',
   apiBaseUrl: env.API_BASE_URL ?? '',
   newsletterEndpoint: env.NEWSLETTER_ENDPOINT ?? '',
   contactEndpoint: env.CONTACT_ENDPOINT ?? '',
+  /** Cloudflare Web Analytics site token (free, cookieless) — only loaded after cookie consent. */
+  cloudflareAnalyticsToken: env.CF_ANALYTICS_TOKEN ?? '',
   /** Privacy-friendly analytics (Plausible) — only loaded after cookie consent. */
   analyticsDomain: env.ANALYTICS_DOMAIN ?? '',
   contactEmail,

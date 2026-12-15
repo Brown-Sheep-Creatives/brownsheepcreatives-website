@@ -4,7 +4,6 @@ import { lazyPage } from '../utils/lazyPage'
 // Every page is its own download (see utils/lazyPage). The shared parts (header, footer, intro) stay in the main file.
 export const Home = lazyPage(() => import('./Home'))
 export const Games = lazyPage(() => import('./Games'))
-export const GamePage = lazyPage(() => import('./GamePage'))
 export const WhatWeDo = lazyPage(() => import('./WhatWeDo'))
 export const Nebula = lazyPage(() => import('./Nebula'))
 export const News = lazyPage(() => import('./News'))
@@ -16,7 +15,7 @@ export const Manifesto = lazyPage(() => import('./Manifesto'))
 export const ThePack = lazyPage(() => import('./ThePack'))
 export const Placeholder = lazyPage(() => import('./Placeholder'))
 
-const allPages = [Home, Games, GamePage, WhatWeDo, Nebula, News, NewsPost, Press, Contact, Legal, Manifesto, ThePack]
+const allPages = [Home, Games, WhatWeDo, Nebula, News, NewsPost, Press, Contact, Legal, Manifesto, ThePack]
 
 /**
  * Once the first page is showing, quietly download the other pages too (they're small), so clicking
@@ -44,7 +43,7 @@ export function pageForPath(pathname: string) {
     case '':
       return Home
     case 'games':
-      return slug ? GamePage : Games
+      return slug ? Placeholder : Games
     case 'news':
       return slug ? NewsPost : News
     case 'what-we-do':

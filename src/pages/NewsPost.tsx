@@ -101,10 +101,10 @@ export default function NewsPost() {
             {game && (
               <aside className={styles.related}>
                 <div>
-                  <p className={styles.relatedLabel}>Featured riot</p>
+                  <p className={styles.relatedLabel}>In development</p>
                   <p className={styles.relatedTitle}>{game.title}</p>
                 </div>
-                <Button to={`/games/${game.slug}`} variant="black">
+                <Button to={`/games#${game.slug}`} variant="black">
                   View game
                 </Button>
               </aside>

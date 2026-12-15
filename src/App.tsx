@@ -9,7 +9,6 @@ import { basePath } from './config/site'
 import { isIntroRecording, shouldShowIntro } from './utils/intro'
 import {
   Contact,
-  GamePage,
   Games,
   Home,
   Legal,
@@ -67,7 +66,6 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="games" element={<Games />} />
-          <Route path="games/:slug" element={<GamePage />} />
           <Route path="what-we-do" element={<WhatWeDo />} />
           <Route path="nebula" element={<Nebula />} />
           <Route path="news" element={<News />} />

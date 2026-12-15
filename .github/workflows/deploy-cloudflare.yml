@@ -37,6 +37,8 @@ jobs:
       CONTACT_ENDPOINT: ${{ vars.CONTACT_ENDPOINT || secrets.CONTACT_ENDPOINT }}
       NEWSLETTER_ENDPOINT: ${{ vars.NEWSLETTER_ENDPOINT || secrets.NEWSLETTER_ENDPOINT }}
       ANALYTICS_DOMAIN: ${{ vars.ANALYTICS_DOMAIN || secrets.ANALYTICS_DOMAIN }}
+      # Cloudflare Web Analytics token (dashboard → Web Analytics → Add a site); free, no cookies
+      CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN || secrets.CF_ANALYTICS_TOKEN }}
       DISCORD_URL: ${{ vars.DISCORD_URL || secrets.DISCORD_URL }}
       STEAM_URL: ${{ vars.STEAM_URL || secrets.STEAM_URL }}
       ITCH_URL: ${{ vars.ITCH_URL || secrets.ITCH_URL }}

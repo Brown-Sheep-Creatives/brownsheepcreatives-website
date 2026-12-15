@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 
-const DEFAULT_SITE_URL = 'https://brownsheepcreatives.netlify.app'
+const DEFAULT_SITE_URL = 'https://brownsheepcreatives.brownsheepcreative223.workers.dev'
 
 // Temporary share links to this computer (VS Code port forwarding, Cloudflare quick tunnels).
 // Vite blocks unknown hostnames by default; this only affects `npm run dev` / `npm run preview`, not the built site.
@@ -38,6 +38,7 @@ export default defineConfig(({ mode }) => {
       'SITE_INDEXABLE',
       'CONTACT_ENDPOINT',
       'ANALYTICS_DOMAIN',
+      'CF_ANALYTICS_TOKEN',
       'DISCORD_URL',
       'STEAM_URL',
       'ITCH_URL',

@@ -1,15 +1,10 @@
-import { useState } from 'react'
 import arrowLongBlack from '../assets/icons/arrow-long-black.svg'
 import underlineLime from '../assets/icons/underline-lime.svg'
-import projectBlackSheep from '../assets/images/project-black-sheep.webp'
-import sheepRevolution from '../assets/images/game-sheep-revolution.webp'
 import Button from '../components/Button'
 import SectionBanner from '../components/SectionBanner'
 import Seo from '../components/Seo'
 import { site } from '../config/site'
-import { games, gameCategories, statusLabels, type Game, type GameCategory } from '../data/games'
-import { track } from '../services/analytics'
-import { Link } from 'react-router'
+import { gameModelLabels, games, statusLabels, type Game } from '../data/games'
 import ui from '../styles/ui.module.css'
 import { cx } from '../utils/cx'
 import styles from './Games.module.css'
@@ -44,7 +39,8 @@ const stats = [
   { value: '03', label: 'OUR OWN PLATFORM & TOOLS' },
 ]
 
-const marqueeText = '* DEATH BY SPRAYPAINT * CONCRETE NIGHTMARES * ASPHALT RUSH'
+// No game names here: nothing is announced yet.
+const marqueeText = '* IN DEVELOPMENT * NAMES CLASSIFIED * FOLLOW THE BUILD'
 
 function GamesHero() {
   return (
@@ -63,68 +59,39 @@ function GamesHero() {
           <img src={underlineLime} alt="" width={420} height={8} className={styles.underline} />
         </div>
         <p className={styles.heroBody}>
-          We don't do mass-market sanitization. These are highly kinetic interactive nightmares, retro glitch
-          distortions, and neon spraypaint playgrounds. Grab a demo key and start the hijack.
+          Our first game is being built right now. Its name, genre and first look stay under wraps until it's ready to
+          show. Follow the devlog and you'll be the first to know.
         </p>
       </div>
     </section>
   )
 }
 
-function FeaturedGame() {
+/** One game in development: the under-construction art, its codename and status. No name or details yet. */
+function ProjectCard({ game }: { game: Game }) {
   return (
-    <article className={styles.flagship}>
+    <article id={game.slug} className={styles.flagship}>
       <div aria-hidden className={styles.flagshipBg}>
         <div className={styles.flagshipFill} />
         <ShaderFill shader={flagshipShader} />
       </div>
-      <img src={sheepRevolution} alt="Sheep Revolution 2099 key art" className={styles.flagshipImage} />
+      <img src={game.image} alt={game.imageAlt} className={styles.flagshipImage} />
       <div className={styles.flagshipInfo}>
         <div className={styles.flagshipTags}>
-          <span className={styles.flagshipLabel}>Flagship riot</span>
-          <span className={styles.flagshipScrawl}>9.9 Decibels Over Limits</span>
+          <span className={styles.flagshipLabel}>{statusLabels[game.status]}</span>
+          <span className={styles.flagshipScrawl}>{gameModelLabels[game.model]}</span>
         </div>
-        <h2 className={ui.h2}>Sheep Revolution 2099</h2>
+        <h2 className={ui.h2}>{game.title}</h2>
         <p className={styles.flagshipBody}>
-          The ultimate co-op corporate hijacking emulator. Sneak in, spray the server racks, hijack the broadcast
-          tower, and escape on neon-lit skateboards before the executive cleanup squad arrives.
+          The name, the genre and the first screenshots are classified for now. We'll reveal them when the game is
+          ready to be seen, and devlog readers hear it first.
         </p>
         <div className={ui.buttonRow}>
-          <Button href="#" icon={{ src: arrowLongBlack, width: 56, height: 28 }}>
-            Play alpha 0.4.9
+          <Button to="/news" icon={{ src: arrowLongBlack, width: 56, height: 28 }}>
+            Follow the build
           </Button>
-          <Button href="#" variant="outline">
-            Watch VHS trailer
-          </Button>
-        </div>
-      </div>
-    </article>
-  )
-}
-
-function CatalogCard({ game }: { game: Game }) {
-  return (
-    <article id={game.slug} className={styles.card}>
-      <Link to={`/games/${game.slug}`} className={styles.cardMedia}>
-        <img src={game.catalogImage} alt={`${game.title} key art`} loading="lazy" className={styles.cardImage} />
-      </Link>
-      <div className={styles.cardBody}>
-        <div className={styles.cardTop}>
-          <p className={styles.genre}>{game.genre}</p>
-          <span className={styles.status}>{statusLabels[game.status]}</span>
-        </div>
-        <h3 className={styles.cardTitle}>
-          <Link to={`/games/${game.slug}`}>{game.title}</Link>
-        </h3>
-        <p className={styles.cardBodyText}>{game.description}</p>
-        <div className={styles.cardActions}>
-          <Button to={`/games/${game.slug}`}>{game.status === 'coming-soon' ? 'View riot' : 'Buy now'}</Button>
-          <Button
-            href={site.steamUrl}
-            variant="outline"
-            onClick={() => track('Wishlist', { game: game.slug, store: 'Steam' })}
-          >
-            Wishlist
+          <Button href={site.discordUrl} variant="outline">
+            Join our Discord
           </Button>
         </div>
       </div>
@@ -133,56 +100,12 @@ function CatalogCard({ game }: { game: Game }) {
 }
 
 function GamesCatalog() {
-  const [category, setCategory] = useState<GameCategory | 'all'>('all')
-  const visibleGames = category === 'all' ? games : games.filter((game) => game.categories.includes(category))
-
   return (
     <section>
       <div className={cx('container', styles.catalogInner)}>
-        <div className={ui.filters} role="group" aria-label="Filter games">
-          {gameCategories.map((item) => {
-            const active = item.id === category
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setCategory(item.id)}
-                className={cx(ui.filter, active && ui.filterActive)}
-              >
-                {item.label}
-              </button>
-            )
-          })}
-        </div>
-
-        <FeaturedGame />
-
-        <div className={styles.grid}>
-          {visibleGames.map((game) => (
-            <CatalogCard key={game.slug} game={game} />
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function ComingSoonTeaser() {
-  return (
-    <section className={styles.teaser}>
-      <div className={cx('container', styles.teaserInner)}>
-        <div className={styles.teaserHead}>
-          <div className={styles.teaserTitleBlock}>
-            <span className={styles.encrypted}>ENCRYPTED TRANSLATION</span>
-            <h2 className={styles.teaserTitle}>Project Black Sheep</h2>
-          </div>
-          <span className={styles.streetDate}>STREET DATE COMING</span>
-        </div>
-        <div className={styles.teaserBox}>
-          <img src={projectBlackSheep} alt="Neon sheep sign in a dark alley" loading="lazy" className={styles.teaserImage} />
-          <span className={styles.stamp}>{'CLASSIFIED // Q4 2026'}</span>
-        </div>
+        {games.map((game) => (
+          <ProjectCard key={game.slug} game={game} />
+        ))}
       </div>
     </section>
   )
@@ -222,12 +145,11 @@ export default function Games() {
     <>
       <Seo
         title="Games"
-        description="Every Brown Sheep Creatives riot: Death by Spraypaint, Concrete Nightmares, Asphalt Rush and more. Filter by style and grab a demo."
+        description="Brown Sheep Creatives' first game is in development. Name and details are classified for now: follow the devlog to hear first."
       />
       <GamesHero />
-      <SectionBanner title="Filter the system stations" scrawl="Select your weapon" />
+      <SectionBanner title="In the workshop" scrawl="Names classified" />
       <GamesCatalog />
-      <ComingSoonTeaser />
       <ScrollingMarquee />
       <GamesStats />
     </>

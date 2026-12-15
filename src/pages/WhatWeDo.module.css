@@ -108,20 +108,13 @@
   color: var(--lime);
 }
 
+/* Up to three cards per row, centred, so one or two games don't leave empty columns */
 .gamesGrid {
   display: grid;
   align-items: start;
+  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 400px));
   gap: 24px;
-}
-@media (min-width: 768px) {
-  .gamesGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1024px) {
-  .gamesGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 .soon {

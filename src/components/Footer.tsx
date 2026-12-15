@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { basePath, site } from '../config/site'
-import { featuredGames } from '../data/games'
+import { games } from '../data/games'
 import { openConsentBanner } from '../services/consent'
 import { subscribeToNewsletter } from '../services/newsletter'
 import { cx } from '../utils/cx'
@@ -9,7 +9,7 @@ import { resetIntro } from '../utils/intro'
 import Button from './Button'
 import styles from './Footer.module.css'
 
-const riots = featuredGames.map((game) => ({ label: game.title, to: `/games/${game.slug}` }))
+const riots = games.map((game) => ({ label: game.title, to: `/games#${game.slug}` }))
 
 const studioLinks = [
   { label: 'What We Do', to: '/what-we-do' },

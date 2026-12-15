@@ -1,4 +1,3 @@
-import { Link } from 'react-router'
 import previewWordBlack from '../assets/brand/press-bsc-wordmark-black.webp'
 import previewWordWhite from '../assets/brand/press-bsc-wordmark-white.webp'
 import previewFullDark from '../assets/brand/press-logo-full-dark-text.webp'
@@ -11,7 +10,6 @@ import SectionHeading from '../components/SectionHeading'
 import Seo from '../components/Seo'
 import ZineTag from '../components/ZineTag'
 import { publicUrl, site } from '../config/site'
-import { games, statusLabels } from '../data/games'
 import { studio } from '../data/studio'
 import { foundersLine } from '../data/team'
 import ui from '../styles/ui.module.css'
@@ -52,10 +50,6 @@ const logos = [
   },
 ]
 
-function fileName(game: string, i: number) {
-  return `${game}-screenshot-${i + 1}.webp`
-}
-
 export default function Press() {
   const facts = [
     ['Studio', site.name],
@@ -85,11 +79,11 @@ export default function Press() {
           </h1>
           <p className={styles.heroBody}>
             Everything you need to cover the studio and our games: facts, logos, screenshots and a direct line to the pack.
-            Need a review key? Hit the contact form and pick “Press”.
+            Need something else? Hit the contact form and pick “Press”.
           </p>
           <div className={ui.buttonRow}>
             <Button to="/contact?topic=press" variant="pink">
-              Request a key
+              Contact press
             </Button>
             <Button href="#assets" variant="outline">
               Jump to assets
@@ -147,34 +141,6 @@ export default function Press() {
         </div>
       </section>
 
-      <section className={styles.section}>
-        <div className={cx('container', styles.kitsInner)}>
-          <SectionHeading tag="Game kits" tagTone="orange" title="Screenshots by game" scrawl="Click any shot to download" />
-          {games.map((game) => (
-            <div key={game.slug} id={game.slug} className={styles.kit}>
-              <div className={styles.kitHead}>
-                <div>
-                  <p className={styles.kitMeta}>
-                    {game.genre} // {statusLabels[game.status]}
-                  </p>
-                  <h3 className={styles.kitTitle}>{game.title}</h3>
-                </div>
-                <Link to={`/games/${game.slug}`} className={styles.kitLink}>
-                  Game page →
-                </Link>
-              </div>
-              <div className={styles.shots}>
-                {game.gallery.map((src, i) => (
-                  <a key={`${src}-${i}`} href={src} download={fileName(game.slug, i)} className={styles.shot}>
-                    <img src={src} alt={`${game.title} screenshot ${i + 1}`} loading="lazy" />
-                    <span className={styles.download}>↓ Download</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
     </>
   )
 }

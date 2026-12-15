@@ -11,6 +11,7 @@ interface ImportMetaEnv {
   readonly CONTACT_ENDPOINT?: string
   readonly CONTACT_EMAIL?: string
   readonly ANALYTICS_DOMAIN?: string
+  readonly CF_ANALYTICS_TOKEN?: string
   readonly API_BASE_URL?: string
 }
 

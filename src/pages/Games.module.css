@@ -85,12 +85,17 @@
 .flagshipFill {
   background: var(--steel);
 }
+/* The ring shader paints solid white over the whole card; keep it a faint texture so the white heading stays readable */
+.flagshipBg canvas {
+  opacity: 0.08;
+}
 .flagshipImage {
   position: relative;
   width: 100%;
   height: 300px;
   border-bottom: 4px solid #000;
-  object-fit: cover;
+  object-fit: contain;
+  background: #fff;
 }
 @media (min-width: 1024px) {
   .flagshipImage {
@@ -140,194 +145,6 @@
 .flagshipBody {
   line-height: 1.5;
   color: var(--muted);
-}
-
-/* Catalog grid + cards */
-.grid {
-  display: grid;
-  align-items: start;
-  gap: 40px;
-}
-@media (min-width: 768px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.card {
-  display: flex;
-  scroll-margin-top: 112px;
-  flex-direction: column;
-  overflow: hidden;
-  border: 4px solid #000;
-  border-radius: 4px;
-  background: var(--steel);
-}
-.cardMedia {
-  overflow: hidden;
-  border-bottom: 4px solid #000;
-}
-.cardImage {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  transition: scale 300ms var(--ease);
-}
-.cardImage:hover {
-  scale: 1.05;
-}
-.cardBody {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 20px;
-}
-.cardTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.genre {
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--pink);
-}
-.status {
-  flex-shrink: 0;
-  border: 2px solid #000;
-  background: var(--ink);
-  padding: 4px 8px;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--lime);
-}
-.cardTitle {
-  font-size: 28px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.cardTitle a:hover {
-  color: var(--lime);
-}
-.cardBodyText {
-  line-height: 1.5;
-  color: var(--muted);
-}
-.cardActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-/* ---------- Coming soon teaser ---------- */
-.teaser {
-  border-block: 4px solid #000;
-  background: var(--steel);
-}
-.teaserInner {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-  padding-block: 80px;
-}
-.teaserHead {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-}
-@media (min-width: 768px) {
-  .teaserHead {
-    flex-direction: row;
-    align-items: center;
-  }
-}
-.teaserTitleBlock {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-}
-.encrypted {
-  display: inline-block;
-  transform: rotate(-2deg);
-  background: var(--pink);
-  padding: 6px 16px;
-  font-family: var(--font-riot);
-  text-transform: uppercase;
-  font-size: 16px;
-  line-height: 24px;
-}
-.teaserTitle {
-  font-family: var(--font-riot);
-  text-transform: uppercase;
-  font-size: 36px;
-  line-height: 40px;
-  text-transform: uppercase;
-}
-@media (min-width: 768px) {
-  .teaserTitle {
-    font-size: 56px;
-    line-height: calc(2.5 / 2.25);
-  }
-}
-.streetDate {
-  align-self: flex-start;
-  transform: rotate(8deg);
-  border: 4px solid #000;
-  background: var(--lime);
-  padding: 12px;
-  font-family: var(--font-riot);
-  text-transform: uppercase;
-  font-size: 24px;
-  line-height: 32px;
-  color: #000;
-}
-@media (min-width: 768px) {
-  .streetDate {
-    align-self: auto;
-    font-size: 32px;
-    line-height: calc(2 / 1.5);
-  }
-}
-.teaserBox {
-  position: relative;
-  display: flex;
-  height: 400px;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 12px;
-}
-.teaserImage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.stamp {
-  position: relative;
-  /* one transform: the minifier drops a separate `translate` next to `transform` */
-  transform: translate(8px, 24px) rotate(-8deg);
-  border: 6px solid #000;
-  background: var(--orange);
-  padding: 16px 24px;
-  font-family: var(--font-riot);
-  text-transform: uppercase;
-  font-size: 30px;
-  line-height: 36px;
-  text-transform: uppercase;
-  box-shadow: 10px 10px 0 #000;
-}
-@media (min-width: 640px) {
-  .stamp {
-    padding: 24px 48px;
-    font-size: 48px;
-    line-height: 1;
-  }
 }
 
 /* ---------- Marquee ---------- */

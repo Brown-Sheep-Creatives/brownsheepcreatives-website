@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import lineLime from '../assets/icons/line-lime.svg'
 import heroImage from '../assets/images/hero.webp'
+import heroMascot from '../assets/images/mascot.webp'
 import manifestoImage from '../assets/images/manifesto.webp'
 import Button from '../components/Button'
 import GameCard from '../components/GameCard'
@@ -10,7 +11,7 @@ import Seo from '../components/Seo'
 import TeamMemberCard from '../components/TeamMemberCard'
 import ZineTag from '../components/ZineTag'
 import { site } from '../config/site'
-import { featuredGames } from '../data/games'
+import { games, statusLabels } from '../data/games'
 import { sortedNews } from '../data/news'
 import { pillars } from '../data/pillars'
 import { team } from '../data/team'
@@ -61,12 +62,22 @@ function Hero() {
         </div>
 
         <div className={styles.poster}>
-          <img src={heroImage} alt="Cyber sheep poster for Sheep Revolution 2099" className={styles.posterImage} />
+          <img
+            src={heroMascot}
+            alt="The Brown Sheep ram mascot in an orange and pink space suit, holding a BSC flag"
+            width={931}
+            height={1400}
+            className={styles.posterImage}
+          />
           <div className={styles.posterCaption}>
-            <p className={styles.posterTitle}>Sheep Revolution 2099</p>
+            <p className={styles.posterTitle}>Our first game</p>
             <div className={styles.posterMeta}>
-              <p className={styles.version}>[ IN DEVELOPMENT ]</p>
-              <p className={styles.streetDate}>Follow the build</p>
+              <p className={styles.version}>
+                [ {games[0].title} // {statusLabels[games[0].status]} ]
+              </p>
+              <Link to="/news" className={styles.streetDate}>
+                Follow the build
+              </Link>
             </div>
           </div>
         </div>
@@ -124,9 +135,9 @@ function GamesShowcase() {
   return (
     <section className={styles.section}>
       <div className={cx('container', styles.sectionInner)}>
-        <SectionHeading tag="Our games" tagTone="pink" title="What we're building" scrawl="Press PLAY" />
+        <SectionHeading tag="Our games" tagTone="pink" title="What we're building" scrawl="Under construction" />
         <div className={styles.gamesGrid}>
-          {featuredGames.map((game) => (
+          {games.map((game) => (
             <GameCard key={game.slug} game={game} />
           ))}
         </div>

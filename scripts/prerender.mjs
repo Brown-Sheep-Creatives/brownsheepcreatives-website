@@ -22,7 +22,7 @@ import { loadEnv, preview } from 'vite'
 const DIST = 'dist'
 const env = { ...loadEnv('production', process.cwd(), ''), ...process.env }
 const base = env.BASE_PATH || '/' // e.g. /brownsheepcreatives-website/
-const siteUrl = (env.SITE_URL || 'https://brownsheepcreatives.netlify.app').replace(/\/$/, '')
+const siteUrl = (env.SITE_URL || 'https://brownsheepcreatives.brownsheepcreative223.workers.dev').replace(/\/$/, '')
 const indexable = env.SITE_INDEXABLE === 'true'
 const NOT_FOUND_PATH = '/__not-found__'
 const FEED_TITLE = 'Brown Sheep Creatives — News'
@@ -188,7 +188,7 @@ async function render(route) {
   await page.waitForTimeout(150) // let the <Seo> effect finish updating <head>
 
   const result = await page.evaluate((basePath) => {
-    // Links to other pages, as app routes ("/games/neon-vandals")
+    // Links to other pages, as app routes ("/news/meet-nebula")
     const links = [...document.querySelectorAll('a[href]')]
       .map((a) => new URL(a.getAttribute('href'), location.href))
       .filter((url) => url.origin === location.origin && url.pathname.startsWith(basePath))

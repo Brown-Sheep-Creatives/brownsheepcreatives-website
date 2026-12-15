@@ -50,7 +50,7 @@ export function website(): JsonLd {
 
 export type Breadcrumb = { name: string; path: string }
 
-/** "Brown Sheep Creatives › Games › Neon Vandals" in search results. The home page is added automatically. */
+/** "Brown Sheep Creatives › News › Meet Nebula" in search results. The home page is added automatically. */
 export function breadcrumbList(crumbs: Breadcrumb[]): JsonLd {
   return {
     '@type': 'BreadcrumbList',

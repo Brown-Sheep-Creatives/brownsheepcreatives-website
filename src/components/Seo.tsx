@@ -12,7 +12,7 @@ type SeoProps = {
   type?: 'website' | 'article' | 'video.game'
   /** Structured data (schema.org) for rich search results; defaults to the studio's details. */
   jsonLd?: JsonLd | JsonLd[]
-  /** Path above this page, e.g. [{ name: 'Games', path: '/games/' }, { name: 'Neon Vandals', path: '/games/neon-vandals/' }]. */
+  /** Path above this page, e.g. [{ name: 'News', path: '/news/' }, { name: 'Meet Nebula', path: '/news/meet-nebula/' }]. */
   breadcrumbs?: Breadcrumb[]
   /** Keep this page out of search results (e.g. the 404 page). */
   noindex?: boolean

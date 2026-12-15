@@ -62,14 +62,15 @@ their own titles, and visitors still get the normal app. New pages are picked up
 Repository settings (Settings → Secrets and variables → Actions; site settings work as Variables or Secrets):
 - `CLOUDFLARE_API_TOKEN` (secret; template "Edit Cloudflare Workers"), `CLOUDFLARE_ACCOUNT_ID` (secret)
 - `CLOUDFLARE_SITE_URL`: the site's address, no trailing slash (later your own domain)
-- Site settings: `CONTACT_EMAIL`, `DISCORD_URL`, `STEAM_URL`, … (not read from `.env`, which is never committed)
+- Site settings: `CONTACT_EMAIL`, `DISCORD_URL`, `STEAM_URL`, `CF_ANALYTICS_TOKEN` (Cloudflare Web Analytics), … (not read from `.env`, which is never committed)
+- Security and caching headers are in `public/_headers`; add any new outside service (script, embed) to its Content-Security-Policy
 
 The site is public to anyone with the link; `noindex` keeps it out of search engines until launch.
 **At launch**, set `SITE_INDEXABLE` to `true` and push: every page switches to `index, follow`
 and `robots.txt` allows crawling and points to the sitemap.
 
 Try it locally: `BASE_PATH=/ npm run build && npm run prerender && npx wrangler dev`, then open http://localhost:8787.
-`BASE_PATH` also supports hosting in a subfolder (e.g. `/my-repo/`). `netlify.toml` is kept in case the site moves to Netlify.
+`BASE_PATH` also supports hosting in a subfolder (e.g. `/my-repo/`).
 
 **SEO notes:**
 - Titles: Google shows about 60 characters, so long page titles drop the "| Brown Sheep Creatives" ending (`Seo.tsx`).

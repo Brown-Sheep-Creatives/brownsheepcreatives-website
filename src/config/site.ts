@@ -19,6 +19,15 @@ export function publicUrl(path: string) {
 
 const contactEmail = env.CONTACT_EMAIL ?? ''
 
+/**
+ * The Cloudflare Web Analytics token. Accepts either the bare token or the whole snippet Cloudflare shows
+ * (<script … data-cf-beacon='{"token": "abc123"}'>): in that case the token is picked out of it.
+ */
+function cloudflareToken(value = '') {
+  const fromSnippet = value.match(/"token"\s*:\s*"([^"]+)"/)
+  return fromSnippet ? fromSnippet[1] : value.trim()
+}
+
 export const site = {
   name: 'Brown Sheep Creatives',
   /** Public URL, used for canonical links and social previews. */
@@ -29,7 +38,7 @@ export const site = {
   newsletterEndpoint: env.NEWSLETTER_ENDPOINT ?? '',
   contactEndpoint: env.CONTACT_ENDPOINT ?? '',
   /** Cloudflare Web Analytics site token (free, cookieless) — only loaded after cookie consent. */
-  cloudflareAnalyticsToken: env.CF_ANALYTICS_TOKEN ?? '',
+  cloudflareAnalyticsToken: cloudflareToken(env.CF_ANALYTICS_TOKEN),
   /** Privacy-friendly analytics (Plausible) — only loaded after cookie consent. */
   analyticsDomain: env.ANALYTICS_DOMAIN ?? '',
   contactEmail,

@@ -14,7 +14,7 @@
  * Usage:  npm run build && npm run prerender   (same BASE_PATH / SITE_URL / SITE_INDEXABLE as the build)
  * Needs Google Chrome installed (it is on GitHub's build machines).
  */
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { chromium } from 'playwright-core'
 import { loadEnv, preview } from 'vite'
@@ -274,21 +274,37 @@ try {
 
   // feed.xml: RSS 2.0 feed of the news posts, newest first
   if (articles.length) {
-    const items = articles.map(
-      (post) => `    <item>
+    // Each post's cover image, so feed readers and the Discord bot can show a picture.
+    // RSS wants the file size for <enclosure>, read from the built file in dist/.
+    const IMAGE_TYPES = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', avif: 'image/avif' }
+    const coverImage = async (post) => {
+      const url = [post.image].flat()[0]
+      if (!url) return ''
+      const type = IMAGE_TYPES[url.split('.').pop().toLowerCase()]
+      const file = join(DIST, decodeURIComponent(new URL(url).pathname).slice(base.length))
+      const size = await stat(file).then((s) => s.size, () => null)
+      if (!type || size == null) throw new Error(`Feed: cover image for "${post.headline}" not found in ${DIST} (${url})`)
+      return `
+      <enclosure url="${xml(url)}" length="${size}" type="${type}" />
+      <media:content url="${xml(url)}" medium="image" type="${type}" />`
+    }
+    const items = await Promise.all(
+      articles.map(
+        async (post) => `    <item>
       <title>${xml(post.headline)}</title>
       <link>${xml(post.url)}</link>
       <guid isPermaLink="true">${xml(post.url)}</guid>
       <pubDate>${new Date(post.datePublished).toUTCString()}</pubDate>
       <dc:creator>${xml(post.author?.name ?? FEED_TITLE)}</dc:creator>
-      <description>${xml(post.description ?? '')}</description>
+      <description>${xml(post.description ?? '')}</description>${await coverImage(post)}
     </item>`,
+      ),
     )
     await writeFile(
       join(DIST, 'feed.xml'),
       `<?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/css" href="feed.css"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>${xml(FEED_TITLE)}</title>
     <link>${siteUrl}/news/</link>
